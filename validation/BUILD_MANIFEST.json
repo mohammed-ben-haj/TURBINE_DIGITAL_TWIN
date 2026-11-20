@@ -1,0 +1,441 @@
+{
+  "version": "70.9.0",
+  "base": "V70.8",
+  "scope": "physical mass/energy closure screening, integrated pressure-governed cooling bleed, independent SCADA holdout validation workflow",
+  "file_count": 83,
+  "real_oem_or_field_datasets_included": false,
+  "real_calibration_performed": false,
+  "experimental_validation_performed": false,
+  "cantera_runtime_executed": false,
+  "tests": {
+    "collected": 69,
+    "passed": 68,
+    "failed": 0,
+    "skipped": 1,
+    "skip_reason": "Cantera is not installed in execution environment"
+  },
+  "regime_campaign": {
+    "type": "SYNTHETIC_MODEL_REGIME_SWEEP_NOT_EXPERIMENTAL_VALIDATION",
+    "regimes": 7,
+    "converged": 5,
+    "nonconverged_at_search_bounds": 2,
+    "runtime_errors": 0
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 6779,
+      "sha256": "e9bf40178d61adc35f46b516534659957f9e4934a3a1d360754a43065450806e"
+    },
+    {
+      "path": "VERSION.txt",
+      "size_bytes": 478,
+      "sha256": "555626870651355989d5c5a30affcac9fefd296573bd9185dd500e1620fd8dee"
+    },
+    {
+      "path": "calibration/README_CALIBRATION.md",
+      "size_bytes": 3675,
+      "sha256": "2aaa6fa5d46ecb520115f08c8b50deeb5b7d5930d917a675d8e58fbed48de443"
+    },
+    {
+      "path": "calibration/__init__.py",
+      "size_bytes": 62,
+      "sha256": "b05a2bc75e9c24fbf337193dea9912c4bf2a956aa71b7359d09fbc84d28a2b0e"
+    },
+    {
+      "path": "calibration/enkf_calibrator.py",
+      "size_bytes": 4036,
+      "sha256": "ccd89d3eaeaf3dd4e68285c5513261cfa4555c282ac6de833c570ea70ac869ed"
+    },
+    {
+      "path": "calibration/fit_stodola.py",
+      "size_bytes": 1933,
+      "sha256": "56b45ee4525f9eae7a45d42db8e9090a829e5271147d19709c0ea823302bb473"
+    },
+    {
+      "path": "calibration/holdout_validation.py",
+      "size_bytes": 5297,
+      "sha256": "e2c2ae7dfe4a61b7ffd23fb4fe1050ae45b0b13adf0a63d276e5d094f17e8e3c"
+    },
+    {
+      "path": "calibration/map_calibration.py",
+      "size_bytes": 6271,
+      "sha256": "247b945c152a30bc94bd2056773c4bd6816a3367ab4f342cfd7849f20c5b2a2d"
+    },
+    {
+      "path": "calibration/material_calibration.py",
+      "size_bytes": 3284,
+      "sha256": "2c38f94d2439e1ff1aa0cfe861dc024e9971aca694c0eb67bb5620b57e961317"
+    },
+    {
+      "path": "calibration/provenance.py",
+      "size_bytes": 2088,
+      "sha256": "1e879d1376064baa9a9a4507e55a8a98e46dbf898d8315f48f67cd525f6967b7"
+    },
+    {
+      "path": "calibration/templates/compressor_map_template.csv",
+      "size_bytes": 65,
+      "sha256": "38d237728bf1cf4c59a7c36944071cf2060dafcf1783599b100558ce248c77e6"
+    },
+    {
+      "path": "calibration/templates/creep_tests_template.csv",
+      "size_bytes": 44,
+      "sha256": "fd82f17adf0a4efaeda65810bb8a724362be383d5bd55d8b86ff1665b1941f73"
+    },
+    {
+      "path": "calibration/templates/lcf_tests_template.csv",
+      "size_bytes": 51,
+      "sha256": "a2354a2d87b18c368a0d1886f9f92826bb739ca5fcc7bca87d747dac72c50eb8"
+    },
+    {
+      "path": "calibration/templates/paris_tests_template.csv",
+      "size_bytes": 37,
+      "sha256": "beffee2a62e71226b6a8d4028df6fb5de0e8b6e8f27dbabf8f3428510e9fb586"
+    },
+    {
+      "path": "calibration/templates/scada_validation_template.csv",
+      "size_bytes": 540,
+      "sha256": "750cbb6b133ee94a4028fe48ebfa17d8bed41fcd6b40d6dab6202c326f8bd27d"
+    },
+    {
+      "path": "calibration/templates/stodola_points_template.csv",
+      "size_bytes": 32,
+      "sha256": "c8f238bcafdea5f79f17750833f7d2d19ba3e0d3b13887db65cd705d543142d2"
+    },
+    {
+      "path": "calibration/templates/turbine_efficiency_map_template.csv",
+      "size_bytes": 75,
+      "sha256": "f297590bac2b39379a2008fda2642ed7023317aed37b1b71377de790d2cc03f7"
+    },
+    {
+      "path": "config/engineering.yaml",
+      "size_bytes": 3637,
+      "sha256": "26df7eca81ff3321ed87208239b696ec87d2153ee9ce28dc0fd86e98582e9001"
+    },
+    {
+      "path": "core/__init__.py",
+      "size_bytes": 63,
+      "sha256": "0a44b946457226b90142063b9325a4ade3a81015e9b7718e0f527be9d703e6d2"
+    },
+    {
+      "path": "core/configuration.py",
+      "size_bytes": 10285,
+      "sha256": "571a03932146647f8a0c3a9b4d5c5481b6bdbd68a33d85abcc3ca14d72f988a5"
+    },
+    {
+      "path": "core/engineering_model.py",
+      "size_bytes": 25603,
+      "sha256": "5702ae8a08ee5a70c5ad9bb06743a43d3873c1af550226d0a4bd388864df2d36"
+    },
+    {
+      "path": "core/services/__init__.py",
+      "size_bytes": 74,
+      "sha256": "91224ca0b087168062ebde7d7a4d3a83a764bf0c58d7b4c731f4ef20e1226dce"
+    },
+    {
+      "path": "core/services/matching_solver.py",
+      "size_bytes": 3916,
+      "sha256": "48ab3deb28d18848a801d5f2cc033de1c476974d577660381f148625b463442f"
+    },
+    {
+      "path": "diagnostics/__init__.py",
+      "size_bytes": 59,
+      "sha256": "bad587ed61e71ccb312ac708bfa54121103288de63c92f6c8e10c45714bf051f"
+    },
+    {
+      "path": "diagnostics/anomaly_detection.py",
+      "size_bytes": 799,
+      "sha256": "0b307f3535467fe04abd2f0122cdf0954a64fd8838d299a95c0c5c654c1414fb"
+    },
+    {
+      "path": "diagnostics/durability_assessment.py",
+      "size_bytes": 2298,
+      "sha256": "dd10ec33eddd0e0cb79b3fe87c123cf2a65db5ccc9bd41befeb6fa0cdc81b0d7"
+    },
+    {
+      "path": "diagnostics/life_consumption.py",
+      "size_bytes": 6370,
+      "sha256": "45dc7e9d90e7c8cfc7956981dd0ed0ec946b44583b16beaaa7e2705f4e5f225f"
+    },
+    {
+      "path": "diagnostics/monitoring.py",
+      "size_bytes": 1231,
+      "sha256": "40d05c4ef84fc04949a3ae639ee152023c55ca9dbe98ac54b1fe4d9a21371de4"
+    },
+    {
+      "path": "docs/INTEGRATION_V44_V70.md",
+      "size_bytes": 2056,
+      "sha256": "cd41d3c5d5c5d05ffc23474b4fb0f47a9bde51e61a659f1e766d54fcda35af3c"
+    },
+    {
+      "path": "docs/V70_2_COMBUSTION_AND_FLOW_MATCHING.md",
+      "size_bytes": 6166,
+      "sha256": "132c14ee021a78c88b03a3818f81628517478f62607be8699017a5694ef27bf4"
+    },
+    {
+      "path": "docs/V70_3_MATCHING_AND_CALIBRATION.md",
+      "size_bytes": 3213,
+      "sha256": "914cb3f0d9eae7d14195c5316b3ba7612a7e6486ca74dcf90c2c2022cd02078d"
+    },
+    {
+      "path": "docs/V70_4_PHYSICAL_VALIDATION.md",
+      "size_bytes": 4123,
+      "sha256": "b3840a3a9cdf5cc0ceef9130d984ec9adcc2f7fc86e5f0bb03ea891416e962ec"
+    },
+    {
+      "path": "docs/V70_5_PHYSICAL_CORRECTIONS.md",
+      "size_bytes": 4852,
+      "sha256": "8ad5ee801711b20e7229256d8a60c2f6172feefeae79921465e590be4de255fd"
+    },
+    {
+      "path": "docs/V70_6_ARCHITECTURE_INTEGRATION.md",
+      "size_bytes": 4283,
+      "sha256": "513708ed1f288b5fa173e3f2cdf6cfba11c6ee4beaad3a7ee192239383e28cb2"
+    },
+    {
+      "path": "docs/V70_7_AUDIT_CORRECTIONS.md",
+      "size_bytes": 2224,
+      "sha256": "42b88a37c62ca5cd7020475b2f851fa6d01879861eb64c0e7b6ab3a07687560e"
+    },
+    {
+      "path": "docs/V70_8_LIMITATIONS_AND_BOUNDARY_HANDLING.md",
+      "size_bytes": 3698,
+      "sha256": "ebbbd5d26bbfd5c3d71a7526eca0ec99dc3b4c81cd0bfd01935653a1a0aca2de"
+    },
+    {
+      "path": "docs/V70_9_PHYSICAL_INDUSTRIAL_RELIABILITY.md",
+      "size_bytes": 6353,
+      "sha256": "496934b115321ecd4e7690ef747de6477ce5aa4e90d9e0467d1c3cc99e5369dc"
+    },
+    {
+      "path": "main.py",
+      "size_bytes": 2181,
+      "sha256": "c03b14fb90ed7d42325e16ed80f9cd8a8f3efd0710b86e13b0e6eca461a043d3"
+    },
+    {
+      "path": "materials/__init__.py",
+      "size_bytes": 60,
+      "sha256": "b1889093f0b54d838dff14f53cbdd2b22a0aa1ab61233c496acb54c6207d15fb"
+    },
+    {
+      "path": "materials/durability_models.py",
+      "size_bytes": 6878,
+      "sha256": "c419122aac4498e1b57f40fc8706c35c13c1ca1eb54ba4e22d0a82a161aed589"
+    },
+    {
+      "path": "physics/__init__.py",
+      "size_bytes": 66,
+      "sha256": "31d75778ce2d0406786f5b9cac8382ea711a17546fd236ac9dea4cf8595ab2f2"
+    },
+    {
+      "path": "physics/combustion_cantera.py",
+      "size_bytes": 15178,
+      "sha256": "045e813e0f4132b8ee65176da21a7963c24e8cf37163737d742688929ef0268d"
+    },
+    {
+      "path": "physics/combustion_crn.py",
+      "size_bytes": 5746,
+      "sha256": "d0356882611667e2f4359f61eaa8a8e1851a58e811b44762b9a35d7ffe876e46"
+    },
+    {
+      "path": "physics/compressor.py",
+      "size_bytes": 5001,
+      "sha256": "8882093879ab89a6bc8c96c6aa565a1a193e8f6332603ab9b3b25892d9b343f0"
+    },
+    {
+      "path": "physics/cooling_bleed.py",
+      "size_bytes": 8040,
+      "sha256": "a7368c641a68e9d3aaeefeed9207f15438780354fd3c8b219fd73fca6afcdc67"
+    },
+    {
+      "path": "physics/map_coordinates.py",
+      "size_bytes": 1581,
+      "sha256": "902cf2cf2eb13ac5e6078932ebcc5318259a45a1509012853db2cd5890ea6e5a"
+    },
+    {
+      "path": "physics/mechanical_shaft.py",
+      "size_bytes": 3959,
+      "sha256": "1f9d8cc0d69c0d276573e972cbd30589757725868a14759d3cd081f89618953c"
+    },
+    {
+      "path": "physics/thermal_network.py",
+      "size_bytes": 2031,
+      "sha256": "af59873e3e037f1f90ae4d1bc959ed32278967f5aacff1066ae3baafa9d22eea"
+    },
+    {
+      "path": "physics/thermodynamics.py",
+      "size_bytes": 5804,
+      "sha256": "f1943f919e41d52c9223fbd69fbe264659b0ae45b5e0cdbfd0915caa79de04b4"
+    },
+    {
+      "path": "physics/turbine.py",
+      "size_bytes": 6411,
+      "sha256": "e0f311c66a3a2ac718abe45fca32f98f78cb06514416afaff4b459843bc4739b"
+    },
+    {
+      "path": "pytest.ini",
+      "size_bytes": 55,
+      "sha256": "c993dd7bd048d7f9178a8409fedb903c828cc2ce7dcadb5987a79ed2f4bf3c98"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "size_bytes": 32,
+      "sha256": "7d8dcf21b01ed2ba23ab501aa41ebd5dd4fcd8a772e2ce6ecad97cca09c2a06c"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 52,
+      "sha256": "3815152ecd034155b8b4f1eee636fd70a218d875d58c1989734bb1329871fda7"
+    },
+    {
+      "path": "safety/__init__.py",
+      "size_bytes": 57,
+      "sha256": "f932ee6baf74162a8d5e71f6cf4768d35293195ff9f62265591c42c40f914d97"
+    },
+    {
+      "path": "safety/fmea_sil2.py",
+      "size_bytes": 3733,
+      "sha256": "681cdc3258d6fc06dde3a553bc1ac142fdd6d07e206dd7ba19f195963870fba1"
+    },
+    {
+      "path": "scripts_calibrate_stodola.py",
+      "size_bytes": 1036,
+      "sha256": "c2b7cd9d62064b47a9ef6e0273fd789dd2866f2cf84470c5cb96713c4ea16241"
+    },
+    {
+      "path": "scripts_cantera_convergence.py",
+      "size_bytes": 883,
+      "sha256": "9f345fc224b34b601c91ca87ea1c35c9aebe2f85d0b4aab39346c6257fcf5f05"
+    },
+    {
+      "path": "scripts_run_regime_campaign.py",
+      "size_bytes": 780,
+      "sha256": "943eed2e5788cd178835424be37ac4ffcf2bee90678026ede7e9a2821c59892e"
+    },
+    {
+      "path": "scripts_validate_cantera.py",
+      "size_bytes": 583,
+      "sha256": "9028fd8616b6b069afcc14cad1afe63549c6523953978f2d9d1a8133f77d6453"
+    },
+    {
+      "path": "scripts_validate_map_holdout.py",
+      "size_bytes": 774,
+      "sha256": "c08ab1f2ca702c5eef6fa81e3e9847dc5b338665cb52f1f4925c1d6d4f242508"
+    },
+    {
+      "path": "scripts_validate_scada.py",
+      "size_bytes": 1071,
+      "sha256": "5cf6a992105956816e844c1b06d8aa12987078ee735c105486c2649eae8627d2"
+    },
+    {
+      "path": "scripts_validate_stodola_holdout.py",
+      "size_bytes": 921,
+      "sha256": "24494f3f5b10f87f57143d68bb86ffee57f6259e3888f3f26d66b807a1e35550"
+    },
+    {
+      "path": "tests/test_engineering_clean.py",
+      "size_bytes": 23034,
+      "sha256": "8de2dd7411462ad3bd50c555797f01b0a851f64d423ac8918138a6c9e61897b0"
+    },
+    {
+      "path": "tests/test_v707_audit_corrections.py",
+      "size_bytes": 3085,
+      "sha256": "5988555420f02d9e6273a9359988466656d91eaf24312a25bc363adc66cc1c46"
+    },
+    {
+      "path": "tests/test_v708_boundary_handling.py",
+      "size_bytes": 2178,
+      "sha256": "3286f2391e8aebfa763f9c792c4cb2b3fc2f8a58c987f1075e2992d89c158a98"
+    },
+    {
+      "path": "tests/test_v709_physical_industrial.py",
+      "size_bytes": 5681,
+      "sha256": "d2a48ccdaa4ff23c949aa4a57f42b443467c7ef27a7a83c3fe3a469b2020e238"
+    },
+    {
+      "path": "validation/CALIBRATION_STATUS.md",
+      "size_bytes": 1894,
+      "sha256": "a000c543ed5d31035b97d3f027d41b4122dcaefc5e305b3365222248f3af1c3a"
+    },
+    {
+      "path": "validation/TEST_REPORT.txt",
+      "size_bytes": 1150,
+      "sha256": "c3ffafd7e46bc6213bfe3678e4ad8723ff37d8188daa56e48c445005a1c314e8"
+    },
+    {
+      "path": "validation/V70_2_VERIFICATION_REPORT.md",
+      "size_bytes": 2410,
+      "sha256": "87857e0566cdb69299fce428884709ab7519c2acb1b8b3f1c39e86e4c35c0c7f"
+    },
+    {
+      "path": "validation/V70_3_VERIFICATION_REPORT.md",
+      "size_bytes": 3362,
+      "sha256": "e5454714a9d52e3b74ffaa610d48996dea4738042bbd336d21743c1cdda9798d"
+    },
+    {
+      "path": "validation/V70_4_VERIFICATION_REPORT.md",
+      "size_bytes": 1948,
+      "sha256": "96b1feea76381797c69e4822f876a27b8761be5dc72ec6e7c9b7dde3ed4accb7"
+    },
+    {
+      "path": "validation/V70_5_VERIFICATION_REPORT.md",
+      "size_bytes": 2495,
+      "sha256": "bc5c1bec6694d456a33087da3dc02683d3b206bc695034b27b91345938c428f3"
+    },
+    {
+      "path": "validation/V70_6_ARCHITECTURE_REPORT.md",
+      "size_bytes": 855,
+      "sha256": "7d4e665d91d0d12c502964f18c4ceda98a6e01dd6927d7cad67a6de6f4cf35e5"
+    },
+    {
+      "path": "validation/V70_7_VERIFICATION_REPORT.md",
+      "size_bytes": 1058,
+      "sha256": "4eeecc50f549a056351d98d7663e7ea6b8dfe32e9c5be19bd5a59e62f6a0cd61"
+    },
+    {
+      "path": "validation/V70_8_VERIFICATION_REPORT.md",
+      "size_bytes": 1463,
+      "sha256": "bb18b08ca71cd7c3c27874f33f27eea77c9ae9f208015f1d37e5372220c9af21"
+    },
+    {
+      "path": "validation/V70_9_VERIFICATION_REPORT.md",
+      "size_bytes": 3328,
+      "sha256": "76efa0cdd887408fae316b5a1bff139bd45fee9a3a6ae818b7d5d0858c8212a5"
+    },
+    {
+      "path": "validation/balances.py",
+      "size_bytes": 9260,
+      "sha256": "194c3f42317f4a8c8ff0ed260e7d5b9cf8bde82ad4b3b4a1c9a4d49a3d8df3bb"
+    },
+    {
+      "path": "validation/demo_reduced_flow_matching.json",
+      "size_bytes": 3820,
+      "sha256": "1eb864fa0ba5739a677022119a4fec029e57dccc2d01503daa0fdde60bc0d296"
+    },
+    {
+      "path": "validation/demo_v70_4_reduced_matching.json",
+      "size_bytes": 6703,
+      "sha256": "0fcf321ef4ebbfcfd17c0979c70fbd8f1131928e07498340dae730c574576e36"
+    },
+    {
+      "path": "validation/demo_v70_5_reduced_matching.json",
+      "size_bytes": 7747,
+      "sha256": "15ab8f404d8338b55628207360bee608f37487ef13cc58a9983df4b9b5e165cf"
+    },
+    {
+      "path": "validation/regime_campaign.py",
+      "size_bytes": 5424,
+      "sha256": "4c784a419b6a365f9db42b5a60d7986a5a64e2092e9eec7bc02918a5e75626d9"
+    },
+    {
+      "path": "validation/regime_campaign_report.json",
+      "size_bytes": 10832,
+      "sha256": "d91ce81a392c1f245575d87fefb713023635f0213cc7f2b1516d135edf899b5f"
+    },
+    {
+      "path": "validation/scada_validation.py",
+      "size_bytes": 6040,
+      "sha256": "3c59e91331a49fba3ed6552782608e72d74087dd27920f363090ea19494723e4"
+    }
+  ]
+}

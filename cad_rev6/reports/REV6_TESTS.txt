@@ -1,0 +1,28 @@
+H100 REV6 — VALIDATION LOG
+
+Environment:
+- Python 3.13
+- CadQuery 2.8.0
+- Open CASCADE 7.9.1
+
+Automated tests:
+- pytest tests/test_rev6_package.py: 7 passed
+- Python compileall (cad, freecad macro, tests): passed
+
+STEP checks:
+- 135 independent component STEP files
+- 48 STEP assemblies
+- 993 named child products recorded in ASSEMBLY_TREE_REV6.csv
+- AP214 AUTOMOTIVE_DESIGN schema and millimetre units verified for all 183 STEP files
+- B-rep import round-trip checks passed for representative compressor rotor, compressor stator, IGV, combustor liner, HPT rotor blade row and turbine casing
+- Rotor disk continuity check: one valid solid
+- Component STEP SHA-256 values checked against BOM
+
+Not executed in this environment:
+- FreeCAD import macro (FreeCAD executable not installed)
+- STAR-CCM+ Java import macro (STAR-CCM+ not installed; API signature must be checked against target release)
+- CFD region extraction, interfaces, meshing, solver run, FEA, CHT or rotor-dynamic analyses
+
+Engineering status:
+- Parametric reconstruction / STEP exchange package
+- Not OEM CAD, not manufacturing release, not validated CFD/FEA model

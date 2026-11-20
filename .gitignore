@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Large / generated binary artifacts (regenerate from source scripts instead
+# of committing — see cad_rev6/cad/build_h100_rev6.py and
+# visualization_3d/build_rev6_glb.py)
+*.step
+*.stp
+*.glb
+*.joblib
+
+# Large raw data archives (see data/public/SOURCES_AND_LICENSES.md for
+# provenance/licensing before re-adding any of these)
+*.zip
+
+# Logs
+*.log

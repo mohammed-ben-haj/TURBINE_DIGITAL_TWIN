@@ -1,0 +1,18 @@
+{
+  "release": "7.8-PUBLIC-DATA-INTEGRATION",
+  "pytest_collected": 148,
+  "passed": 147,
+  "skipped": 1,
+  "skip_reason": "Cantera is not installed in this environment",
+  "compileall": "PASS",
+  "core_physics_and_mechanical_files_unchanged": true,
+  "sha256_unchanged_core_files": {
+    "physics/thermodynamics.py": "0f2f64e8523a0fe389f81bc0ef015068728942188f984f90677abf9eba550c16",
+    "physics/compressor.py": "3eabd78c831f2300cc5c801be4d98d253dc0025441d94b6580b79cf698b688b7",
+    "physics/turbine.py": "f7ecf7585620ef052a82a89ec848bfce535a1247973350258dd8a38aa5824004",
+    "physics/mechanical_shaft.py": "29ab5a4c2a57352c8ecdda6cf6169be2a69c60e1b961552b886166f0167f5a22",
+    "h100/mechanical_drive.py": "0d34cfbfad9fb02bb4286aa84c3dee144c8b326d832a0d375ee7df898b92e1e0",
+    "h100/thermodynamic_coupling.py": "6fa59f18fcf82c58b1a938876a3505c059e67f260734333c857004298034ba86",
+    "core/engineering_model.py": "836ba1ea11e2356d967d94177db309a181afaac5fd03e0036f66a4bd1e3e9982"
+  }
+}

@@ -1,0 +1,10 @@
+channel,unit,measurement_value,distribution,standard_uncertainty,coverage_factor,calibration_certificate_id,correlation_group,source_or_assumption
+ambient_temperature,K,,,,,,,
+ambient_pressure,Pa,,,,,,,
+compressor_inlet_temperature,K,,,,,,,
+compressor_discharge_pressure,Pa,,,,,,,
+fuel_mass_flow,kg/s,,,,,,,
+shaft_speed,rpm,,,,,,,
+turbine_inlet_temperature,K,,,,,,,
+turbine_exhaust_temperature,K,,,,,,,
+electrical_power,W,,,,,,,

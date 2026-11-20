@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jumeau numérique 3D H-100 · Entraînement mécanique</title>
+<style>
+:root {
+  --bg: #0b1320;
+  --pn: rgba(13, 23, 39, 0.90);
+  --pn-solid: #0d1727;
+  --card: rgba(20, 34, 56, 0.78);
+  --fg: #e6edf7;
+  --mu: #8ea3be;
+  --ac: #fb923c;
+  --ac2: #38bdf8;
+  --ln: rgba(148, 163, 184, 0.20);
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+  box-sizing: border-box;
+}
+:root[data-theme="light"] {
+  --bg: #dde5ef;
+  --pn: rgba(255, 255, 255, 0.92);
+  --pn-solid: #ffffff;
+  --card: rgba(241, 245, 249, 0.90);
+  --fg: #0f172a;
+  --mu: #475569;
+  --ac: #c2410c;
+  --ac2: #0284c7;
+  --ln: rgba(15, 23, 42, 0.14);
+  --ok: #15803d;
+  --warn: #b45309;
+  --bad: #b91c1c;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+*, *::before, *::after { box-sizing: inherit; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: var(--bg); color: var(--fg);
+  font: 12.5px/1.42 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+body { display: flex; flex-direction: column; }
+
+/* Bandeau KPI supérieur */
+#kp {
+  display: flex; gap: 6px; align-items: center; padding: 6px 10px;
+  background: var(--pn); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--ln); overflow-x: auto; flex: none; z-index: 20;
+}
+#kp .k {
+  min-width: 94px; border: 1px solid var(--ln); border-radius: 8px;
+  padding: 4px 9px; background: var(--card); white-space: nowrap;
+}
+#kp .k small { font-size: 9px; letter-spacing: .07em; text-transform: uppercase; color: var(--mu); }
+#kp .k small:first-child { display: block; }
+#kp .k i { font: 700 13.5px ui-monospace, Menlo, Consolas, monospace; font-style: normal; }
+#kp #mb {
+  margin-left: auto; font-weight: 700; font-size: 11px; border: 1px solid;
+  border-radius: 999px; padding: 4px 11px; white-space: nowrap; background: var(--card);
+}
+#kp .hdr-tools { display: flex; gap: 5px; margin-left: 6px; }
+
+/* Zone principale */
+#app { display: flex; flex: 1; min-height: 0; position: relative; }
+
+/* Panneau gauche : toutes les entrées & commandes visibles */
+#pn {
+  width: 306px; flex: none; overflow-y: auto;
+  background: var(--pn); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid var(--ln); padding: 11px;
+  display: flex; flex-direction: column; gap: 8px; z-index: 15;
+}
+#pn::-webkit-scrollbar, #hud::-webkit-scrollbar { width: 5px; }
+#pn::-webkit-scrollbar-thumb, #hud::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 4px; }
+
+h1 { font-size: 14.5px; margin: 0; letter-spacing: -0.01em; }
+.mu { color: var(--mu); font-size: 11.5px; margin: 2px 0 0; }
+
+label {
+  display: grid; grid-template-columns: 1fr auto; gap: 3px 6px;
+  align-items: center; font-size: 11.5px; color: var(--mu);
+}
+label > input[type=range], label > select, label > input[type=number] { grid-column: 1 / 3; width: 100%; }
+label:has(input[type=checkbox]) { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+label b {
+  font: 700 11px ui-monospace, Menlo, Consolas, monospace;
+  color: var(--ac); background: var(--card);
+  border: 1px solid var(--ln); border-radius: 5px; padding: 1px 6px;
+}
+
+select, button, input[type=number] {
+  font: inherit; color: var(--fg); background: var(--card);
+  border: 1px solid var(--ln); border-radius: 7px; padding: 6px 8px;
+  cursor: pointer; transition: border-color .15s, background .15s, transform .08s;
+}
+input[type=number] { cursor: text; padding: 5px 7px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+button:hover, select:hover { border-color: var(--ac); }
+button:active { transform: translateY(1px); }
+button.on { border-color: var(--ac); color: var(--ac); font-weight: 600; background: rgba(251, 146, 60, 0.12); }
+button.btn-go { border-color: rgba(74, 222, 128, 0.45); color: var(--ok); font-weight: 600; }
+button.btn-stop { border-color: rgba(248, 113, 113, 0.45); color: var(--bad); font-weight: 600; }
+
+.row { display: flex; gap: 5px; flex-wrap: wrap; }
+.row button { flex: 1 1 auto; }
+input[type=range] { width: 100%; accent-color: var(--ac); cursor: pointer; }
+
+details {
+  background: var(--card); border: 1px solid var(--ln);
+  border-left: 3px solid var(--ac); border-radius: 9px; padding: 8px 9px;
+  display: flex; flex-direction: column; gap: 7px;
+}
+summary { cursor: pointer; color: var(--ac); font-weight: 600; font-size: 12px; margin-bottom: 2px; }
+details label { margin-bottom: 2px; }
+
+#pn > * { flex: none; }
+#info {
+  border: 1px solid var(--ln); border-radius: 8px; padding: 8px 9px;
+  font-size: 11.5px; min-height: 64px; background: var(--card);
+  overflow-x: auto; line-height: 1.4;
+}
+#info b { color: var(--ac); }
+#info table { width: 100%; margin-top: 6px; border-collapse: collapse; font-size: 11px; }
+#info td { padding: 3px 4px; border-top: 1px solid var(--ln); vertical-align: top; }
+#info td:first-child { color: var(--mu); width: 34%; }
+#info td:last-child { text-align: right; white-space: nowrap; font-weight: 600; padding-left: 6px; }
+#info pre { max-height: 220px; overflow: auto; margin: 5px 0 0; padding: 6px; background: rgba(0,0,0,0.22); border-radius: 6px; }
+.note { font-size: 10.5px; color: var(--mu); margin: 0; line-height: 1.38; }
+
+/* Scène 3D centrale */
+#mn { flex: 1; position: relative; min-width: 0; overflow: hidden; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+
+/* Étiquettes 3D & infobulle */
+#lbs div {
+  position: absolute; transform: translate(-50%, -105%);
+  font-size: 11px; font-weight: 600; background: var(--pn);
+  border: 1px solid var(--ln); border-radius: 5px; padding: 2px 7px;
+  white-space: nowrap; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+  transition: border-color .15s, transform .15s;
+}
+#lbs div:hover { border-color: var(--ac); transform: translate(-50%, -115%) scale(1.04); }
+
+#tip {
+  position: absolute; z-index: 25; pointer-events: none; display: none;
+  background: var(--pn-solid); border: 1px solid var(--ac);
+  color: var(--fg); padding: 4px 8px; border-radius: 6px; font-size: 11px;
+  box-shadow: var(--shadow);
+}
+
+/* Barre flottante de préréglages caméra en bas au centre */
+#cam-presets {
+  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 12;
+  display: flex; gap: 4px; padding: 5px 8px; max-width: calc(100% - 660px); overflow-x: auto;
+  background: var(--pn); backdrop-filter: blur(12px);
+  border: 1px solid var(--ln); border-radius: 999px; box-shadow: var(--shadow);
+}
+#cam-presets button { border-radius: 999px; padding: 3px 9px; font-size: 11px; white-space: nowrap; }
+
+/* Colonne droite sans chevauchement : Sorties complètes + Carte + Tendances */
+#rcol {
+  position: absolute; top: 8px; right: 8px; bottom: 8px; width: 312px; z-index: 14;
+  display: flex; flex-direction: column; gap: 7px; pointer-events: none;
+}
+#hud {
+  pointer-events: auto; flex: 1 1 auto; min-height: 150px; overflow-y: auto;
+  background: var(--pn); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--ln); border-radius: 10px; padding: 8px 10px;
+  font: 11.5px/1.5 ui-monospace, Menlo, Consolas, monospace; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 2px;
+}
+#hud div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--ln); font-weight: 700; padding: 1px 0; }
+#hud div span { color: var(--mu); font-weight: 400; font-family: system-ui, sans-serif; }
+#hud b {
+  display: block; color: var(--ac); text-transform: uppercase; font-size: 10px;
+  letter-spacing: .08em; border-left: 3px solid var(--ac); padding-left: 6px; margin-top: 6px;
+}
+#hud b:first-child { margin-top: 0; }
+
+.chart-card {
+  pointer-events: auto; flex: none;
+  background: var(--pn); backdrop-filter: blur(16px);
+  border: 1px solid var(--ln); border-radius: 10px; padding: 4px; box-shadow: var(--shadow);
+}
+#mp, #tr { display: block; width: 100%; height: auto; border-radius: 6px; }
+
+#src-status {
+  position: absolute; bottom: 10px; left: 10px; z-index: 12;
+  background: var(--pn); border: 1px solid var(--ln); border-radius: 6px;
+  padding: 3px 8px; font: 10px ui-monospace, monospace; color: var(--mu); pointer-events: none;
+}
+
+@media (max-width: 1180px) {
+  #cam-presets { display: none; }
+}
+@media (max-width: 820px) {
+  #app { flex-direction: column; }
+  #pn { width: auto; height: 42%; border-right: 0; border-bottom: 1px solid var(--ln); }
+  #rcol { width: 255px; }
+  #tr { display: none; }
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+<header id="kp"></header>
+<div id="app">
+  <!-- PANNEAU GAUCHE : TOUTES LES ENTRÉES & COMMANDES -->
+  <aside id="pn">
+    <div>
+      <h1>H-100 · jumeau numérique 3D</h1>
+      <p class="mu">Bi-arbre HP/LP, compresseur LNG entraîné sans réducteur</p>
+    </div>
+
+    <label>Variante de la brochure
+      <select id="vs" onchange="setV(this.value)">
+        <option value="60">60 Hz · 3 600 tr/min · 107,65 MW</option>
+        <option value="50">50 Hz · 3 000 tr/min · 119,9 MW</option>
+      </select>
+    </label>
+
+    <div class="row">
+      <button class="btn-go" onclick="start()">Démarrer</button>
+      <button class="btn-stop" onclick="trip()">Déclencher</button>
+      <button id="pzb" onclick="pz()">Pause</button>
+    </div>
+
+    <label>Charge du compresseur de procédé <b id="lv">100 %</b>
+      <input id="ld" type="range" min="0" max="100" value="100">
+    </label>
+
+    <label>Consigne vitesse LP <b id="sv">100 % (3600 tr/min)</b>
+      <input id="sp" type="range" min="70" max="105" value="100">
+    </label>
+
+    <details open>
+      <summary>Entrées modèle / site</summary>
+      <label>Température ambiante <b id="tav">15 °C</b>
+        <input id="ta" type="range" min="-10" max="50" value="15">
+      </label>
+      <label>Pression ambiante <b id="pav">101.3 kPa</b>
+        <input id="pa" type="range" min="85" max="105" value="101.3" step=".1">
+      </label>
+      <label>Humidité relative <b id="rhv">60 %</b>
+        <input id="rh" type="range" min="0" max="100" value="60">
+      </label>
+      <label>PCI du gaz (MJ/kg)
+        <input id="lh" type="number" value="50" step="0.5">
+      </label>
+      <label>Inertie rotor LP (kg·m²)
+        <input id="jl" type="number" value="25000" step="500">
+      </label>
+      <label>Inertie rotor HP (kg·m²)
+        <input id="jh" type="number" value="9000" step="250">
+      </label>
+      <label>Encrassement (dérate) <b id="drv">0 %</b>
+        <input id="dr" type="range" min="0" max="20" value="0">
+      </label>
+      <label>
+        <input type="checkbox" id="ca"> Correction ambiante indicative (générique, non OEM)
+      </label>
+    </details>
+
+    <label>Temps accéléré (usure) <b id="tsv">×600</b>
+      <input id="ts" type="range" min="1" max="3600" value="600">
+    </label>
+
+    <div class="row">
+      <button onclick="Object.keys(HB).forEach(k=>HB[k]=100)">Maintenance effectuée</button>
+    </div>
+    <div class="row">
+      <button onclick="snap()">Exporter l’état (JSON)</button>
+    </div>
+
+    <div class="row" id="vw">
+      <button class="on" onclick="setView(0)">Extérieur</button>
+      <button onclick="setView(1)">Coupe</button>
+      <button onclick="setView(2)">Transparent</button>
+    </div>
+
+    <label>Éclatement <b id="exv">0 %</b>
+      <input id="ex" type="range" min="0" max="1" step=".01" value="0">
+    </label>
+
+    <div class="row" style="font-size:11.5px; color:var(--mu); justify-content:space-between;">
+      <label><input type="checkbox" id="lb" checked> Étiquettes</label>
+      <label><input type="checkbox" id="fl" checked> Flux interne</label>
+      <label><input type="checkbox" id="hl" checked> Hall & skid</label>
+    </div>
+
+    <div class="row" id="ps"></div>
+
+    <div id="info">Sélectionnez un composant (clic 3D, boutons ci-dessus ou étiquettes).</div>
+
+    <p class="note">Modèle réduit : bilans de rotors HP/LP (RK4) + courbes de sortie LP numérisées sur la brochure (approximatives). Inerties, rendements partiels et températures internes non publiés : non affichés ou marqués « indicatif ». Géométrie interne = reconstruction illustrative, non OEM.</p>
+  </aside>
+
+  <!-- SCÈNE 3D & COLONNE DROITE DES SORTIES -->
+  <main id="mn">
+    <canvas id="cv"></canvas>
+    <div id="lbs"></div>
+    <div id="tip"></div>
+    <div id="src-status">MODÈLE 3D PBR · STUDIO HDRI</div>
+    <div id="cam-presets"></div>
+
+    <div id="rcol">
+      <div id="hud"></div>
+      <div class="chart-card"><canvas id="mp" width="300" height="228"></canvas></div>
+      <div class="chart-card"><canvas id="tr" width="300" height="142"></canvas></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ==========================================================================
+   1. THERMODYNAMIQUE AIR HUMIDE Cp(T, ω) & PSYCHROMÉTRIE RÉELLE
+   ========================================================================== */
+const Thermo = {
+  R_DA: 287.05,
+  R_GAS_DRY: 289.0,
+  T_REF: 298.15,
+  psatWater(T) {
+    const Tc = Math.max(-40.0, Math.min(100.0, T - 273.15));
+    return 611.21 * Math.exp((18.678 - Tc / 234.5) * (Tc / (257.14 + Tc)));
+  },
+  moistAirProps(T1, P1, rhPct) {
+    const ps = this.psatWater(T1);
+    const pv = Math.min(0.95 * P1, Math.max(0.0, rhPct / 100.0) * ps);
+    const omega = 0.62198 * pv / Math.max(100.0, P1 - pv);
+    const rAir = this.R_DA * (1.0 + 1.6078 * omega) / (1.0 + omega);
+    const rGas = this.R_GAS_DRY * (1.0 + 0.55 * omega) / (1.0 + omega);
+    return { ps, pv, omega, rAir, rGas };
+  },
+  cpAir(T, omega = 0.00634) {
+    const x = Math.max(200.0, Math.min(1400.0, T)) - 300.0;
+    const cpDa = 1005.0 + 0.05 * x + 1.5e-4 * x * x;
+    const cpV = 1860.0 + 0.45 * x;
+    return (cpDa + omega * cpV) / (1.0 + omega);
+  },
+  cpGas(T, omega = 0.00634) {
+    const t = Math.max(300.0, Math.min(2200.0, T));
+    const x = t - 900.0;
+    const cpDg = 1150.0 + 0.18 * x - 2.5e-5 * x * x;
+    const cpV = 1860.0 + 0.45 * (t - 300.0);
+    return (cpDg + omega * cpV) / (1.0 + omega);
+  },
+  enthalpyAir(T, omega = 0.00634) {
+    const t = Math.max(200.0, Math.min(1400.0, T));
+    const Fda = u => { const x = u - 300.0; return 1005.0 * x + 0.025 * x * x + 5e-5 * x * x * x; };
+    const Fv  = u => { const x = u - 300.0; return 1860.0 * x + 0.225 * x * x; };
+    return ((Fda(t) - Fda(this.T_REF)) + omega * (Fv(t) - Fv(this.T_REF))) / (1.0 + omega);
+  },
+  enthalpyGas(T, omega = 0.00634, hOff = 0.0) {
+    const t = Math.max(this.T_REF, Math.min(2200.0, T));
+    const Fdg = u => { const x = u - 900.0; return 1150.0 * x + 0.09 * x * x - (2.5e-5 / 3.0) * x * x * x; };
+    const Fv  = u => { const x = u - 300.0; return 1860.0 * x + 0.225 * x * x; };
+    return ((Fdg(t) - Fdg(this.T_REF)) + omega * (Fv(t) - Fv(this.T_REF))) / (1.0 + omega) + hOff;
+  },
+  entropyIntegralAir(T1, T2, omega = 0.00634) {
+    const Fda = u => 1003.5 * Math.log(u) - 0.04 * u + 0.000075 * u * u;
+    const Fv  = u => 1725.0 * Math.log(u) + 0.45 * u;
+    return ((Fda(T2) - Fda(T1)) + omega * (Fv(T2) - Fv(T1))) / (1.0 + omega);
+  },
+  entropyIntegralGas(T1, T2, omega = 0.00634) {
+    const Fdg = u => 967.75 * Math.log(u) + 0.225 * u - 1.25e-5 * u * u;
+    const Fv  = u => 1725.0 * Math.log(u) + 0.45 * u;
+    return ((Fdg(T2) - Fdg(T1)) + omega * (Fv(T2) - Fv(T1))) / (1.0 + omega);
+  },
+  tempFromEnthalpyAir(h, omega = 0.00634) {
+    let lo = 200.0, hi = 1400.0;
+    if (h <= this.enthalpyAir(lo, omega)) return lo;
+    if (h >= this.enthalpyAir(hi, omega)) return hi;
+    for (let i = 0; i < 60; i++) {
+      const mid = 0.5 * (lo + hi);
+      if (this.enthalpyAir(mid, omega) > h) hi = mid; else lo = mid;
+    }
+    return 0.5 * (lo + hi);
+  },
+  tempFromEnthalpyGas(h, omega = 0.00634, hOff = 0.0) {
+    let lo = this.T_REF, hi = 2200.0;
+    if (h <= this.enthalpyGas(lo, omega, hOff)) return lo;
+    if (h >= this.enthalpyGas(hi, omega, hOff)) return hi;
+    for (let i = 0; i < 60; i++) {
+      const mid = 0.5 * (lo + hi);
+      if (this.enthalpyGas(mid, omega, hOff) > h) hi = mid; else lo = mid;
+    }
+    return 0.5 * (lo + hi);
+  },
+  tempFromEntropyAir(Tin, pr, rAir = 288.15, omega = 0.00634) {
+    if (pr <= 1.000001) return Tin;
+    const target = rAir * Math.log(pr);
+    let lo = Tin, hi = 1400.0;
+    if (this.entropyIntegralAir(Tin, hi, omega) < target) return hi;
+    for (let i = 0; i < 60; i++) {
+      const mid = 0.5 * (lo + hi);
+      if (this.entropyIntegralAir(Tin, mid, omega) < target) lo = mid; else hi = mid;
+    }
+    return 0.5 * (lo + hi);
+  },
+  tempFromEntropyGas(Tin, pr, rGas = 289.0, omega = 0.00634) {
+    if (pr <= 1.000001) return Tin;
+    const target = rGas * Math.log(pr);
+    let lo = 300.0, hi = Tin;
+    if (this.entropyIntegralGas(lo, Tin, omega) < target) return lo;
+    for (let i = 0; i < 60; i++) {
+      const mid = 0.5 * (lo + hi);
+      if (this.entropyIntegralGas(mid, Tin, omega) > target) lo = mid; else hi = mid;
+    }
+    return 0.5 * (lo + hi);
+  }
+};
+
+/* ==========================================================================
+   2. RÉFÉRENCES CONSTRUCTEUR MHI H-100, BLEED & GRILLE CSV NUMÉRISÉE
+   ========================================================================== */
+const HPR = 4580.0;
+const ETA_NOM = 0.389;
+const ETA_MECH = 0.99;
+const WALL_HEAT_LOSS = 0.0085;
+const COMB_PRESSURE_RECOVERY = 0.96;
+const EXHAUST_PRESSURE_RATIO = 1.03;
+
+const CoolingBleed = {
+  branches: [
+    { id: 'ngv1_hpt1',  label: 'Tuyère 1 / Aubes HP1', ratio: 0.045, stageFrac: 1.00, target: 'hpt_in' },
+    { id: 'hpt2_rotor', label: 'Aubes 2e étage HP2',   ratio: 0.025, stageFrac: 1.00, target: 'hpt_out' },
+    { id: 'lpt_ngv3',   label: 'Tuyère 3 LPT',         ratio: 0.015, stageFrac: 0.62, target: 'lpt_in' }
+  ],
+  evaluate(mAir, T1, P1, prC, etaC, T2, h2, rAir = 288.15, omega = 0.00634) {
+    const h1 = Thermo.enthalpyAir(T1, omega);
+    const prMid = prC > 1.0001 ? Math.pow(prC, 0.62) : 1.0;
+    const TmidIs = Thermo.tempFromEntropyAir(T1, prMid, rAir, omega);
+    const hMid = h1 + (Thermo.enthalpyAir(TmidIs, omega) - h1) / Math.max(etaC, 0.50);
+    const Tmid = Thermo.tempFromEnthalpyAir(hMid, omega);
+    const Pmid = P1 * prMid;
+
+    const mNgv1 = mAir * 0.045;
+    const mHpt2 = mAir * 0.025;
+    const mLpt3 = mAir * 0.015;
+    const mBleedTot = mNgv1 + mHpt2 + mLpt3;
+    const mAirComb = mAir - mBleedTot;
+    const pCompW = Math.max(0.0, (mAir - mLpt3) * (h2 - h1) + mLpt3 * (hMid - h1));
+
+    return {
+      mAirComb, mBleedTot, mNgv1, mHpt2, mLpt3,
+      tBleedHp: T2, hBleedHp: h2,
+      tBleedLp: Tmid, hBleedLp: hMid, pBleedLp: Pmid,
+      pCompW
+    };
+  },
+  mixGasWithBleed(mGas, hGas, streams, omega = 0.00634, hOff = 0.0) {
+    let mTot = mGas;
+    let hTotNum = mGas * hGas;
+    for (const s of streams) {
+      mTot += s.m;
+      hTotNum += s.m * s.h;
+    }
+    const hMix = mTot > 1e-9 ? hTotNum / mTot : hGas;
+    return { mTot, hMix, tMix: Thermo.tempFromEnthalpyGas(hMix, omega, hOff) };
+  }
+};
+
+const V = {
+  60: {
+    id: '60HZ_3600RPM', r: 3600.0, lo: 2520.0, hi: 3780.0,
+    P: 107.65, hrKjKwh: 9256.0, pr: 18.4, mExhNom: 293.0, mAirNom: 287.46, tExhNomC: 534.0,
+    etaC0: 0.86, etaHpt0: 0.9023, etaLpt0: 0.9123,
+    c: [[2400, 100.0], [2600, 103.0], [2800, 105.0], [3000, 106.0], [3200, 106.8], [3400, 107.4], [3600, 108.0]],
+    speeds: [2400, 2600, 2800, 3000, 3200, 3400, 3600],
+    grid: {
+      50: [50.5, 52.0, 53.0, 53.5, 54.0, 54.5, 55.0],
+      60: [60.5, 62.0, 63.2, 64.0, 64.5, 65.0, 65.4],
+      70: [70.5, 72.0, 73.5, 74.2, 74.8, 75.2, 75.7],
+      80: [80.0, 82.0, 83.5, 84.2, 84.8, 85.3, 86.0],
+      90: [90.5, 92.5, 94.5, 95.5, 96.2, 96.7, 97.2],
+      100: [100.0, 103.0, 105.0, 106.0, 106.8, 107.4, 108.0]
+    }
+  },
+  50: {
+    id: '50HZ_3000RPM', r: 3000.0, lo: 2100.0, hi: 3150.0,
+    P: 119.9, hrKjKwh: 9266.0, pr: 20.1, mExhNom: 315.0, mAirNom: 308.83, tExhNomC: 552.0,
+    etaC0: 0.86, etaHpt0: 0.8899, etaLpt0: 0.8999,
+    c: [[2000, 109.0], [2200, 112.0], [2400, 115.0], [2600, 117.0], [2800, 119.0], [3000, 120.0]],
+    speeds: [2000, 2200, 2400, 2600, 2800, 3000],
+    grid: {
+      50: [55.0, 57.0, 58.5, 59.5, 60.0, 60.5],
+      60: [66.0, 68.0, 69.5, 71.0, 72.0, 72.5],
+      70: [76.5, 79.0, 81.0, 83.0, 84.0, 84.5],
+      80: [87.0, 90.0, 92.5, 94.0, 95.5, 96.0],
+      90: [98.0, 101.0, 104.0, 106.0, 107.5, 108.0],
+      100: [109.0, 112.0, 115.0, 117.0, 119.0, 120.0]
+    }
+  }
+};
+
+function predictShaftOutputMW(v, lpRpm, loadPct) {
+  const loads = [50, 60, 70, 80, 90, 100];
+  const lClamped = Math.max(50, Math.min(100, loadPct));
+  const sArr = v.speeds;
+  const sClamped = Math.max(sArr[0], Math.min(sArr[sArr.length - 1], lpRpm));
+  const interp1D = ys => {
+    if (sClamped <= sArr[0]) return ys[0];
+    for (let i = 1; i < sArr.length; i++) {
+      if (sClamped <= sArr[i]) {
+        return ys[i - 1] + (ys[i] - ys[i - 1]) * (sClamped - sArr[i - 1]) / (sArr[i] - sArr[i - 1]);
+      }
+    }
+    return ys[ys.length - 1];
+  };
+  let lo = 50, hi = 100;
+  for (const L of loads) { if (L <= lClamped) lo = L; }
+  for (let i = loads.length - 1; i >= 0; i--) { if (loads[i] >= lClamped) hi = loads[i]; }
+  const y0 = interp1D(v.grid[lo]), y1 = interp1D(v.grid[hi]);
+  return lo === hi ? y0 : y0 + (y1 - y0) * (lClamped - lo) / (hi - lo);
+}
+
+/* ==========================================================================
+   3. CALIBRATION ISO EXACTE, VIGV, MARGES POMPAGE, THERMAL SOAK & NOx/CO
+   ========================================================================== */
+function getVariantDesignCalibration(v) {
+  if (v._calib) return v._calib;
+  const T1 = 288.15, P1 = 101325.0, RH = 60.0;
+  const { omega, rAir, rGas } = Thermo.moistAirProps(T1, P1, RH);
+  const etaNom = 3600.0 / v.hrKjKwh;
+  const qFuelNomW = (v.P * 1e6) / etaNom;
+  const mFuelNom = qFuelNomW / 50.0e6;
+  const mAirNom = v.mExhNom - mFuelNom;
+  v.mAirNom = mAirNom;
+
+  const h1 = Thermo.enthalpyAir(T1, omega);
+  const T2is = Thermo.tempFromEntropyAir(T1, v.pr, rAir, omega);
+  const h2 = h1 + (Thermo.enthalpyAir(T2is, omega) - h1) / v.etaC0;
+  const T2 = Thermo.tempFromEnthalpyAir(h2, omega);
+  const P3 = P1 * v.pr * COMB_PRESSURE_RECOVERY;
+  const P4 = P1 * EXHAUST_PRESSURE_RATIO;
+  const T5Target = v.tExhNomC + 273.15;
+
+  const cb = CoolingBleed.evaluate(mAirNom, T1, P1, v.pr, v.etaC0, T2, h2, rAir, omega);
+  const pHptReq = (cb.pCompW + 0.008 * v.P * 1e6) / ETA_MECH;
+  const pLptReq = (v.P * 1e6 + 0.008 * v.P * 1e6) / ETA_MECH;
+
+  const hOff = (mAirNom * h1 + (1.0 - WALL_HEAT_LOSS) * qFuelNomW - (pHptReq - cb.pCompW) - pLptReq) / v.mExhNom
+             - Thermo.enthalpyGas(T5Target, omega, 0.0);
+
+  const mHot = cb.mAirComb + mFuelNom;
+  const hComb = (cb.mAirComb * h2 + (1.0 - WALL_HEAT_LOSS) * qFuelNomW) / mHot;
+  const T3Comb = Thermo.tempFromEnthalpyGas(hComb, omega, hOff);
+
+  const mixHptIn = CoolingBleed.mixGasWithBleed(mHot, Thermo.enthalpyGas(T3Comb, omega, hOff), [
+    { m: cb.mNgv1, h: cb.hBleedHp }
+  ], omega, hOff);
+  const mGasHptNom = mixHptIn.mTot;
+  const T3 = mixHptIn.tMix;
+
+  let loT = 0.82, hiT = 0.95, prHptNom = 4.0, pIntNom = P3 / 4.0, T4MixNom = T3, mGasLptNom = v.mExhNom;
+  for (let iter = 0; iter < 50; iter++) {
+    const et = 0.5 * (loT + hiT);
+    const el = Math.min(0.955, et + 0.01);
+    let lo = 1.1, hi = P3 / P4;
+    for (let i = 0; i < 50; i++) {
+      const mid = 0.5 * (lo + hi);
+      const h4 = mixHptIn.hMix - et * (mixHptIn.hMix - Thermo.enthalpyGas(Thermo.tempFromEntropyGas(T3, mid, rGas, omega), omega, hOff));
+      if (mGasHptNom * (mixHptIn.hMix - h4) < pHptReq) lo = mid; else hi = mid;
+    }
+    prHptNom = 0.5 * (lo + hi);
+    pIntNom = P3 / prHptNom;
+    const h4Nom = mixHptIn.hMix - et * (mixHptIn.hMix - Thermo.enthalpyGas(Thermo.tempFromEntropyGas(T3, prHptNom, rGas, omega), omega, hOff));
+    const mixLpt = CoolingBleed.mixGasWithBleed(mGasHptNom, h4Nom, [
+      { m: cb.mHpt2, h: cb.hBleedHp },
+      { m: cb.mLpt3, h: cb.hBleedLp }
+    ], omega, hOff);
+    mGasLptNom = mixLpt.mTot;
+    T4MixNom = mixLpt.tMix;
+    const h5 = mixLpt.hMix - el * (mixLpt.hMix - Thermo.enthalpyGas(Thermo.tempFromEntropyGas(T4MixNom, pIntNom / P4, rGas, omega), omega, hOff));
+    const pLpCalc = ETA_MECH * mGasLptNom * (mixLpt.hMix - h5) - 0.008 * v.P * 1e6;
+    if (pLpCalc < v.P * 1e6) loT = et; else hiT = et;
+    v.etaHpt0 = et;
+    v.etaLpt0 = el;
+  }
+
+  const kHpt = (mGasHptNom * Math.sqrt(T3)) / (P3 * Math.sqrt(Math.max(1e-9, 1.0 - Math.pow(pIntNom / P3, 2))));
+  const kLpt = (mGasLptNom * Math.sqrt(T4MixNom)) / (pIntNom * Math.sqrt(Math.max(1e-9, 1.0 - Math.pow(P4 / pIntNom, 2))));
+
+  v._calib = {
+    kHpt, kLpt, prHptNom, pIntNom, hOff, etaNom, mAirNom, mFuelNom, tFlameIso: T3Comb,
+    T3Nom: T3, T4MixNom, P3Nom: P3, P4Nom: P4, mGasHptNom, mGasLptNom
+  };
+  return v._calib;
+}
+
+function solveInterTurbinePressure(P3, P4, T3, h3, mGasHpt, mHpt2, hBleedHp, mLpt3, hBleedLp, etaHpt, kLpt, rGas, omega, hOff) {
+  const mGasLpt = mGasHpt + mHpt2 + mLpt3;
+  if (P3 <= P4 * 1.0001 || mGasLpt <= 1e-6) {
+    const pInt = Math.max(P4, Math.min(P3, 0.5 * (P3 + P4)));
+    return { pInt, T4: T3, h4: h3, T4Mix: T3, h4Mix: h3 };
+  }
+
+  const lptResidual = pInt => {
+    const prHpt = P3 / pInt;
+    const T4is = Thermo.tempFromEntropyGas(T3, prHpt, rGas, omega);
+    const h4 = h3 - etaHpt * (h3 - Thermo.enthalpyGas(T4is, omega, hOff));
+    const h4Mix = (mGasHpt * h4 + mHpt2 * hBleedHp + mLpt3 * hBleedLp) / mGasLpt;
+    const T4Mix = Thermo.tempFromEnthalpyGas(h4Mix, omega, hOff);
+    const mSwallowLpt = kLpt * (pInt / Math.sqrt(T4Mix)) * Math.sqrt(Math.max(0.0, 1.0 - Math.pow(P4 / pInt, 2)));
+    return mSwallowLpt - mGasLpt;
+  };
+
+  const lo0 = P4 * 1.000001;
+  const hi0 = P3 * 0.999999;
+  let pInt;
+  if (lo0 >= hi0) {
+    pInt = 0.5 * (P3 + P4);
+  } else {
+    const fLo = lptResidual(lo0);
+    const fHi = lptResidual(hi0);
+    if (fHi <= 0.0) pInt = hi0;
+    else if (fLo >= 0.0) pInt = lo0;
+    else {
+      let lo = lo0, hi = hi0;
+      for (let i = 0; i < 34; i++) {
+        const mid = 0.5 * (lo + hi);
+        if (lptResidual(mid) < 0.0) lo = mid; else hi = mid;
+      }
+      pInt = 0.5 * (lo + hi);
+    }
+  }
+
+  const prHpt = Math.max(1.0, P3 / pInt);
+  const T4is = Thermo.tempFromEntropyGas(T3, prHpt, rGas, omega);
+  const h4 = h3 - etaHpt * (h3 - Thermo.enthalpyGas(T4is, omega, hOff));
+  const T4 = Thermo.tempFromEnthalpyGas(h4, omega, hOff);
+  const h4Mix = (mGasHpt * h4 + mHpt2 * hBleedHp + mLpt3 * hBleedLp) / mGasLpt;
+  const T4Mix = Thermo.tempFromEnthalpyGas(h4Mix, omega, hOff);
+  return { pInt, T4, h4, T4Mix, h4Mix };
+}
+
+const S = {
+  v: 60, ph: 0, t: 0, hp: 0, lp: 0, f: 0, i: 0, spr: 0, pz: false, msg: 'Arrêt', P: 0, ext: false,
+  t1: 288.15, t2: 288.15, t3Comb: 288.15, t3: 288.15, t4: 288.15, t4Mix: 288.15, t5: 288.15, tBleedLp: 288.15,
+  tMetalComb: 288.15, tMetalHp: 288.15, tMetalLp: 288.15, tMetalExh: 288.15, thermalStressK: 0,
+  p2: 101325.0, p3: 101325.0, pInt: 101325.0, p4: 101325.0,
+  pr: 1.0, etaC: 0.86, etaHpt: 0.9023, etaLpt: 0.9123,
+  vigvDeg: 38.0, smCompPct: 22.0, smProcPct: 24.0, omegaHum: 0.00634,
+  mAir: 0, mFuel: 0, mExh: 0, mBleedTot: 0, mNgv1: 0, mHpt2: 0, mLpt3: 0, mGasHpt: 0, mGasLpt: 0,
+  mSwallow: 0, stodolaErrPct: 0,
+  phi: 0, noxPpm: 0, coPpm: 0, etaThPct: 0, massErrPct: 0,
+  pCompMW: 0, pHptMW: 0, pLptMW: 0,
+  hpNetTq: 0, lpNetTq: 0, hpAccel: 0, lpAccel: 0, energyRes: 0,
+  provenance: null, extTimestamp: ''
+};
+const PH = ['ARRÊT', 'LANCEMENT (démarreur)', 'ALLUMAGE', 'MONTÉE EN VITESSE', 'RÉGIME'];
+
+function setV(x) {
+  S.v = +x; S.ph = 0; S.f = 0; S.hp = 0; S.lp = 0; S.P = 0; S.ext = false;
+  S.mAir = 0; S.mFuel = 0; S.mExh = 0; S.pCompMW = 0; S.pHptMW = 0; S.pLptMW = 0; S.pr = 1.0;
+  S.msg = 'Variante changée, arrêt';
+}
+function start() {
+  if (S.ext) S.ext = false;
+  if (S.ph === 0) {
+    S.ph = 1; S.t = 0;
+    S.msg = 'Démarrage plein-pression (séquence lancement HP)';
+  }
+}
+function trip() {
+  if (S.ext) S.ext = false;
+  S.ph = 0; S.f = 0;
+  S.msg = 'Déclenchement : coupure combustible';
+}
+function pz() { S.pz = !S.pz; $('pzb').classList.toggle('on', S.pz); }
+
+function evaluateCycle(v, cal, hpRpm, lpRpm, fuelValve, ph, Ta, Pa, rhPct, lhvJ, deg, ambFactor, loadFrac, mAirHint) {
+  const { omega, rAir, rGas } = Thermo.moistAirProps(Ta, Pa, rhPct);
+  const theta = (Ta * rAir) / (288.15 * 288.15);
+  const delta = Pa / 101325.0;
+  const nCorr = (hpRpm / HPR) / Math.sqrt(theta);
+  const nMap = Math.max(0.15, Math.min(1.15, nCorr));
+
+  const vigvDeg = Math.max(0.0, Math.min(42.0, 38.0 * Math.max(0.0, 1.0 - nCorr) + 12.0 * Math.max(0.0, 1.0 - loadFrac)));
+  const vigvFactor = Math.max(0.55, 1.0 - 0.28 * Math.sin(vigvDeg * Math.PI / 180.0));
+
+  const mFuelMax = (v.P * 1e6 / cal.etaNom) / lhvJ * ambFactor;
+  const mFuel = ph >= 2 ? fuelValve * mFuelMax : 0.0;
+  const mAirGuess = cal.mAirNom * nCorr * vigvFactor * (delta / Math.sqrt(theta)) * (0.96 + 0.04 * deg);
+
+  const evalForMAir = mAirTry => {
+    let mCorr = (mAirTry * Math.sqrt(theta) / delta) / Math.max(1e-6, cal.mAirNom * deg * vigvFactor);
+    mCorr = Math.max(0.10, Math.min(1.20, mCorr));
+
+    const prMap = nCorr > 0.02 ? 1.0 + (v.pr - 1.0) * Math.pow(nMap, 2.1) * (1.2 - 0.2 * mCorr) * (0.88 + 0.12 * vigvFactor) : 1.0;
+    const etaCMap = v.etaC0 * (1.0 - 0.35 * Math.pow(mCorr - nMap, 2)) * (0.7 + 0.3 * nMap);
+    const prActual = Math.max(1.0001, prMap * (0.95 + 0.05 * deg));
+    const etaCActual = Math.max(0.50, Math.min(0.92, etaCMap * deg));
+
+    const T2is = Thermo.tempFromEntropyAir(Ta, prActual, rAir, omega);
+    const h1 = Thermo.enthalpyAir(Ta, omega);
+    const h2is = Thermo.enthalpyAir(T2is, omega);
+    const h2 = h1 + (h2is - h1) / etaCActual;
+    const T2 = Thermo.tempFromEnthalpyAir(h2, omega);
+    const P2 = Pa * prActual;
+    const P3 = P2 * COMB_PRESSURE_RECOVERY;
+    const P4 = Pa * EXHAUST_PRESSURE_RATIO;
+
+    const cb = CoolingBleed.evaluate(mAirTry, Ta, Pa, prActual, etaCActual, T2, h2, rAir, omega);
+    const mHot = cb.mAirComb + mFuel;
+    let T3Comb = T2, T3 = T2, h3 = Thermo.enthalpyGas(T2, omega, cal.hOff);
+    if (mHot + cb.mNgv1 > 1e-6) {
+      const hComb = (cb.mAirComb * h2 + (1.0 - WALL_HEAT_LOSS) * mFuel * lhvJ) / Math.max(mHot, 1e-6);
+      T3Comb = Thermo.tempFromEnthalpyGas(hComb, omega, cal.hOff);
+      const mixHptIn = CoolingBleed.mixGasWithBleed(mHot, Thermo.enthalpyGas(T3Comb, omega, cal.hOff), [
+        { m: cb.mNgv1, h: cb.hBleedHp }
+      ], omega, cal.hOff);
+      h3 = mixHptIn.hMix;
+      T3 = mixHptIn.tMix;
+    }
+
+    const mGasHpt = mHot + cb.mNgv1;
+    const etaHpt = v.etaHpt0 * (0.97 + 0.03 * deg);
+    const etaLpt = v.etaLpt0 * (0.97 + 0.03 * deg);
+
+    const turb = solveInterTurbinePressure(
+      P3, P4, T3, h3, mGasHpt, cb.mHpt2, cb.hBleedHp, cb.mLpt3, cb.hBleedLp, etaHpt, cal.kLpt, rGas, omega, cal.hOff
+    );
+    const mSwallowHpt = P3 > turb.pInt
+      ? cal.kHpt * (P3 / Math.sqrt(T3)) * Math.sqrt(Math.max(0.0, 1.0 - Math.pow(turb.pInt / P3, 2)))
+      : 0.0;
+
+    return {
+      mAir: mAirTry, mFuel, prActual, etaCActual, omega, vigvDeg,
+      T2, h2, P2, P3, pInt: turb.pInt, P4,
+      cb, T3Comb, T3, h3,
+      mGasHpt, mGasLpt: mGasHpt + cb.mHpt2 + cb.mLpt3,
+      etaHpt, etaLpt,
+      T4: turb.T4, h4: turb.h4, T4Mix: turb.T4Mix, h4Mix: turb.h4Mix,
+      mSwallowHpt,
+      residual: mGasHpt - mSwallowHpt
+    };
+  };
+
+  let mAir = Math.max(0.0, mAirGuess);
+  if (nCorr > 0.22) {
+    let mLo = Math.max(0.05 * cal.mAirNom, 0.25 * mAirGuess);
+    let mHi = Math.max(mLo * 1.5, 1.85 * cal.mAirNom * (delta / Math.sqrt(theta)));
+    if (mAirHint > mLo * 1.05 && mAirHint < mHi * 0.95) {
+      const span = Math.max(2.0, 0.08 * cal.mAirNom);
+      const bLo = Math.max(mLo, mAirHint - span);
+      const bHi = Math.min(mHi, mAirHint + span);
+      if (evalForMAir(bLo).residual < 0.0 && evalForMAir(bHi).residual > 0.0) {
+        mLo = bLo; mHi = bHi;
+      }
+    }
+    const rLo = evalForMAir(mLo).residual;
+    const rHi = evalForMAir(mHi).residual;
+    if (rLo < 0.0 && rHi > 0.0) {
+      for (let i = 0; i < 20; i++) {
+        const mMid = 0.5 * (mLo + mHi);
+        if (evalForMAir(mMid).residual < 0.0) mLo = mMid; else mHi = mMid;
+      }
+      const mAirStodola = 0.5 * (mLo + mHi);
+      const blend = Math.min(1.0, Math.max(0.0, (nCorr - 0.22) / 0.04));
+      mAir = (1.0 - blend) * mAirGuess + blend * mAirStodola;
+    }
+  }
+
+  const st = evalForMAir(mAir);
+  const prTotal = Math.max(1.0, st.P3 / st.P4);
+  let pHptW = 0.0, pLptW = 0.0, T5 = st.T4Mix;
+  if (prTotal > 1.0001 && st.mGasHpt > 1e-6) {
+    pHptW = Math.max(0.0, st.mGasHpt * (st.h3 - st.h4));
+    const prLpt = Math.max(1.0, st.pInt / st.P4);
+    const T5is = Thermo.tempFromEntropyGas(st.T4Mix, prLpt, rGas, omega);
+    const h5is = Thermo.enthalpyGas(T5is, omega, cal.hOff);
+    const h5 = st.h4Mix - st.etaLpt * (st.h4Mix - h5is);
+    T5 = Thermo.tempFromEnthalpyGas(h5, omega, cal.hOff);
+    pLptW = Math.max(0.0, st.mGasLpt * (st.h4Mix - h5));
+  }
+
+  const prSurge = 1.0 + (v.pr - 1.0) * (1.18 * Math.pow(nMap, 1.85) + 0.14 * (vigvDeg / 40.0));
+  st.smCompPct = Math.max(0.0, ((prSurge - st.prActual) / Math.max(1.01, st.prActual)) * 100.0);
+  const lpRatio = lpRpm / v.r;
+  st.smProcPct = Math.max(0.0, 24.0 - 11.0 * Math.max(0.0, loadFrac - 0.75) - 18.0 * Math.max(0.0, 0.78 - lpRatio));
+
+  st.pHptW = pHptW;
+  st.pLptW = pLptW;
+  st.T5 = T5;
+  return st;
+}
+
+function shaftAccelerations(v, cal, omegaHp, omegaLp, jHP, jLP, Kp, fuelValve, ph, Ta, Pa, rhPct, lhvJ, deg, ambFactor, loadFrac, mAirHint) {
+  const hpRpm = omegaHp * 30.0 / Math.PI;
+  const lpRpm = omegaLp * 30.0 / Math.PI;
+  const st = evaluateCycle(v, cal, hpRpm, lpRpm, fuelValve, ph, Ta, Pa, rhPct, lhvJ, deg, ambFactor, loadFrac, mAirHint);
+
+  const wHpEff = Math.max(omegaHp, 25.0);
+  const wLpEff = Math.max(omegaLp, 25.0);
+
+  let starterTq = 0.0;
+  if (ph === 1 && hpRpm < 0.28 * HPR) {
+    starterTq = 45000.0;
+  } else if (ph === 2 && hpRpm < 0.38 * HPR) {
+    starterTq = 45000.0 * Math.max(0.0, (0.38 * HPR - hpRpm) / (0.10 * HPR));
+  }
+
+  const hpDriverTq = starterTq + (ETA_MECH * st.pHptW) / wHpEff;
+  const hpLoadTq = st.cb.pCompW / wHpEff;
+  const hpLossTq = (0.008 * v.P * 1e6 * Math.pow(hpRpm / HPR, 2)) / wHpEff;
+  const hpNetTq = hpDriverTq - hpLoadTq - hpLossTq;
+
+  const pProcW = Kp * Math.pow(omegaLp, 3);
+  const lpDriverTq = (ETA_MECH * st.pLptW) / wLpEff;
+  const lpLoadTq = pProcW / wLpEff;
+  const lpLossTq = (0.008 * v.P * 1e6 * Math.pow(lpRpm / v.r, 2)) / wLpEff;
+  const lpNetTq = lpDriverTq - lpLoadTq - lpLossTq;
+
+  return { aHp: hpNetTq / jHP, aLp: lpNetTq / jLP, hpNetTq, lpNetTq, st };
+}
+
+function updateThermalSoak(dt, Ta) {
+  const flowScale = Math.pow(Math.max(0.08, S.mAir / Math.max(1.0, V[S.v].mAirNom)), 0.8);
+  const adv = (tM, tG, tauNom) => {
+    const tau = tauNom / flowScale;
+    return tM + (tG - tM) * (1.0 - Math.exp(-dt / tau));
+  };
+  S.tMetalComb = adv(S.tMetalComb || Ta, 0.55 * S.t2 + 0.45 * S.t3Comb, 45.0);
+  S.tMetalHp   = adv(S.tMetalHp   || Ta, 0.65 * S.t3 + 0.35 * S.t4, 95.0);
+  S.tMetalLp   = adv(S.tMetalLp   || Ta, 0.60 * S.t4Mix + 0.40 * S.t5, 130.0);
+  S.tMetalExh  = adv(S.tMetalExh  || Ta, S.t5, 160.0);
+  S.thermalStressK = Math.abs(S.t3 - S.tMetalHp);
+}
+
+/* Intégration Runge-Kutta d'ordre 4 (RK4) couplée bi-arbre (unique) */
+function step(dt) {
+  if (S.ext || dt <= 0) return;
+  const v = V[S.v];
+  const cal = getVariantDesignCalibration(v);
+  const wLpNominal = v.r * Math.PI / 30.0;
+  const loadPct = +$('ld').value;
+  const loadFrac = loadPct / 100.0;
+  const spFrac = +$('sp').value / 100.0;
+  const jHP = Math.max(500.0, +$('jh').value || 9000.0);
+  const jLP = Math.max(1000.0, +$('jl').value || 25000.0);
+
+  const Ta = (+$('ta').value) + 273.15;
+  const Pa = (+$('pa').value) * 1000.0;
+  const rhPct = +$('rh').value;
+  const lhvJ = Math.max(20.0, +$('lh').value || 50.0) * 1e6;
+  const deg = 1.0 - (+$('dr').value) / 100.0;
+  const ambFactor = $('ca').checked ? (1.0 - 0.007 * ((+$('ta').value) - 15.0)) * ((+$('pa').value) / 101.3) : 1.0;
+
+  S.t1 = Ta;
+
+  // 1. Séquence démarrage & régulateur PI de vitesse LP
+  if (S.ph === 1 && S.hp >= 0.18 * HPR) { S.ph = 2; S.t = 0; }
+  if (S.ph === 2) {
+    S.t += dt;
+    S.f = 0.28;
+    if (S.t > 3.0 && S.hp >= 0.32 * HPR) {
+      S.ph = 3;
+      S.spr = Math.max(S.lp, 0.30 * v.r);
+      S.i = 0.26;
+    }
+  }
+  if (S.ph >= 3) {
+    const targetLp = spFrac * v.r;
+    S.spr += Math.max(-0.12 * v.r * dt, Math.min(0.12 * v.r * dt, targetLp - S.spr));
+    const err = (S.spr - S.lp) / v.r;
+    const uUnclamped = S.i + 16.0 * err;
+    if ((uUnclamped > 0.015 && uUnclamped < 1.0) || (uUnclamped <= 0.015 && err > 0) || (uUnclamped >= 1.0 && err < 0)) {
+      S.i = Math.max(0.015, Math.min(1.0, S.i + 5.5 * err * dt));
+    }
+    const uCmd = Math.max(0.015, Math.min(1.0, S.i + 16.0 * err));
+    S.f += (uCmd - S.f) * Math.min(1.0, dt / 0.30);
+    if (S.ph === 3 && Math.abs(targetLp - S.lp) < 0.02 * v.r) S.ph = 4;
+    S.msg = S.f > 0.995 ? 'Combustible saturé : puissance limitée par le cycle' : PH[S.ph];
+  } else if (S.ph < 2) {
+    S.f = 0.0;
+  }
+
+  // 2. Intégration RK4 couplée bi-arbre
+  const omegaHp0 = S.hp * Math.PI / 30.0;
+  const omegaLp0 = S.lp * Math.PI / 30.0;
+  const Kp = (v.P * 1e6 * loadFrac) / Math.pow(wLpNominal, 3);
+
+  const k1 = shaftAccelerations(v, cal, omegaHp0, omegaLp0, jHP, jLP, Kp, S.f, S.ph, Ta, Pa, rhPct, lhvJ, deg, ambFactor, loadFrac, S.mAir);
+  const k2 = shaftAccelerations(v, cal, Math.max(0.0, omegaHp0 + 0.5 * dt * k1.aHp), Math.max(0.0, omegaLp0 + 0.5 * dt * k1.aLp), jHP, jLP, Kp, S.f, S.ph, Ta, Pa, rhPct, lhvJ, deg, ambFactor, loadFrac, k1.st.mAir);
+  const k3 = shaftAccelerations(v, cal, Math.max(0.0, omegaHp0 + 0.5 * dt * k2.aHp), Math.max(0.0, omegaLp0 + 0.5 * dt * k2.aLp), jHP, jLP, Kp, S.f, S.ph, Ta, Pa, rhPct, lhvJ, deg, ambFactor, loadFrac, k2.st.mAir);
+  const k4 = shaftAccelerations(v, cal, Math.max(0.0, omegaHp0 + dt * k3.aHp), Math.max(0.0, omegaLp0 + dt * k3.aLp), jHP, jLP, Kp, S.f, S.ph, Ta, Pa, rhPct, lhvJ, deg, ambFactor, loadFrac, k3.st.mAir);
+
+  const omegaHp1 = Math.max(0.0, omegaHp0 + (dt / 6.0) * (k1.aHp + 2.0 * k2.aHp + 2.0 * k3.aHp + k4.aHp));
+  const omegaLp1 = Math.max(0.0, omegaLp0 + (dt / 6.0) * (k1.aLp + 2.0 * k2.aLp + 2.0 * k3.aLp + k4.aLp));
+
+  const wHpMid = 0.5 * (omegaHp0 + omegaHp1);
+  const wLpMid = 0.5 * (omegaLp0 + omegaLp1);
+  const pNetHpAvg = (k1.hpNetTq * omegaHp0 + 2.0 * (k2.hpNetTq + k3.hpNetTq) * wHpMid + k4.hpNetTq * omegaHp1) / 6.0;
+  const pNetLpAvg = (k1.lpNetTq * omegaLp0 + 2.0 * (k2.lpNetTq + k3.lpNetTq) * wLpMid + k4.lpNetTq * omegaLp1) / 6.0;
+  const dKinHp = 0.5 * jHP * (omegaHp1 * omegaHp1 - omegaHp0 * omegaHp0);
+  const dKinLp = 0.5 * jLP * (omegaLp1 * omegaLp1 - omegaLp0 * omegaLp0);
+  const resHp = Math.abs(pNetHpAvg * dt - dKinHp) / Math.max(Math.abs(pNetHpAvg * dt), Math.abs(dKinHp), 1.0);
+  const resLp = Math.abs(pNetLpAvg * dt - dKinLp) / Math.max(Math.abs(pNetLpAvg * dt), Math.abs(dKinLp), 1.0);
+
+  const st = k4.st;
+  const dtSafe = Math.max(1e-6, dt);
+  S.hp = omegaHp1 * 30.0 / Math.PI;
+  S.lp = omegaLp1 * 30.0 / Math.PI;
+  S.hpNetTq = k4.hpNetTq;
+  S.lpNetTq = k4.lpNetTq;
+  S.hpAccel = (omegaHp1 - omegaHp0) / dtSafe;
+  S.lpAccel = (omegaLp1 - omegaLp0) / dtSafe;
+  S.energyRes = Math.max(resHp, resLp);
+
+  S.t2 = st.T2; S.t3Comb = st.T3Comb; S.t3 = st.T3;
+  S.t4 = st.T4; S.t4Mix = st.T4Mix; S.t5 = st.T5;
+  S.tBleedLp = st.cb.tBleedLp;
+  S.p2 = st.P2; S.p3 = st.P3; S.pInt = st.pInt; S.p4 = st.P4;
+  S.pr = st.prActual; S.etaC = st.etaCActual; S.etaHpt = st.etaHpt; S.etaLpt = st.etaLpt;
+  S.vigvDeg = st.vigvDeg; S.smCompPct = st.smCompPct; S.smProcPct = st.smProcPct; S.omegaHum = st.omega;
+  S.mAir = st.mAir; S.mFuel = st.mFuel; S.mExh = st.mGasLpt;
+  S.mBleedTot = st.cb.mBleedTot; S.mNgv1 = st.cb.mNgv1; S.mHpt2 = st.cb.mHpt2; S.mLpt3 = st.cb.mLpt3;
+  S.mGasHpt = st.mGasHpt; S.mGasLpt = st.mGasLpt;
+  S.mSwallow = st.mSwallowHpt;
+  S.stodolaErrPct = st.mGasHpt > 1e-6 ? Math.abs(st.mGasHpt - st.mSwallowHpt) / st.mGasHpt * 100.0 : 0.0;
+  S.massErrPct = Math.abs((st.mAir + st.mFuel) - st.mGasLpt) / Math.max(st.mGasLpt, 1e-9) * 100.0;
+  S.pCompMW = st.cb.pCompW / 1e6;
+  S.pHptMW = st.pHptW / 1e6;
+  S.pLptMW = st.pLptW / 1e6;
+
+  // Cinétique Zeldovich NOx (calibrée à 9,0 ppm @ 15 % O2 ISO) & oxydation CO
+  S.phi = st.cb.mAirComb > 1e-6 ? (st.mFuel / st.cb.mAirComb) / 0.0583 : 0.0;
+  if (S.ph >= 2 && st.T3Comb > 950.0) {
+    const arrhenius = Math.exp(38000.0 * (1.0 / cal.tFlameIso - 1.0 / st.T3Comb));
+    const humDamp = 1.0 / (1.0 + 18.0 * Math.max(0.0, st.omega - 0.00634));
+    const pressScale = Math.pow(Math.max(0.25, st.P3 / cal.P3Nom), 0.35);
+    S.noxPpm = Math.max(1.0, Math.min(180.0, 9.0 * arrhenius * humDamp * pressScale));
+
+    const quench = Math.exp(Math.max(0.0, (1480.0 - st.T3Comb) / 135.0));
+    const richFactor = 1.0 + 3.2 * Math.pow(Math.max(0.0, S.phi - 0.62), 2);
+    S.coPpm = Math.min(500.0, 4.5 * quench * richFactor);
+  } else {
+    S.noxPpm = 0.0;
+    S.coPpm = 0.0;
+  }
+
+  S.P = (Kp * Math.pow(omegaLp1, 3)) / 1e6;
+  S.etaThPct = st.mFuel > 1e-6 ? (S.P * 1e6) / (st.mFuel * lhvJ) * 100.0 : 0.0;
+  updateThermalSoak(dt, Ta);
+
+  if (S.lp > 1.10 * v.r || S.hp > 1.12 * HPR) {
+    trip();
+    S.msg = 'SURVITESSE ROTOR : déclenchement de sécurité';
+  }
+}
+
+/* Pont télémétrie lecture seule 100 % conforme à H100_V7.6.2_COUPLED_REFERENCE */
+setInterval(async () => {
+  try {
+    const r = await fetch('/api/h100/state', { cache: 'no-store' });
+    if (!r.ok) return;
+    const d = await r.json();
+    if (d && d.model_id === 'H100_V7.6.2_COUPLED_REFERENCE' && Number.isFinite(Number(d.lp_speed_rpm))) {
+      S.ext = true;
+      S.hp = Number(d.hp_speed_rpm);
+      S.lp = Number(d.lp_speed_rpm);
+      S.t1 = Number(d.t1_k);
+      S.t2 = Number(d.t2_k);
+      S.t3 = Number(d.t3_hp_in_k);
+      S.t4 = Number(d.t4_hp_out_k);
+      S.t5 = Number(d.t5_lp_out_k);
+      S.mAir = Number(d.air_flow_kg_s || 0);
+      S.pCompMW = Number(d.compressor_power_w) / 1e6;
+      S.pHptMW = Number(d.hp_turbine_power_w) / 1e6;
+      S.pLptMW = Number(d.lp_turbine_power_w) / 1e6;
+      S.P = Number(d.process_compressor_power_w) / 1e6;
+      S.hpNetTq = Number(d.hp_net_torque_nm || 0);
+      S.lpNetTq = Number(d.lp_net_torque_nm || 0);
+      S.hpAccel = Number(d.hp_accel_rad_s2 || 0);
+      S.lpAccel = Number(d.lp_accel_rad_s2 || 0);
+      S.f = Math.max(0, Math.min(1, S.P / (V[S.v].P * ETA_NOM)));
+      S.ph = S.lp > 500 ? 4 : 0;
+      S.provenance = d.provenance || null;
+      S.extTimestamp = d.timestamp_utc || '';
+      S.msg = `Télémétrie H100_V7.6.2 (lecture seule) ${S.extTimestamp}`;
+    } else if (typeof d.rpm === 'number') {
+      S.ext = true; S.lp = d.rpm;
+      S.hp = typeof d.hp_rpm === 'number' ? d.hp_rpm : d.rpm * 1.27;
+      S.P = typeof d.power_mw === 'number' ? d.power_mw : S.P;
+      S.f = typeof d.fuel_fraction === 'number' ? d.fuel_fraction : S.f;
+      S.ph = S.lp > 500 ? 4 : 0;
+      S.msg = 'Télémétrie /api/h100/state (lecture seule)';
+    }
+  } catch (_) {}
+}, 1000);
+/* ==========================================================================
+   2. MOTEUR DE RENDU 3D PBR, HDRI PROCEDURAL & ÉCLAIRAGE STUDIO INDUSTRIEL
+   ========================================================================== */
+const R = new THREE.WebGLRenderer({ canvas: $('cv'), antialias: true, powerPreference: 'high-performance' });
+R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+R.toneMapping = THREE.ACESFilmicToneMapping;
+R.toneMappingExposure = 1.22;
+R.shadowMap.enabled = true;
+R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.localClippingEnabled = true;
+
+const sc = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 140);
+
+/* Génération d'une carte d'environnement Studio / Atelier pour reflets métalliques PBR */
+function buildStudioEnvMap(isLight) {
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 512;
+  const ctx = c.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 0, 512);
+  if (isLight) {
+    grad.addColorStop(0.00, '#f8fafc');
+    grad.addColorStop(0.45, '#cbd5e1');
+    grad.addColorStop(0.52, '#64748b');
+    grad.addColorStop(1.00, '#334155');
+  } else {
+    grad.addColorStop(0.00, '#1e3a5f');
+    grad.addColorStop(0.35, '#0f233c');
+    grad.addColorStop(0.50, '#1e293b');
+    grad.addColorStop(0.55, '#09111e');
+    grad.addColorStop(1.00, '#050a12');
+  }
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1024, 512);
+
+  // Boîtes à lumière studio haute intensité (créent les reflets spéculaires nets sur les carters et aubes)
+  ctx.fillStyle = isLight ? 'rgba(255,255,255,0.95)' : 'rgba(224,242,254,0.88)';
+  ctx.fillRect(120, 48, 300, 56);
+  ctx.fillRect(600, 48, 300, 56);
+  // Bande d'accentuation chaude latérale
+  ctx.fillStyle = isLight ? 'rgba(251,191,36,0.45)' : 'rgba(251,146,60,0.42)';
+  ctx.fillRect(80, 215, 360, 22);
+  // Bande d'accentuation froide opposée
+  ctx.fillStyle = isLight ? 'rgba(56,189,248,0.45)' : 'rgba(56,189,248,0.52)';
+  ctx.fillRect(580, 215, 360, 22);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  const pmrem = new THREE.PMREMGenerator(R);
+  pmrem.compileEquirectangularShader();
+  const envRT = pmrem.fromEquirectangular(tex);
+  tex.dispose();
+  pmrem.dispose();
+  return envRT.texture;
+}
+
+let currentTheme = 'dark';
+function applySceneTheme() {
+  const isLight = currentTheme === 'light';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  const bgHex = isLight ? 0xdbe4ef : 0x091220;
+  sc.background = new THREE.Color(bgHex);
+  sc.fog = new THREE.FogExp2(bgHex, isLight ? 0.012 : 0.016);
+  sc.environment = buildStudioEnvMap(isLight);
+  R.toneMappingExposure = isLight ? 1.08 : 1.24;
+  hemiLight.intensity = isLight ? 0.95 : 0.72;
+  keyLight.intensity = isLight ? 1.55 : 1.85;
+}
+
+/* Éclairage studio 4 points + lumières internes dynamiques */
+const hemiLight = new THREE.HemisphereLight(0xeef6ff, 0x1e293b, 0.72);
+sc.add(hemiLight);
+
+const keyLight = new THREE.DirectionalLight(0xfff8ef, 1.85);
+keyLight.position.set(7.5, 13.5, 9.5);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.near = 2;
+keyLight.shadow.camera.far = 36;
+keyLight.shadow.camera.left = -9.5;
+keyLight.shadow.camera.right = 9.5;
+keyLight.shadow.camera.top = 9.5;
+keyLight.shadow.camera.bottom = -9.5;
+keyLight.shadow.bias = -0.0004;
+keyLight.shadow.normalBias = 0.022;
+sc.add(keyLight);
+
+// Lumière de contour (Rim light cyan pour détacher la silhouette métallique)
+const rimLight = new THREE.DirectionalLight(0x60a5fa, 1.15);
+rimLight.position.set(-10, 7, -9);
+sc.add(rimLight);
+
+// Lumière de débouchage inférieur (Under-fill pour révéler tuyauteries, skid et patins)
+const underLight = new THREE.DirectionalLight(0x93c5fd, 0.58);
+underLight.position.set(1, -7, 6);
+sc.add(underLight);
+
+// Lumières internes chambre de combustion & veine chaude turbine
+const combGlow = new THREE.PointLight(0xff6b1a, 0.2, 6.5);
+combGlow.position.set(-0.75, 0, 0);
+sc.add(combGlow);
+
+const turbGlow = new THREE.PointLight(0xff9a3c, 0.15, 5.5);
+turbGlow.position.set(0.85, 0, 0);
+sc.add(turbGlow);
+
+applySceneTheme();
+
+const clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+
+/* ==========================================================================
+   3. MATÉRIAUX PBR & ASSEMBLAGE DÉTAILLÉ DU GROUPE TURBINE H-100 (LIAISONS RENFORCÉES)
+   ========================================================================== */
+const M = (c, m, r, o) => new THREE.MeshStandardMaterial(Object.assign({ color: c, metalness: m, roughness: r, envMapIntensity: 1.18 }, o || {}));
+
+const cas     = M(0x527396, 0.64, 0.28, { side: 2 }); // Admission & compresseur (bleu-acier satiné)
+const casP    = M(0x2563eb, 0.60, 0.28, { side: 2 }); // Compresseur de procédé LNG (bleu industriel)
+const oxidC   = M(0x3b4d63, 0.70, 0.30, { side: 2 }); // Enveloppe chambre combustion & carter accouplement
+const paintC  = M(0x2e644c, 0.56, 0.32, { side: 2 }); // Carters turbine HP/LP & échappement (vert MHI)
+const paint   = M(0x2e644c, 0.56, 0.32);
+const rot     = M(0xe2e8f0, 0.90, 0.18);              // Arbre & disques rotor HP (acier chromé)
+const blade   = M(0xedf2f7, 0.92, 0.16, { side: 2 }); // Aubes compresseur titane/acier
+const stat    = M(0x94a3b8, 0.80, 0.26, { side: 2 }); // Aubes directrices stator & silencieux interne
+const ceram   = M(0xf3e4c3, 0.36, 0.36, { side: 2 }); // Aubes turbine revêtement céramique thermique
+const shHP    = M(0x60a5fa, 0.82, 0.22);              // Arbre central HP
+const shLP    = M(0xeab354, 0.85, 0.22);              // Arbre creux de puissance LP (alliage doré)
+const steel   = M(0xcbd5e1, 0.88, 0.20);              // Brides usinées, soufflets & plans de joint
+const bronze  = M(0xd99b26, 0.84, 0.24);              // Collecteurs combustible & huile
+const bolt    = M(0x1e293b, 0.82, 0.32);              // Boulonnerie
+const skid    = M(0x273549, 0.60, 0.48);              // Châssis skid
+const hot     = M(0xff7b29, 0.18, 0.36, { emissive: 0xff4500, emissiveIntensity: 0, side: 2 });
+const can     = M(0xa5b4c7, 0.65, 0.25, { transparent: true, opacity: 0.42, side: 2 });
+
+/* Hall industriel & skid */
+const hallGrp = new THREE.Group();
+sc.add(hallGrp);
+
+const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(54, 34), M(0x141e2e, 0.12, 0.86));
+floorMesh.rotation.x = -Math.PI / 2;
+floorMesh.position.set(1.2, -1.9, 0);
+floorMesh.receiveShadow = true;
+hallGrp.add(floorMesh);
+
+const gh = new THREE.GridHelper(46, 46, 0x334b6e, 0x1e2e46);
+gh.position.set(1.2, -1.89, 0);
+hallGrp.add(gh);
+
+// Châssis skid IPN & traverses lourdes
+const skidDeck = new THREE.Mesh(new THREE.BoxGeometry(11.8, 0.2, 2.75), skid);
+skidDeck.position.set(1.25, -1.46, 0);
+skidDeck.castShadow = true; skidDeck.receiveShadow = true;
+hallGrp.add(skidDeck);
+
+[-1.2, 1.2].forEach(z => {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(11.8, 0.20, 0.14), steel);
+  b.position.set(1.25, -1.66, z);
+  b.castShadow = true;
+  hallGrp.add(b);
+});
+for (let i = 0; i < 9; i++) {
+  const tr = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.18, 2.55), skid);
+  tr.position.set(-4.1 + i * 1.34, -1.66, 0);
+  hallGrp.add(tr);
+}
+
+/* Groupe principal de la turbine */
+const turbineRoot = new THREE.Group();
+turbineRoot.position.x = -1.3;
+sc.add(turbineRoot);
+
+const order = ['int', 'comp', 'comb', 'hp', 'lp', 'exh', 'proc'], sec = {};
+order.forEach(k => { sec[k] = new THREE.Group(); turbineRoot.add(sec[k]); });
+
+const rotHP = [], rotLP = [], pickMeshes = [];
+const rg = (k, a) => { const g = new THREE.Group(); sec[k].add(g); a.push(g); return g; };
+
+function add(p, geo, mat, x, y, z, modKey) {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x || 0, y || 0, z || 0);
+  m.castShadow = true; m.receiveShadow = true;
+  if (modKey) { m.userData.modKey = modKey; pickMeshes.push(m); }
+  p.add(m);
+  return m;
+}
+function lathe(p, pts, mat, modKey) {
+  const g = new THREE.LatheGeometry(pts.map(a => new THREE.Vector2(a[1], a[0])), 64);
+  g.rotateZ(-Math.PI / 2);
+  return add(p, g, mat, 0, 0, 0, modKey);
+}
+function disc(p, x, r, w, mat, modKey) {
+  const g = new THREE.CylinderGeometry(r, r, w, 40);
+  g.rotateZ(Math.PI / 2);
+  return add(p, g, mat, x, 0, 0, modKey);
+}
+
+/* Géométrie d'aube profilée NACA effilée et vrillée */
+const BG = (() => {
+  const g = new THREE.PlaneGeometry(1, 1, 4, 8), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const u = p.getX(i) + 0.5;        // corde [0..1]
+    const t = p.getY(i) + 0.5;        // envergure [0..1]
+    const chordScale = 1.0 - 0.34 * t;
+    const twist = 0.72 - 1.35 * t;
+    const camber = 0.14 * Math.sin(Math.PI * u) * (1.0 - 0.3 * t);
+    const xLocal = (u - 0.5) * chordScale;
+    const zLocal = camber;
+    p.setXYZ(
+      i,
+      xLocal * Math.cos(twist) - zLocal * Math.sin(twist),
+      p.getY(i),
+      xLocal * Math.sin(twist) + zLocal * Math.cos(twist)
+    );
+  }
+  g.computeVertexNormals();
+  return g;
+})();
+
+function ring(p, x, r, n, len, wd, mat, tilt) {
+  const m = new THREE.InstancedMesh(BG, mat, n), o = new THREE.Object3D();
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 6.2832;
+    o.rotation.set(a, tilt, 0);
+    o.scale.set(wd * 1.95, len, wd * 1.95);
+    o.position.set(x, (r + len / 2) * Math.cos(a), (r + len / 2) * Math.sin(a));
+    o.updateMatrix();
+    m.setMatrixAt(i, o.matrix);
+  }
+  p.add(m);
+  return m;
+}
+
+const v3 = (x, r, a) => new THREE.Vector3(x, r * Math.cos(a), r * Math.sin(a)), UP = new THREE.Vector3(0, 1, 0);
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+
+function aim(p, a, b, r, mat, sg) {
+  const d = new THREE.Vector3().subVectors(b, a);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), sg || 12), mat);
+  m.position.copy(a).addScaledVector(d, 0.5);
+  m.quaternion.setFromUnitVectors(UP, d.normalize());
+  m.castShadow = true; p.add(m); return m;
+}
+function tor(p, x, r, t, mat, y, z) {
+  const g = new THREE.TorusGeometry(r, t, 10, 60);
+  g.rotateY(Math.PI / 2);
+  return add(p, g, mat, x, y, z);
+}
+function torH(p, x, y, z, r, t, mat) {
+  const g = new THREE.TorusGeometry(r, t, 10, 60);
+  g.rotateX(Math.PI / 2);
+  return add(p, g, mat, x, y, z);
+}
+function bolts(p, x, r, n) {
+  const g = new THREE.CylinderGeometry(0.022, 0.022, 0.14, 6);
+  g.rotateZ(Math.PI / 2);
+  const m = new THREE.InstancedMesh(g, bolt, n), o = new THREE.Object3D();
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 6.2832;
+    o.position.set(x, (r + 0.025) * Math.cos(a), (r + 0.025) * Math.sin(a));
+    o.updateMatrix();
+    m.setMatrixAt(i, o.matrix);
+  }
+  p.add(m);
+}
+function boltsH(p, x, y, z, r, n) {
+  const g = new THREE.CylinderGeometry(0.020, 0.020, 0.12, 6);
+  const m = new THREE.InstancedMesh(g, bolt, n), o = new THREE.Object3D();
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 6.2832;
+    o.position.set(x + r * Math.cos(a), y, z + r * Math.sin(a));
+    o.updateMatrix();
+    m.setMatrixAt(i, o.matrix);
+  }
+  p.add(m);
+}
+function roots(p, x, r, n, mat) {
+  const m = new THREE.InstancedMesh(new THREE.BoxGeometry(0.1, 0.05, 0.07), mat, n), o = new THREE.Object3D();
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 6.2832;
+    o.rotation.set(a, 0, 0);
+    o.position.set(x, (r - 0.01) * Math.cos(a), (r - 0.01) * Math.sin(a));
+    o.updateMatrix();
+    m.setMatrixAt(i, o.matrix);
+  }
+  p.add(m);
+}
+
+/* --- A. ADMISSION, SILENCIEUX FILTRANT & LIAISON CARRÉ-ROND (X = -5.02 -> -3.20) --- */
+// 1) Caisson d'admission & silencieux à parois périphériques (X = -4.85 -> -4.16, section ext. 2.36 x 2.36)
+add(sec.int, new THREE.BoxGeometry(0.69, 0.10, 2.36), cas, -4.505,  1.13, 0, 'comp'); // toit
+add(sec.int, new THREE.BoxGeometry(0.69, 0.10, 2.36), cas, -4.505, -1.13, 0, 'comp'); // plancher
+add(sec.int, new THREE.BoxGeometry(0.69, 2.16, 0.10), cas, -4.505, 0,  1.13, 'comp'); // flanc gauche
+add(sec.int, new THREE.BoxGeometry(0.69, 2.16, 0.10), cas, -4.505, 0, -1.13, 'comp'); // flanc droit
+
+// Toit casquette pare-pluie débordant vers l'avant (X = -5.02 -> -4.12) avec rebord goutte-d'eau
+add(sec.int, new THREE.BoxGeometry(0.92, 0.045, 2.48), steel, -4.58, 1.20, 0, 'comp');
+add(sec.int, new THREE.BoxGeometry(0.04, 0.11,  2.48), steel, -5.02, 1.155, 0);
+
+// 4 oreilles de levage en toiture du caisson
+[-4.76, -4.24].forEach(lx => {
+  [-1.06, 1.06].forEach(lz => {
+    add(sec.int, new THREE.BoxGeometry(0.14, 0.11, 0.03), steel, lx, 1.26, lz);
+  });
+});
+
+// 2) Cadre frontal mouluré, meneau central & 11 persiennes pare-pluie inclinées vers l'extérieur (X = -4.85 -> -4.68)
+add(sec.int, new THREE.BoxGeometry(0.06, 2.24, 0.07), steel, -4.85, 0,  1.095);
+add(sec.int, new THREE.BoxGeometry(0.06, 2.24, 0.07), steel, -4.85, 0, -1.095);
+add(sec.int, new THREE.BoxGeometry(0.06, 0.07, 2.26), steel, -4.85,  1.095, 0);
+add(sec.int, new THREE.BoxGeometry(0.06, 0.07, 2.26), steel, -4.85, -1.095, 0);
+add(sec.int, new THREE.BoxGeometry(0.18, 2.16, 0.065), steel, -4.76, 0, 0); // meneau vertical central
+for (let i = 0; i < 11; i++) {
+  const sy = -0.95 + i * 0.19;
+  [-0.535, 0.535].forEach(sz => {
+    const slat = add(sec.int, new THREE.BoxGeometry(0.20, 0.022, 1.00), steel, -4.77, sy, sz, 'comp');
+    slat.rotation.z = 0.42; // bord avant (-X) plus bas pour rejeter la pluie vers l'extérieur
+  });
+}
+
+// 3) 5 baffles acoustiques verticaux internes (silencieux d'aspiration, X = -4.58 -> -4.22)
+[-0.76, -0.38, 0, 0.38, 0.76].forEach(bz => {
+  add(sec.int, new THREE.BoxGeometry(0.36, 2.02, 0.055), stat, -4.40, 0, bz, 'comp');
+  add(sec.int, new THREE.CylinderGeometry(0.028, 0.028, 2.02, 12), steel, -4.58, 0, bz, 'comp');
+});
+[-0.96, 0.96].forEach(by => add(sec.int, new THREE.BoxGeometry(0.04, 0.04, 2.14), steel, -4.40, by, 0));
+
+// 4) Raidisseurs latéraux & portes d'accès de maintenance boulonnées sur les flancs du caisson
+[-4.74, -4.26].forEach(rx => {
+  [-1.19, 1.19].forEach(sz => add(sec.int, new THREE.BoxGeometry(0.05, 2.26, 0.04), steel, rx, 0, sz));
+  add(sec.int, new THREE.BoxGeometry(0.05, 0.04, 2.38), steel, rx, 1.19, 0);
+});
+[-1, 1].forEach(s => {
+  const pz = s * 1.195;
+  add(sec.int, new THREE.BoxGeometry(0.34, 1.32, 0.025), steel, -4.50, -0.04, pz);
+  add(sec.int, new THREE.BoxGeometry(0.28, 1.24, 0.032), cas,   -4.50, -0.04, pz, 'comp');
+  [-0.42, 0.34].forEach(hy => add(sec.int, new THREE.BoxGeometry(0.035, 0.09, 0.045), bronze, -4.34, hy, pz));
+  add(sec.int, new THREE.BoxGeometry(0.03, 0.14, 0.055), bolt, -4.64, -0.04, pz);
+});
+
+// 5) Bride rectangulaire boulonnée de sortie du caisson (X = -4.16)
+add(sec.int, new THREE.BoxGeometry(0.05, 2.44, 0.08), steel, -4.16, 0,  1.18);
+add(sec.int, new THREE.BoxGeometry(0.05, 2.44, 0.08), steel, -4.16, 0, -1.18);
+add(sec.int, new THREE.BoxGeometry(0.05, 0.08, 2.44), steel, -4.16,  1.18, 0);
+add(sec.int, new THREE.BoxGeometry(0.05, 0.08, 2.44), steel, -4.16, -1.18, 0);
+for (let i = -5; i <= 5; i++) {
+  const off = i * 0.21;
+  add(sec.int, new THREE.BoxGeometry(0.11, 0.028, 0.028), bolt, -4.16,  1.19, off);
+  add(sec.int, new THREE.BoxGeometry(0.11, 0.028, 0.028), bolt, -4.16, -1.19, off);
+  add(sec.int, new THREE.BoxGeometry(0.11, 0.028, 0.028), bolt, -4.16, off,  1.19);
+  add(sec.int, new THREE.BoxGeometry(0.11, 0.028, 0.028), bolt, -4.16, off, -1.19);
+}
+
+// 6) Gaine de transition aérodynamique carré-rond à normales extérieures (X = -4.16 -> -3.76)
+(() => {
+  const x0 = -4.16, x1 = -3.76, hw = 1.14, rc = 0.14, r1 = 1.04, nx = 20, na = 96;
+  const sqPt = a => {
+    const ca = Math.cos(a), sa = Math.sin(a);
+    const s = 1 / Math.max(Math.abs(ca), Math.abs(sa), 1e-6);
+    let y = hw * s * ca, z = hw * s * sa;
+    const lim = hw - rc;
+    if (Math.abs(y) > lim && Math.abs(z) > lim) {
+      const cy = y < 0 ? -lim : lim, cz = z < 0 ? -lim : lim;
+      const dy = y - cy, dz = z - cz, d = Math.hypot(dy, dz);
+      if (d > 1e-6) { y = cy + (dy / d) * rc; z = cz + (dz / d) * rc; }
+    }
+    return [y, z];
+  };
+  const pos = [], idx = [];
+  for (let ix = 0; ix <= nx; ix++) {
+    const u = ix / nx, t = u * u * (3 - 2 * u);
+    const px = x0 + u * (x1 - x0);
+    for (let ia = 0; ia <= na; ia++) {
+      const a = (ia / na) * Math.PI * 2;
+      const [ySq, zSq] = sqPt(a);
+      const yCirc = r1 * Math.cos(a), zCirc = r1 * Math.sin(a);
+      pos.push(px, ySq + (yCirc - ySq) * t, zSq + (zCirc - zSq) * t);
+    }
+  }
+  const stride = na + 1;
+  for (let ix = 0; ix < nx; ix++) {
+    for (let ia = 0; ia < na; ia++) {
+      const a = ix * stride + ia, b = a + 1, c = a + stride, d = c + 1;
+      idx.push(a, b, c, b, d, c); // normales orientées vers l'extérieur
+    }
+  }
+  const gTrans = new THREE.BufferGeometry();
+  gTrans.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  gTrans.setIndex(idx);
+  gTrans.computeVertexNormals();
+  add(sec.int, gTrans, cas, 0, 0, 0, 'comp');
+})();
+// 4 nervures d'arête d'angle sur la gaine carré-rond
+[1, -1].forEach(sy => {
+  [1, -1].forEach(sz => {
+    const cOff = 1.14 - 0.14 * (1 - Math.SQRT1_2);
+    aim(sec.int, V3(-4.16, sy * cOff, sz * cOff), V3(-3.76, sy * 1.04 * Math.SQRT1_2, sz * 1.04 * Math.SQRT1_2), 0.022, steel, 8);
+  });
+});
+
+// 7) Bride circulaire boulonnée (X = -3.76) & pavillon convergent d'entrée compresseur (X = -3.76 -> -3.20)
+tor(sec.int, -3.76, 1.055, 0.042, steel);
+bolts(sec.int, -3.76, 1.04, 28);
+lathe(sec.int, [[-3.76, 1.04], [-3.60, 0.87], [-3.45, 0.74], [-3.32, 0.69], [-3.20, 0.66]], cas, 'comp');
+// Plan de joint horizontal boulonné du pavillon (continuité directe avec le carter compresseur)
+[1, -1].forEach(s => {
+  aim(sec.int, V3(-3.74, 0, s * 1.04), V3(-3.20, 0, s * 0.68), 0.034, steel);
+  const bm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.018, 0.018, 0.09, 6), bolt, 6), bo = new THREE.Object3D();
+  for (let i = 0; i < 6; i++) {
+    const t = (i + 0.5) / 6;
+    bo.position.set(-3.74 + 0.54 * t, 0.042, s * (1.04 - 0.36 * t + 0.02));
+    bo.updateMatrix();
+    bm.setMatrixAt(i, bo.matrix);
+  }
+  sec.int.add(bm);
+});
+
+// 8) Piètement portique ancré au sol (Y = -1.90) & longerons de liaison au skid principal (X = -3.35)
+[-4.74, -4.24].forEach(lx => {
+  [-1.02, 1.02].forEach(lz => {
+    add(sec.int, new THREE.BoxGeometry(0.16, 0.82, 0.16), skid, lx, -1.49, lz);
+    add(sec.int, new THREE.BoxGeometry(0.32, 0.05, 0.32), steel, lx, -1.875, lz);
+    [-0.10, 0.10].forEach(dx => [-0.10, 0.10].forEach(dz => {
+      add(sec.int, new THREE.CylinderGeometry(0.014, 0.014, 0.07, 6), bolt, lx + dx, -1.84, lz + dz);
+    }));
+  });
+  add(sec.int, new THREE.BoxGeometry(0.14, 0.14, 2.20), skid, lx, -1.14, 0);
+});
+[-1.02, 1.02].forEach(lz => {
+  add(sec.int, new THREE.BoxGeometry(1.44, 0.18, 0.14), skid, -4.05, -1.46, lz);
+  add(sec.int, new THREE.BoxGeometry(0.24, 0.16, 0.18), steel, -3.35, -1.46, lz); // éclisse de jonction sur l'avant du skid
+  aim(sec.int, V3(-4.74, -1.14, lz), V3(-4.24, -1.84, lz), 0.028, skid, 8);
+  aim(sec.int, V3(-4.24, -1.14, lz), V3(-4.74, -1.84, lz), 0.028, skid, 8);
+});
+
+// 9) Moyeu fixe de palier avant, 6 bras profilés & cône ogival tournant (spinner)
+lathe(sec.int, [[-3.56, 0.25], [-3.20, 0.30]], stat, 'comp');
+for (let i = 0; i < 6; i++) {
+  const a = i / 6 * 6.2832;
+  aim(sec.int, v3(-3.46, 0.25, a), v3(-3.40, 0.71, a), 0.036, steel, 10);
+}
+const intR = rg('int', rotHP);
+lathe(intR, [[-3.98, 0.001], [-3.90, 0.06], [-3.74, 0.17], [-3.56, 0.25]], rot, 'comp');
+lathe(intR, [[-4.01, 0.001], [-3.95, 0.032]], steel, 'comp'); // pointe usinée
+tor(intR, -3.74, 0.172, 0.012, bronze);                        // bague d'équilibrage
+tor(intR, -3.57, 0.250, 0.012, steel);                         // collerette de jonction
+
+/* --- B. COMPRESSEUR AXIAL 17 ÉTAGES + VIGV (X = -3.20 -> +0.20) --- */
+lathe(sec.comp, [[-3.20, 0.66], [-1.50, 0.56], [0.20, 0.46]], cas, 'comp');
+// Aubages directeurs d'entrée variables (VIGV) + anneau externe de commande
+const vigvBlades = [];
+for (let i = 0; i < 32; i++) {
+  const a = (i / 32) * Math.PI * 2;
+  const piv = new THREE.Group();
+  piv.position.set(-3.16, 0.46 * Math.cos(a), 0.46 * Math.sin(a));
+  piv.rotation.x = a;
+  const m = new THREE.Mesh(BG, stat);
+  m.scale.set(0.195, 0.30, 0.195);
+  m.rotation.y = 0.32;
+  piv.add(m);
+  sec.comp.add(piv);
+  vigvBlades.push(m);
+}
+tor(sec.comp, -3.16, 0.70, 0.025, bronze);
+for (let i = 0; i < 16; i++) {
+  const a = i / 16 * 6.2832;
+  aim(sec.comp, v3(-3.16, 0.66, a), v3(-3.16, 0.70, a), 0.015, steel, 8);
+}
+
+const cR = rg('comp', rotHP);
+lathe(cR, [[-3.20, 0.30], [0.20, 0.40]], rot, 'comp');
+for (let i = 0; i < 17; i++) {
+  const t = i / 16, x = -3.02 + i * 0.195;
+  const hr = 0.30 + 0.095 * t, rc = 0.66 - 0.20 * ((x + 3.20) / 3.40), len = Math.max(0.028, rc - hr - 0.022);
+  disc(cR, x, hr + 0.012, 0.055, rot, 'comp');
+  ring(cR, x, hr, 42, len, 0.095, blade, 0.52);
+  if (i < 16) {
+    const rcS = 0.66 - 0.20 * ((x + 0.097 + 3.20) / 3.40);
+    ring(sec.comp, x + 0.097, hr + 0.015, 42, Math.max(0.024, rcS - (hr + 0.015) - 0.020), 0.080, stat, -0.42);
+  }
+}
+
+/* --- C. DIFFUSEUR DE REFOULEMENT & 10 CHAMBRES À FLUX INVERSÉ (X = 0.20 -> 1.32) --- */
+lathe(sec.comb, [[0.18, 0.46], [0.34, 0.74], [0.46, 1.28], [1.16, 1.28], [1.26, 0.88], [1.34, 0.64]], oxidC, 'comb');
+lathe(rg('comb', rotHP), [[0.18, 0.40], [0.45, 0.26], [1.34, 0.24]], shHP, 'comb');
+
+for (let i = 0; i < 10; i++) {
+  const a = i / 10 * 6.2832, b = (i + 1) / 10 * 6.2832;
+  const y = 0.94 * Math.cos(a), z = 0.94 * Math.sin(a);
+  const c = new THREE.CylinderGeometry(0.175, 0.175, 0.88, 24); c.rotateZ(Math.PI / 2);
+  add(sec.comb, c, can, 0.68, y, z, 'comb');
+  const f = new THREE.CylinderGeometry(0.105, 0.065, 0.74, 18); f.rotateZ(Math.PI / 2);
+  add(sec.comb, f, hot, 0.72, y, z, 'comb');
+  aim(sec.comb, v3(1.06, 0.94, a), v3(1.34, 0.51, a), 0.155, steel, 18);
+  aim(sec.comb, v3(0.08, 0.94, a), v3(0.26, 0.94, a), 0.072, bronze, 14);
+  aim(sec.comb, v3(0.22, 1.14, a), v3(0.14, 0.96, a), 0.024, bronze, 10);
+  aim(sec.comb, v3(0.55, 0.94, a), v3(0.55, 0.94, b), 0.024, steel, 10);
+  [0.36, 0.68, 0.98].forEach(x => tor(sec.comb, x, 0.18, 0.013, steel, y, z));
+}
+tor(sec.comb, 0.22, 1.14, 0.042, bronze);
+
+/* --- D. TURBINE HP 2 ÉTAGES (X = 1.34 -> 2.04) --- */
+lathe(sec.hp, [[1.34, 0.64], [1.68, 0.72], [2.04, 0.80]], paintC, 'hp');
+const hR = rg('hp', rotHP);
+lathe(hR, [[1.34, 0.24], [2.04, 0.22]], shHP, 'hp');
+[1.52, 1.86].forEach(x => {
+  disc(hR, x, 0.43, 0.085, rot, 'hp');
+  roots(hR, x, 0.43, 60, bronze);
+  ring(hR, x, 0.43, 60, 0.21, 0.085, ceram, 0.5);
+  tor(hR, x, 0.645, 0.014, steel);
+});
+[1.40, 1.72].forEach((x, idx) => ring(sec.hp, x, 0.41, 38, idx === 0 ? 0.20 : 0.23, 0.085, hot, -0.5));
+
+/* --- E. PALIER INTER-ARBRES & TURBINE LP 2 ÉTAGES (X = 2.04 -> 2.94) --- */
+lathe(sec.lp, [[2.04, 0.80], [2.48, 0.90], [2.94, 1.00]], paintC, 'lp');
+const lR = rg('lp', rotLP);
+lathe(lR, [[2.08, 0.27], [3.60, 0.16], [4.38, 0.14]], shLP, 'lp');
+[2.28, 2.64].forEach(x => {
+  disc(lR, x, 0.51, 0.09, rot, 'lp');
+  roots(lR, x, 0.51, 70, bronze);
+  ring(lR, x, 0.51, 70, 0.31, 0.105, ceram, 0.5);
+  tor(lR, x, 0.825, 0.015, steel);
+});
+[2.14, 2.50].forEach((x, idx) => ring(sec.lp, x, 0.49, 42, idx === 0 ? 0.28 : 0.33, 0.105, hot, -0.5));
+
+/* --- F. DIFFUSEUR D'ÉCHAPPEMENT PERCÉ, CHEMINÉE À SILENCIEUX & CARTER D'ACCOUPLEMENT (X = 2.94 -> 4.52) --- */
+// Enveloppe extérieure du plénum (X = 2.94 -> 4.12) percée d'un piquage circulaire réel sous la cheminée (X = 3.53)
+(() => {
+  const x0 = 2.94, x1 = 4.12, r0 = 1.00, r1 = 1.26;
+  const cx = 3.53, rHole = 0.535;
+  const nx = 56, na = 96;
+  const rAt = x => r0 + (x - x0) / (x1 - x0) * (r1 - r0);
+  const pos = [], uvs = [], idx = [];
+
+  for (let ix = 0; ix <= nx; ix++) {
+    const u = ix / nx;
+    const x = x0 + u * (x1 - x0);
+    const r = rAt(x);
+    for (let ia = 0; ia <= na; ia++) {
+      const v = ia / na;
+      const a = v * Math.PI * 2;
+      let px = x, py = r * Math.cos(a), pz = r * Math.sin(a);
+      // Raccordement net des sommets proches du bord sur l'intersection cylindre/cheminée
+      if (py > 0) {
+        const dx = px - cx, d = Math.hypot(dx, pz);
+        if (d > 1e-5 && Math.abs(d - rHole) < 0.045) {
+          px = cx + dx * (rHole / d);
+          const rr = rAt(px);
+          const s = Math.sqrt(Math.max(0, rr * rr - pz * pz));
+          py = s;
+        }
+      }
+      pos.push(px, py, pz);
+      uvs.push(u, v);
+    }
+  }
+
+  const stride = na + 1;
+  for (let ix = 0; ix < nx; ix++) {
+    for (let ia = 0; ia < na; ia++) {
+      const a = ix * stride + ia;
+      const b = a + 1;
+      const c = a + stride;
+      const d = c + 1;
+      const mx = (pos[a * 3] + pos[b * 3] + pos[c * 3] + pos[d * 3]) * 0.25;
+      const my = (pos[a * 3 + 1] + pos[b * 3 + 1] + pos[c * 3 + 1] + pos[d * 3 + 1]) * 0.25;
+      const mz = (pos[a * 3 + 2] + pos[b * 3 + 2] + pos[c * 3 + 2] + pos[d * 3 + 2]) * 0.25;
+      // Ouverture réelle (trou) au sommet du plénum à l'aplomb de la cheminée d'échappement
+      if (my > 0 && Math.hypot(mx - cx, mz) < rHole * 0.985) continue;
+      idx.push(a, c, b, b, c, d);
+    }
+  }
+
+  const gPlenum = new THREE.BufferGeometry();
+  gPlenum.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  gPlenum.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  gPlenum.setIndex(idx);
+  gPlenum.computeVertexNormals();
+  add(sec.exh, gPlenum, paintC, 0, 0, 0, 'exh');
+})();
+
+// Fond arrière fermé (bulkhead) du plénum d'échappement raccordé au palier (X = 4.12)
+lathe(sec.exh, [[4.12, 1.26], [4.14, 0.86], [4.12, 0.48]], paintC, 'exh');
+// Cône intérieur de diffusion et tunnel de palier arrière (visibles par l'ouverture de la cheminée)
+lathe(sec.exh, [[2.94, 0.30], [4.12, 0.44]], stat, 'exh');
+[3.18, 3.85].forEach(x => [0, 2.094, 4.188].forEach(a => aim(sec.exh, v3(x, 0.30, a), v3(x + 0.06, 1.08, a), 0.045, steel, 12)));
+
+// 8 nervures radiales structurelles sur le fond arrière du plénum d'échappement (X = 4.14)
+for (let i = 0; i < 8; i++) {
+  const a = (i + 0.5) / 8 * 6.2832;
+  aim(sec.exh, v3(4.14, 0.50, a), v3(4.13, 1.23, a), 0.026, paintC, 8);
+}
+
+// Cheminée d'échappement complète (centrée X = 3.53 entre brides X=2.94 et X=4.12) :
+// 1) Collerette de selle épousant exactement la courbure supérieure du plénum (sans pénétrer dedans)
+(() => {
+  const cx = 3.53, rBot = 0.56, rTop = 0.56, yTop = 1.26, nSeg = 64;
+  const rAt = x => 1.00 + (x - 2.94) / (4.12 - 2.94) * 0.26;
+  const pos = [], idx = [];
+  for (let i = 0; i <= nSeg; i++) {
+    const a = (i / nSeg) * Math.PI * 2;
+    const xB = cx + rBot * Math.cos(a), zB = rBot * Math.sin(a);
+    const rr = rAt(xB);
+    const yB = Math.sqrt(Math.max(0.01, rr * rr - zB * zB)) - 0.012;
+    const xT = cx + rTop * Math.cos(a), zT = rTop * Math.sin(a);
+    pos.push(xB, yB, zB, xT, yTop, zT);
+  }
+  for (let i = 0; i < nSeg; i++) {
+    const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+    idx.push(a, c, b, b, c, d);
+  }
+  const gSaddle = new THREE.BufferGeometry();
+  gSaddle.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  gSaddle.setIndex(idx);
+  gSaddle.computeVertexNormals();
+  add(sec.exh, gSaddle, paintC, 0, 0, 0, 'exh');
+})();
+
+// 2) Bride horizontale boulonnée à la base du fût (y = 1.26)
+torH(sec.exh, 3.53, 1.26, 0, 0.58, 0.038, steel);
+boltsH(sec.exh, 3.53, 1.26, 0, 0.59, 20);
+// 3) Fût vertical extérieur + chemise thermique intérieure + couronne sommitale boulonnée
+add(sec.exh, new THREE.CylinderGeometry(0.48, 0.56, 1.44, 40, 1, true), paintC, 3.53, 1.98, 0, 'exh');
+add(sec.exh, new THREE.CylinderGeometry(0.44, 0.51, 1.44, 40, 1, true), stat, 3.53, 1.98, 0, 'exh');
+torH(sec.exh, 3.53, 2.70, 0, 0.47, 0.040, steel);
+boltsH(sec.exh, 3.53, 2.70, 0, 0.48, 18);
+
+// 4) 5 baffles acoustiques (silencieux d'échappement) ajustés dans la chemise intérieure
+[-0.28, -0.14, 0, 0.14, 0.28].forEach(zOff => {
+  const halfChord = Math.sqrt(Math.max(0.04, 0.43 * 0.43 - zOff * zOff));
+  const hBaf = 1.04 - Math.abs(zOff) * 0.30;
+  add(sec.exh, new THREE.BoxGeometry(halfChord * 1.85, hBaf, 0.030), stat, 3.53, 1.96, zOff, 'exh');
+});
+// Traverses supérieures de maintien des baffles acoustiques
+[-0.18, 0.18].forEach(xBar => {
+  const spanZ = Math.sqrt(Math.max(0.04, 0.435 * 0.435 - xBar * xBar)) * 2;
+  add(sec.exh, new THREE.BoxGeometry(0.030, 0.042, spanZ), steel, 3.53 + xBar, 2.48, 0, 'exh');
+});
+
+// Corps de palier arrière turbine (X = 4.06 -> 4.20) + carter de protection accouplement API 671 (X = 4.20 -> 4.46)
+lathe(sec.exh, [[4.06, 0.48], [4.20, 0.48]], steel, 'exh');
+tor(sec.exh, 4.13, 0.50, 0.036, steel);
+bolts(sec.exh, 4.13, 0.49, 16);
+lathe(sec.exh, [[4.20, 0.43], [4.46, 0.43]], oxidC, 'exh');
+tor(sec.exh, 4.20, 0.45, 0.032, steel);
+bolts(sec.exh, 4.20, 0.44, 16);
+tor(sec.exh, 4.46, 0.45, 0.032, steel);
+bolts(sec.exh, 4.46, 0.44, 16);
+
+// Accouplement flexible à double membrane sur l'arbre LP (X=4.33, visible en coupe/transparent)
+disc(lR, 4.25, 0.26, 0.06, steel, 'proc');
+disc(lR, 4.33, 0.22, 0.10, bronze, 'proc');
+disc(lR, 4.41, 0.26, 0.06, steel, 'proc');
+
+/* --- G. COMPRESSEUR DE PROCÉDÉ LNG ENTRAÎNÉ EN DIRECT (X = 4.46 -> 6.62) --- */
+const pR = rg('proc', rotLP);
+disc(pR, 5.55, 0.145, 2.25, shLP, 'proc');
+// Boîte de palier avant / garniture sèche (X = 4.46 -> 4.62) + corps principal (X = 4.62 -> 6.62)
+lathe(sec.proc, [[4.46, 0.46], [4.56, 0.52], [4.62, 0.88], [6.48, 0.88], [6.62, 0.48]], casP, 'proc');
+tor(sec.proc, 4.55, 0.53, 0.034, steel);
+bolts(sec.proc, 4.55, 0.52, 16);
+for (let i = 0; i < 5; i++) {
+  const x = 4.95 + i * 0.31;
+  disc(pR, x, 0.50, 0.10, rot, 'proc');
+  ring(pR, x, 0.50, 18, 0.30, 0.065, blade, 0.42);
+  if (i < 4) disc(sec.proc, x + 0.155, 0.57, 0.032, stat, 'proc');
+}
+[5.02, 6.04].forEach(x => {
+  add(sec.proc, new THREE.CylinderGeometry(0.25, 0.27, 0.65, 24), casP, x, 1.18, 0, 'proc');
+  const fl = new THREE.TorusGeometry(0.27, 0.035, 8, 28); fl.rotateX(Math.PI / 2);
+  add(sec.proc, fl, steel, x, 1.50, 0, 'proc');
+});
+
+/* --- H. BRIDES BOULONNÉES, PLANS DE JOINT & ANCRAGE SUR LE SKID --- */
+[
+  ['comp', -3.20, 0.66], ['comb', 0.18, 0.46], ['comb', 0.46, 1.28], ['comb', 1.16, 1.28],
+  ['hp', 1.34, 0.64], ['hp', 2.04, 0.80], ['lp', 2.94, 1.00], ['exh', 4.12, 1.26],
+  ['proc', 4.62, 0.88], ['proc', 6.48, 0.88]
+].forEach(([k, x, r]) => {
+  tor(sec[k], x, r + 0.022, 0.048, steel);
+  bolts(sec[k], x, r, Math.max(16, Math.round(r * 28)));
+});
+
+// Plans de joint horizontaux boulonnés (demi-carters supérieur / inférieur)
+function jt(k, x1, x2, r1, r2, n) {
+  [1, -1].forEach(s => {
+    aim(sec[k], V3(x1, 0, s * (r1 + 0.02)), V3(x2, 0, s * (r2 + 0.02)), 0.036, steel);
+    const m = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.02, 0.02, 0.10, 6), bolt, n), o = new THREE.Object3D();
+    for (let i = 0; i < n; i++) {
+      const t = (i + 0.5) / n;
+      o.position.set(x1 + (x2 - x1) * t, 0.045, s * (r1 + (r2 - r1) * t + 0.04));
+      o.updateMatrix();
+      m.setMatrixAt(i, o.matrix);
+    }
+    sec[k].add(m);
+  });
+}
+jt('comp', -3.20, 0.18, 0.66, 0.46, 32);
+jt('comb', 0.46, 1.16, 1.28, 1.28, 12);
+jt('hp', 1.34, 2.04, 0.64, 0.80, 8);
+jt('lp', 2.04, 2.94, 0.80, 1.00, 10);
+jt('exh', 2.94, 4.12, 1.00, 1.26, 12);
+
+// Berceaux de support structuraux reliant les paliers et carters au châssis skid (y = -1.36)
+[
+  [-3.45, 0.74, 1.50],
+  [0.48,  1.28, 2.10],
+  [3.55,  1.14, 2.10],
+  [5.55,  0.88, 1.75]
+].forEach(([px, rCas, spanZ]) => {
+  const hLeg = 1.36 - rCas * 0.62;
+  const yCenter = -1.36 + hLeg * 0.5;
+  [-spanZ * 0.46, spanZ * 0.46].forEach(pz => {
+    add(turbineRoot, new THREE.BoxGeometry(0.26, hLeg, 0.22), skid, px, yCenter, pz);
+    add(turbineRoot, new THREE.BoxGeometry(0.42, 0.08, 0.38), steel, px, -1.32, pz);
+  });
+  add(turbineRoot, new THREE.BoxGeometry(0.28, 0.16, spanZ), skid, px, -rCas * 0.72, 0);
+});
+
+// Réservoir d'huile de lubrification & tuyauteries de graissage paliers (avec coudes 90° et brides de piquage)
+add(turbineRoot, new THREE.BoxGeometry(1.05, 0.46, 0.56), paint, -0.85, -1.13, 1.48);
+aim(turbineRoot, V3(-0.85, -1.26, 1.48), V3(4.13, -1.26, 1.48), 0.036, bronze);
+add(turbineRoot, new THREE.SphereGeometry(0.044, 12, 12), bronze, 4.13, -1.26, 1.48);
+[[-3.45, 0.74], [2.04, 0.80], [3.55, 1.14], [4.13, 0.48]].forEach(([bx, br]) => {
+  aim(turbineRoot, V3(bx, -1.26, 1.48), V3(bx, -0.08, 1.48), 0.028, bronze);
+  add(turbineRoot, new THREE.SphereGeometry(0.036, 12, 12), bronze, bx, -0.08, 1.48);
+  aim(turbineRoot, V3(bx, -0.08, 1.48), V3(bx, -0.08, br), 0.028, bronze);
+  tor(turbineRoot, bx, 0.042, 0.014, steel, -0.08, br + 0.01);
+});
+
+/* ==========================================================================
+   4. TRACEURS AÉRODYNAMIQUES & THERMIQUES INTERNES (VISIBLES EN COUPE/TRANSP.)
+   ========================================================================== */
+const N_FLOW = 280;
+const flowMesh = new THREE.InstancedMesh(new THREE.SphereGeometry(0.032, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), N_FLOW);
+turbineRoot.add(flowMesh);
+const flowPts = Array.from({ length: N_FLOW }, (_, i) => ({ u: i / N_FLOW, a: (i * 2.39996) % 6.2832, rf: 0.3 + 0.6 * ((i * 19) % 100) / 100 }));
+const fDummy = new THREE.Object3D(), cAir = new THREE.Color(0x38bdf8), cMid = new THREE.Color(0xfbbf24), cHot = new THREE.Color(0xff4500), cTmp = new THREE.Color();
+
+function updateFlow(dt) {
+  const show = $('fl').checked && S.hp > 50;
+  flowMesh.visible = show;
+  if (!show) return;
+  const spd = 0.08 + 0.42 * Math.min(1.2, S.hp / HPR), heat = Math.min(1, S.f * 1.15);
+  for (let i = 0; i < N_FLOW; i++) {
+    const p = flowPts[i];
+    if (!S.pz) p.u = (p.u + dt * spd) % 1;
+    const x = -3.9 + p.u * 7.9;
+    p.a += dt * (x < 0.2 ? 2.5 : -3.0) * (S.hp / HPR);
+    let r0 = 0.32, r1 = 0.60;
+    if (x < -3.2) { r0 = 0.25; r1 = 0.72; cTmp.copy(cAir); }
+    else if (x < 0.0) { const t = (x + 3.2) / 3.2; r0 = 0.31 + 0.07 * t; r1 = 0.62 - 0.16 * t; cTmp.copy(cAir).lerp(cMid, t * 0.45); }
+    else if (x < 1.3) { r0 = 0.70; r1 = 1.12; cTmp.copy(cMid).lerp(cHot, heat); }
+    else if (x < 2.9) { const t = (x - 1.3) / 1.6; r0 = 0.43 + 0.08 * t; r1 = 0.64 + 0.28 * t; cTmp.copy(cHot).lerp(cMid, t * 0.55 * (1 - 0.3 * heat)); }
+    else { r0 = 0.48; r1 = 1.08; cTmp.copy(cMid).lerp(cAir, 0.35); }
+    const r = r0 + p.rf * (r1 - r0);
+    fDummy.position.set(x, r * Math.cos(p.a), r * Math.sin(p.a));
+    fDummy.scale.set(1 + 2.2 * spd, 0.75, 0.75);
+    fDummy.updateMatrix();
+    flowMesh.setMatrixAt(i, fDummy.matrix);
+    flowMesh.setColorAt(i, cTmp);
+  }
+  flowMesh.instanceMatrix.needsUpdate = true;
+  if (flowMesh.instanceColor) flowMesh.instanceColor.needsUpdate = true;
+}
+
+/* ==========================================================================
+   5. VUES, CAMÉRA, RAYCASTING 3D & FICHES COMPOSANTS
+   ========================================================================== */
+function setView(m) {
+  [cas, casP, oxidC, paintC].forEach(x => {
+    x.transparent = m === 2;
+    x.opacity = m === 2 ? 0.22 : 1;
+    x.depthWrite = m !== 2;
+    x.clippingPlanes = m === 1 ? [clip] : [];
+    x.needsUpdate = true;
+  });
+  [...$('vw').children].forEach((b, i) => b.classList.toggle('on', i === m));
+}
+
+const INFO = {
+  comp: ['Compresseur axial 17 étages', 'Rapport de pression de la brochure : 18,4 (60 Hz) / 20,1 (50 Hz). Entraîné par l’arbre HP.', -1.5],
+  comb: ['10 chambres à flux inversé', 'Système de combustion bas NOx : 9 ppm à 15 % O₂ (brochure).', 0.55],
+  hp:   ['Turbine HP (2 étages)', 'Aubes 1re et 2e refroidies par air. Vitesse nominale HP 4 580 tr/min (MHI Technical Review 2017, hors brochure).', 1.65],
+  lp:   ['Turbine LP / puissance (2 étages)', 'Tuyère 3 refroidie par air. Arbre indépendant : fonctionnement à vitesse variable 70–105 %.', 2.5],
+  exh:  ['Échappement', 'Débit 293 kg/s à 534 °C (60 Hz) ; 315 kg/s à 552 °C (50 Hz) : valeurs nominales ISO.', 3.5],
+  proc: ['Compresseur de procédé (LNG)', 'Entraînement direct : pas de réducteur, ni moteur d’aide, ni VFD ; démarrage à pleine pression. Adapté aux unités LNG de 4 à 6 MTPA.', 5.5]
+};
+
+const DATA = {
+  comp: [['Étages','17, axial','Brochure'],['Rapport de pression','18,4 (60 Hz) / 20,1 (50 Hz)','Brochure'],['Entraînement','arbre HP, 4 580 tr/min','Tech. Review'],['Système d’admission','140 t','Brochure'],['Profils d’aubes, jeux','—','n.d.']],
+  comb: [['Type','10 chambres, flux inversé','Brochure'],['NOx','9 ppm @15 % O₂','Brochure'],['Carburant','gaz naturel, N₂ élevé admis','Brochure'],['Température d’entrée turbine','—','n.d.']],
+  hp:   [['Étages','2, aubes 1 et 2 refroidies par air','Brochure/config'],['Vitesse nominale','4 580 tr/min','Tech. Review'],['Inertie','entrée utilisateur (9 000)','Hypothèse'],['Matériaux, jeux','—','n.d.']],
+  lp:   [['Étages','2, tuyère 3 refroidie par air','Brochure/config'],['Vitesse nominale','3 600 / 3 000 tr/min','Brochure'],['Plage variable','70–105 %','Brochure'],['Puissance arbre','107,65 / 119,9 MW','Brochure'],['Inertie','entrée utilisateur (25 000)','Hypothèse']],
+  exh:  [['Débit','293 / 315 kg/s','Brochure'],['Température','534 / 552 °C','Brochure'],['Système d’échappement','139 t','Brochure'],['Groupe turbine','216 t (50 Hz) / 175 t (60 Hz)','Brochure'],['Encombrement package','≈ 40 × 25 × 17 m','Brochure']],
+  proc: [['Application','compresseur LNG, 4–6 MTPA','Brochure'],['Accouplement','direct, sans réducteur ni VFD','Brochure'],['Démarrage','pleine pression, sans moteur d’aide','Brochure'],['Charge','P ∝ ω³ (modèle)','Hypothèse'],['Carte du compresseur','—','n.d.']]
+};
+
+const lbs = $('lbs'), lbEls = {};
+Object.keys(INFO).forEach(k => {
+  const b = document.createElement('button');
+  b.textContent = INFO[k][0].split(' (')[0].split(' /')[0];
+  b.onclick = () => pick(k);
+  $('ps').appendChild(b);
+
+  const d = document.createElement('div');
+  d.textContent = b.textContent;
+  d.onclick = () => pick(k);
+  lbs.appendChild(d);
+  lbEls[k] = d;
+});
+
+const O = { th: 0.48, ph: 1.18, d: 12.6, tg: new THREE.Vector3(), tgG: new THREE.Vector3(), dG: 12.6 };
+
+function pick(k) {
+  const i = INFO[k], c = s => s === 'n.d.' ? 'var(--bad)' : s === 'Hypothèse' ? 'var(--ac)' : 'var(--ok)';
+  const keys = Object.keys(INFO);
+  [...$('ps').children].forEach((b, idx) => b.classList.toggle('on', keys[idx] === k));
+  $('info').innerHTML = '<b>' + i[0] + '</b><br>' + i[1] + '<table>' + DATA[k].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td style="color:${c(r[2])}">${r[2]}</td></tr>`).join('') + '</table>';
+  $('info').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  O.tgG.set(i[2] - 1.3, 0, 0);
+  O.dG = 6.2;
+}
+
+/* Préréglages caméra rapides en bas de scène */
+[
+  ['Vue Globale', 0, 0.48, 1.18, 12.6, 0],
+  ['Coupe Long.', 0, 0.02, 1.48, 10.2, 1],
+  ['Transparent', 0, 0.35, 1.25, 11.0, 2],
+  ['Admission', -3.8, -0.75, 1.22, 6.8, 0],
+  ['Combustion', -0.75, 0.30, 1.22, 5.8, 1],
+  ['Turbines HP/LP', 0.85, 0.25, 1.25, 5.8, 1],
+  ['Procédé LNG', 4.2, 0.55, 1.20, 6.8, 0]
+].forEach(([lbl, tx, th, ph, d, vm], idx) => {
+  const b = document.createElement('button');
+  b.textContent = lbl;
+  if (idx === 0) b.classList.add('on');
+  b.onclick = () => {
+    [...$('cam-presets').children].forEach(c => c.classList.remove('on'));
+    b.classList.add('on');
+    O.tgG.set(tx, 0, 0); O.th = th; O.ph = ph; O.dG = d;
+    setView(vm);
+  };
+  $('cam-presets').appendChild(b);
+});
+
+const cv = $('cv'), ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let drag = null, downXY = null, hovKey = null;
+cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; downXY = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointerup', e => {
+  if (downXY && Math.hypot(e.clientX - downXY[0], e.clientY - downXY[1]) < 5 && hovKey) pick(hovKey);
+  drag = null; downXY = null;
+});
+cv.addEventListener('pointermove', e => {
+  if (drag) {
+    O.th -= (e.clientX - drag[0]) * 0.008;
+    O.ph = Math.max(0.15, Math.min(2.9, O.ph - (e.clientY - drag[1]) * 0.008));
+    drag = [e.clientX, e.clientY];
+    $('tip').style.display = 'none';
+    return;
+  }
+  const rect = cv.getBoundingClientRect();
+  ptr.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+  ptr.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  ray.setFromCamera(ptr, cam);
+  const hits = ray.intersectObjects(pickMeshes, false);
+  const tip = $('tip');
+  if (hits.length) {
+    hovKey = hits[0].object.userData.modKey;
+    cv.style.cursor = 'pointer';
+    tip.style.display = 'block';
+    tip.style.left = (e.clientX - rect.left + 12) + 'px';
+    tip.style.top = (e.clientY - rect.top + 12) + 'px';
+    tip.textContent = INFO[hovKey][0] + ' · Cliquer pour inspecter';
+  } else {
+    hovKey = null;
+    cv.style.cursor = 'grab';
+    tip.style.display = 'none';
+  }
+});
+cv.addEventListener('wheel', e => { e.preventDefault(); O.dG = Math.max(3, Math.min(24, O.dG * (1 + e.deltaY * 0.001))); }, { passive: false });
+
+function resize() {
+  const m = $('mn');
+  R.setSize(m.clientWidth, m.clientHeight, false);
+  cam.aspect = m.clientWidth / m.clientHeight;
+  cam.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe($('mn'));
+resize();
+
+/* ==========================================================================
+   6. AFFICHAGE COMPLET DES ENTRÉES / SORTIES, SANTÉ, CARTE & TENDANCES
+   ========================================================================== */
+const fm = (x, d) => Number(x).toFixed(d).replace('.', ',');
+
+const HB = { comp: 100, comb: 100, hp: 100, lp: 100, exh: 100, proc: 100 }, BAND = {};
+const col = h => h > 70 ? 'var(--ok)' : h > 40 ? 'var(--warn)' : 'var(--bad)';
+const bandR = { comp: [-1.5, 0.6], comb: [0.55, 1.32], hp: [1.65, 0.73], lp: [2.5, 0.94], exh: [3.5, 1.14], proc: [5.5, 0.94] };
+Object.keys(bandR).forEach(k => {
+  const g = new THREE.TorusGeometry(bandR[k][1], 0.038, 8, 64);
+  g.rotateY(Math.PI / 2);
+  const m = new THREE.MeshStandardMaterial({
+    color: 0x22c55e,
+    roughness: 0.2,
+    metalness: 0.4,
+    emissive: 0x22c55e,
+    emissiveIntensity: 0.5
+  });
+  add(sec[k], g, m, bandR[k][0]);
+  BAND[k] = m;
+});
+
+const HLIST = () => Object.keys(HB).map(k =>
+  `<div><span>${INFO[k][0].split(' (')[0].split(' /')[0]}</span><strong style="color:${col(HB[k])}">${HB[k].toFixed(0)} % ${HB[k] > 70 ? 'OK' : HB[k] > 40 ? 'prévoir' : 'requise'}</strong></div>`
+).join('');
+
+function out() {
+  const v = V[S.v], w = S.lp * Math.PI / 30, lp = S.lp / v.r;
+  const lhvMJ = +$('lh').value || 50;
+  const Pf = S.mFuel * lhvMJ;
+  const iso = Math.abs($('ta').value - 15) < 0.5 && Math.abs($('pa').value - 101.3) < 0.5 && Math.abs($('rh').value - 60) < 1;
+  return {
+    phase: PH[S.ph], hp_rpm: S.hp, lp_rpm: S.lp, lp_pct: lp * 100, lp_range_ok: lp >= 0.7 && lp <= 1.05,
+    fuel_valve_pct: S.f * 100, shaft_power_mw: S.P,
+    brochure_ref_mw: predictShaftOutputMW(v, S.lp, +$('ld').value),
+    torque_lp_knm: w > 1 ? S.P * 1e3 / w : 0,
+    ke_lp_mj: 0.5 * (+$('jl').value || 25000) * w * w / 1e6,
+    fuel_power_mwth: Pf,
+    fuel_flow_kg_s: S.mFuel,
+    air_flow_kg_s: S.mAir,
+    exhaust_flow_kg_s: S.mExh,
+    humidity_ratio: S.omegaHum,
+    vigv_angle_deg: S.vigvDeg,
+    surge_margin_comp_pct: S.smCompPct,
+    surge_margin_proc_pct: S.smProcPct,
+    pr_est: S.hp > 10 ? S.pr : null,
+    t2_k: S.t2, t3_comb_k: S.t3Comb, t3_k: S.t3, t4_k: S.t4, t4_mix_k: S.t4Mix, t5_k: S.t5,
+    t_metal_hp_c: S.tMetalHp - 273.15, t_metal_lp_c: S.tMetalLp - 273.15, thermal_stress_k: S.thermalStressK,
+    bleed_total_kg_s: S.mBleedTot, bleed_ngv1_kg_s: S.mNgv1, bleed_hpt2_kg_s: S.mHpt2, bleed_lpt3_kg_s: S.mLpt3,
+    p_comp_mw: S.pCompMW, p_hpt_mw: S.pHptMW, p_lpt_mw: S.pLptMW,
+    eta_th_pct: S.etaThPct, phi: S.phi, nox_ppm: S.noxPpm, co_ppm: S.coPpm,
+    stodola_residual_pct: S.stodolaErrPct,
+    energy_rel_residual: S.energyRes,
+    iso_site: iso
+  };
+}
+
+function hud() {
+  const o = out(), v = V[S.v], r = (a, b) => `<div><span>${a}</span>${b}</div>`, nd = 'n.d.', run = S.hp > 100;
+  $('lv').textContent = $('ld').value + ' %';
+  $('sv').textContent = $('sp').value + ' % (' + Math.round($('sp').value * v.r / 100) + ' tr/min)';
+  $('exv').textContent = Math.round($('ex').value * 100) + ' %';
+
+  $('hud').innerHTML =
+    '<b>Arbres (couplage bi-arbre)</b>' +
+    r('Phase', o.phase) +
+    r('HP', Math.round(o.hp_rpm) + ' tr/min') +
+    r('LP', Math.round(o.lp_rpm) + ' tr/min (' + fm(o.lp_pct, 1) + ' %)') +
+    r('Plage 70–105 %', S.ph < 3 ? '—' : `<strong style="color:var(--${o.lp_range_ok ? 'ok' : 'bad'})">${o.lp_range_ok ? 'OK' : 'HORS'}</strong>`) +
+    '<b>Puissances & Bilan</b>' +
+    r('Arbre LP', fm(o.shaft_power_mw, 1) + ' / ' + fm(v.P, 2) + ' MW') +
+    r('Réf. grille CSV', fm(o.brochure_ref_mw, 1) + ' MW') +
+    r('Comp / HPT / LPT', run ? `${fm(o.p_comp_mw, 1)} / ${fm(o.p_hpt_mw, 1)} / ${fm(o.p_lpt_mw, 1)} MW` : nd) +
+    r('Couple LP', fm(o.torque_lp_knm, 0) + ' kN·m') +
+    r('Rendement cycle', run && o.eta_th_pct > 0 ? fm(o.eta_th_pct, 2) + ' % PCI' : nd) +
+    '<b>Aérodynamique VIGV & Pompage</b>' +
+    r('Calage VIGV / ω_hum', `${fm(o.vigv_angle_deg, 1)}° · ${(o.humidity_ratio * 1000).toFixed(1)} g/kg`) +
+    r('Marge pomp. Axial / LNG', run ? `${fm(o.surge_margin_comp_pct, 1)} % / ${fm(o.surge_margin_proc_pct, 1)} %` : nd) +
+    '<b>Stations Thermodynamiques Cp(T,ω)</b>' +
+    r('T2 / T3 comb / T3', run ? `${Math.round(o.t2_k)} / ${Math.round(o.t3_comb_k)} / ${Math.round(o.t3_k)} K` : nd) +
+    r('T4 / T4 mix / T5', run ? `${Math.round(o.t4_k)} / ${Math.round(o.t4_mix_k)} K / ${fm(o.t5_k - 273.15, 1)} °C` : nd) +
+    r('T métal HP / LP (ΔT)', `${Math.round(o.t_metal_hp_c)} / ${Math.round(o.t_metal_lp_c)} °C (${Math.round(o.thermal_stress_k)} K)`) +
+    r('Rapport press. PR', o.pr_est ? fm(o.pr_est, 2) : nd) +
+    r('Débits Air / Gaz / Exh', run ? `${fm(o.air_flow_kg_s, 1)} / ${fm(o.fuel_flow_kg_s, 2)} / ${fm(o.exhaust_flow_kg_s, 1)} kg/s` : nd) +
+    r('NOx (Zeldovich) / CO', run ? `${fm(o.nox_ppm, 1)} / ${fm(o.co_ppm, 1)} ppm` : nd) +
+    '<b>Brochure, nominal</b>' +
+    r('Rendement / HR', S.v === 60 ? '38,9 % · 9 256 kJ/kWh' : '38,9 % · 9 266 kJ/kWh') +
+    r('NOx / Échapp.', S.v === 60 ? '9 ppm · 293 kg/s · 534 °C' : '9 ppm · 315 kg/s · 552 °C') +
+    '<b>Santé des composants</b>' +
+    HLIST() +
+    '<b>Site</b>' +
+    r('Conditions', o.iso_site ? 'ISO' : 'hors ISO' + ($('ca').checked ? ' (corrigé)' : ', non corrigé')) +
+    `<div style="display:block;color:var(--mu);font-size:11px;border-bottom:none;padding-top:3px">${S.msg}</div>`;
+}
+function snap() {
+  const j = {
+    variante: S.v + ' Hz',
+    entrees: {
+      charge_pct: +$('ld').value, consigne_lp_pct: +$('sp').value,
+      T_amb_C: +$('ta').value, P_amb_kPa: +$('pa').value, HR_pct: +$('rh').value,
+      PCI_MJ_kg: +$('lh').value, J_LP: +$('jl').value, J_HP: +$('jh').value,
+      derate_pct: +$('dr').value, correction_amb: $('ca').checked
+    },
+    sorties: out(),
+    sante_composants: HB
+  };
+  [...$('ps').children].forEach(b => b.classList.remove('on'));
+  $('info').innerHTML = '<b>État (JSON)</b><pre style="white-space:pre-wrap;user-select:all;font-size:10.5px">' + JSON.stringify(j, null, 1) + '</pre>';
+  $('info').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function wear(dt) {
+  const v = V[S.v], k = dt * $('ts').value / 3600, lp = S.lp / v.r, th = Math.max(0, S.f - 0.8) * 5, run = S.lp > 200 && S.ph >= 2 ? 1 : 0, ov = S.hp > HPR * 1.02 ? 1 : 0;
+  HB.comp -= k * run * (0.4 + 300 * $('dr').value / 100 + 30 * ov);
+  HB.comb -= k * run * (0.4 + 25 * th);
+  HB.hp   -= k * run * (0.4 + 30 * th + 40 * ov);
+  HB.lp   -= k * run * (0.4 + (lp > 1.02 ? 400 * (lp - 1.02) : 0) + (S.ph >= 3 && lp < 0.7 ? 5 : 0));
+  HB.proc -= k * run * (0.4 + ($('ld').value > 90 ? 4 : 0) * lp);
+  HB.exh  -= k * run * (0.4 + 20 * th);
+  for (const q in HB) HB[q] = Math.max(0, HB[q]);
+}
+
+function bands() {
+  const t = performance.now() / 1000;
+  Object.keys(HB).forEach(k => {
+    const h = HB[k], c = new THREE.Color(h > 70 ? 0x22c55e : h > 40 ? 0xf59e0b : 0xef4444);
+    BAND[k].color.copy(c); BAND[k].emissive.copy(c);
+    BAND[k].emissiveIntensity = h > 40 ? 0.35 : 0.55 + 0.45 * Math.sin(t * 6);
+    lbEls[k].style.borderColor = col(h);
+  });
+  $('tav').textContent = $('ta').value + ' °C';
+  $('pav').textContent = $('pa').value + ' kPa';
+  $('rhv').textContent = $('rh').value + ' %';
+  $('drv').textContent = $('dr').value + ' %';
+  $('tsv').textContent = '×' + $('ts').value;
+}
+
+/* Bandeau KPI complet + bouton thème éclairage */
+const KP = [
+  ['Puissance LP', 'MW', '--ok'],
+  ['Vitesse LP', 'tr/min', '--ac'],
+  ['Vitesse HP', 'tr/min', '--ac2'],
+  ['Combustible', '%', '#f59e0b'],
+  ['Rapport P.*', '', '#22d3ee'],
+  ['Couple LP', 'kN·m', '#c084fc'],
+  ['Santé min.', '%', '--ok']
+];
+$('kp').innerHTML =
+  KP.map((k, i) => `<div class="k"><small>${k[0]}</small><i id="k${i}" style="color:${k[2][0] === '-' ? 'var(' + k[2] + ')' : k[2]}">–</i> <small>${k[1]}</small></div>`).join('') +
+  '<div id="mb"></div>' +
+  '<div class="hdr-tools"><button id="thb" onclick="toggleTheme()" title="Basculer éclairage studio sombre / atelier clair">☀ / ☾</button></div>';
+
+function toggleTheme() {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  applySceneTheme();
+  mapDraw();
+  trend();
+}
+
+function kpiUpd() {
+  const o = out(), h = Math.min(...Object.values(HB));
+  const v = [fm(o.shaft_power_mw, 1), Math.round(o.lp_rpm), Math.round(o.hp_rpm), fm(o.fuel_valve_pct, 0), o.pr_est ? fm(o.pr_est, 1) : 'n.d.', fm(o.torque_lp_knm, 0), fm(h, 0)];
+  v.forEach((x, i) => $('k' + i).textContent = x);
+  const mb = $('mb');
+  mb.style.color = col(h);
+  mb.textContent = h > 70 ? 'MAINTENANCE : NOMINAL' : h > 40 ? 'MAINTENANCE : À PRÉVOIR' : 'MAINTENANCE : REQUISE';
+}
+
+/* Carte de fonctionnement & Tendances 4 voies */
+const MP = [];
+function mapDraw() {
+  const c = $('mp').getContext('2d'), st = getComputedStyle(document.documentElement), g = n => st.getPropertyValue(n).trim(), v = V[S.v], lp = S.lp / v.r;
+  c.clearRect(0, 0, 300, 228); c.font = '10px system-ui'; c.textAlign = 'center';
+  [
+    ['LP', lp, lp > 1.05 || (S.ph >= 3 && lp < 0.7) ? 2 : lp > 1 ? 1 : 0, Math.round(S.lp) + ' tr/min'],
+    ['HP', S.hp / HPR, S.hp / HPR > 1.05 ? 2 : S.hp / HPR > 1 ? 1 : 0, Math.round(S.hp) + ' tr/min'],
+    ['P arbre', S.P / v.P, S.P / v.P > 1.03 ? 2 : S.P / v.P > 0.98 ? 1 : 0, fm(S.P, 1) + ' MW']
+  ].forEach((q, i) => {
+    const cx = 50 + i * 100, cy = 58, f = Math.min(1, q[1] / 1.2), cl = ['#22c55e', '#f59e0b', '#ef4444'][q[2]];
+    c.lineWidth = 7; c.lineCap = 'round';
+    c.strokeStyle = g('--ln'); c.beginPath(); c.arc(cx, cy, 35, Math.PI, 2 * Math.PI); c.stroke();
+    c.strokeStyle = cl; c.beginPath(); c.arc(cx, cy, 35, Math.PI, Math.PI + f * Math.PI); c.stroke();
+    c.fillStyle = g('--mu'); c.fillText(q[0], cx, cy - 9);
+    c.fillStyle = cl; c.fillText(q[3], cx, cy + 8);
+  });
+  const x0 = 32, y0 = 94, w = 258, h = 118, xa = v.c[0][0], xb = v.c[v.c.length - 1][0];
+  const X = x => x0 + (Math.max(xa, Math.min(xb, x)) - xa) / (xb - xa) * w, Y = p => y0 + h - p / 130 * h;
+  c.lineWidth = 1; c.lineCap = 'butt'; c.strokeStyle = g('--ln'); c.strokeRect(x0, y0, w, h);
+  c.fillStyle = 'rgba(34,197,94,.11)'; c.fillRect(X(v.lo), y0, X(v.hi) - X(v.lo), h);
+  [1, 0.9, 0.8, 0.7, 0.6, 0.5].forEach((L, k) => {
+    c.beginPath(); c.strokeStyle = k ? g('--mu') : g('--ac'); c.lineWidth = k ? 0.75 : 1.6;
+    v.c.forEach((p, i) => i ? c.lineTo(X(p[0]), Y(p[1] * L)) : c.moveTo(X(p[0]), Y(p[1] * L)));
+    c.stroke();
+  });
+  c.beginPath(); c.setLineDash([4, 3]); c.strokeStyle = '#38bdf8'; c.lineWidth = 1.2;
+  for (let x = xa; x <= xb; x += 20) { const p = v.P * $('ld').value / 100 * Math.pow(x / v.r, 3); x === xa ? c.moveTo(X(x), Y(p)) : c.lineTo(X(x), Y(p)); }
+  c.stroke(); c.setLineDash([]);
+  MP.push([S.lp, S.P]); if (MP.length > 60) MP.shift();
+  c.beginPath(); c.strokeStyle = '#f59e0b'; c.lineWidth = 1.5;
+  MP.forEach((p, i) => i ? c.lineTo(X(p[0]), Y(p[1])) : c.moveTo(X(p[0]), Y(p[1])));
+  c.stroke();
+  c.fillStyle = '#ef4444'; c.beginPath(); c.arc(X(S.lp), Y(S.P), 4, 0, 6.3); c.fill();
+  c.textAlign = 'left'; c.fillStyle = g('--mu');
+  c.fillText('Carte de fonctionnement : P arbre = f(vitesse LP)', 6, 88);
+  c.fillText('courbes brochure 100–50 % · tirets bleus : charge procédé', 6, 224);
+}
+
+const SER = [
+  ['Vitesse LP %', () => S.lp / V[S.v].r * 100, 0, 115, '--ac', v => S.ph >= 3 && (v > 105 || v < 70) ? 2 : v > 100 ? 1 : 0],
+  ['Puissance MW', () => S.P, 0, 130, '--ok', v => v > V[S.v].P * 1.03 ? 2 : v > V[S.v].P * 0.98 ? 1 : 0],
+  ['Combustible %', () => S.f * 100, 0, 100, '--mu', v => v > 98 ? 2 : v > 85 ? 1 : 0],
+  ['Vitesse HP %', () => S.hp / HPR * 100, 0, 110, '--fg', v => v > 105 ? 2 : v > 100 ? 1 : 0]
+], H2 = SER.map(() => []);
+
+function trend() {
+  const c = $('tr').getContext('2d'), st = getComputedStyle(document.documentElement), W = 300, rh = 35;
+  c.clearRect(0, 0, W, 142); c.font = '10px system-ui'; c.strokeStyle = 'rgba(128,128,128,.16)';
+  for (let g = 1; g < 6; g++) { c.beginPath(); c.moveTo(g * W / 6, 0); c.lineTo(g * W / 6, 142); c.stroke(); }
+  SER.forEach((s, k) => {
+    const h = H2[k], v = s[1](); h.push(v); if (h.length > 120) h.shift();
+    const y0 = k * rh + 2, lv = s[5](v), cl = lv === 2 ? '#ef4444' : lv === 1 ? '#f59e0b' : st.getPropertyValue(s[4]);
+    c.strokeStyle = st.getPropertyValue('--ln'); c.lineWidth = 1; c.strokeRect(0.5, y0, W - 1, rh - 4);
+    c.beginPath(); c.strokeStyle = cl; c.lineWidth = 1.5;
+    h.forEach((p, i) => {
+      const x = i / 119 * W, y = y0 + rh - 6 - Math.max(0, Math.min(1, (p - s[2]) / (s[3] - s[2]))) * (rh - 9);
+      i ? c.lineTo(x, y) : c.moveTo(x, y);
+    });
+    c.stroke(); c.fillStyle = cl; c.fillText(s[0] + ' : ' + v.toFixed(1), 6, y0 + 11);
+  });
+}
+
+/* ==========================================================================
+   7. BOUCLE D'ANIMATION 60 FPS
+   ========================================================================== */
+const pv = new THREE.Vector3();
+let last = performance.now(), th = 0, tt = 0;
+
+function loop(n) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (n - last) / 1000);
+  last = n;
+
+  if (!S.pz) {
+    step(dt / 2); step(dt / 2);
+    const k = 0.025 * Math.PI / 30 * dt;
+    rotHP.forEach(g => g.rotation.x += S.hp * k);
+    rotLP.forEach(g => g.rotation.x += S.lp * k);
+    const vigvRad = (S.vigvDeg || 0) * Math.PI / 180.0;
+    for (let i = 0; i < vigvBlades.length; i++) {
+      vigvBlades[i].rotation.y = 0.12 + vigvRad;
+    }
+    wear(dt);
+  }
+
+  hot.emissiveIntensity = S.f * 1.45;
+  combGlow.intensity = 0.15 + S.f * 2.1;
+  turbGlow.intensity = 0.10 + S.f * 1.35;
+
+  const ex = +$('ex').value;
+  order.forEach((k, i) => sec[k].position.x = ex * (i - 3) * 0.8);
+  hallGrp.visible = $('hl').checked;
+
+  O.tg.lerp(O.tgG, 0.08);
+  O.d += (O.dG - O.d) * 0.08;
+  cam.position.set(
+    O.tg.x + O.d * Math.sin(O.ph) * Math.sin(O.th),
+    O.tg.y + O.d * Math.cos(O.ph),
+    O.tg.z + O.d * Math.sin(O.ph) * Math.cos(O.th)
+  );
+  cam.lookAt(O.tg);
+
+  const m = $('mn'), show = $('lb').checked;
+  Object.keys(INFO).forEach(k => {
+    lbEls[k].style.display = show ? '' : 'none';
+    if (!show) return;
+    pv.set(INFO[k][2] - 1.3 + ex * (order.indexOf(k) - 3) * 0.8, 1.45, 0).project(cam);
+    lbEls[k].style.left = (pv.x * 0.5 + 0.5) * m.clientWidth + 'px';
+    lbEls[k].style.top = (-pv.y * 0.5 + 0.5) * m.clientHeight + 'px';
+  });
+
+  updateFlow(dt);
+  bands();
+
+  th += dt; tt += dt;
+  if (th > 0.1) { th = 0; hud(); kpiUpd(); mapDraw(); }
+  if (tt > 0.5) { tt = 0; trend(); }
+
+  R.render(sc, cam);
+}
+
+setView(0);
+hud();
+kpiUpd();
+mapDraw();
+trend();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

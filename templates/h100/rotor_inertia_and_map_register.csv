@@ -1,0 +1,9 @@
+parameter,value,unit,source,uncertainty,validation_status,notes
+hp_rotor_inertia,,kg.m2,OEM_document_or_test,,MISSING,Required for HP transient model
+lp_rotor_inertia,,kg.m2,OEM_document_or_test,,MISSING,Required for LP transient model
+compressor_map_file,,csv,OEM_or_test,,MISSING,Corrected speed/flow/pressure ratio/efficiency
+hp_turbine_map_file,,csv,OEM_or_test,,MISSING,Flow capacity/pressure ratio/efficiency
+lp_turbine_map_file,,csv,OEM_or_test,,MISSING,Flow capacity/pressure ratio/efficiency
+process_compressor_map_file,,csv,OEM_or_test,,MISSING,Map with gas composition and suction/discharge conditions
+control_logic_file,,document,OEM_or_test,,MISSING,Fuel schedule/acceleration/temperature/speed limits
+fuel_composition_file,,csv,gas_chromatograph,,MISSING,Time-aligned composition including nitrogen

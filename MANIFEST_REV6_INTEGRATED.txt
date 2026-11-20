@@ -1,0 +1,32 @@
+TURBINE DIGITAL TWIN H-100 — REV6 BODY INTEGRATION
+
+Core project: V7.8 public-data / H-100 reference branch retained.
+3D frontend: frontend_reference/gas_turbine_3d_reference.html
+Web body: frontend_reference/assets/h100_rev6_body.glb
+Web manifest: frontend_reference/assets/h100_rev6_manifest.json
+CAD source: cad_rev6/step/ (135 component STEP + 48 assembly STEP — excluded from this distribution, see cad_rev6/step/README_STEP_EXCLUS.md)
+CAD generator: cad_rev6/cad/build_h100_rev6.py
+Web mesh generator: visualization_3d/build_rev6_glb.py
+
+Integration properties:
+- 135 STEP-derived display components
+- 8 functional display groups
+- 112,520 triangles in the web mesh
+- mm-to-m conversion in the web viewer
+- HP and LP rotor groups animated independently from state.hp_rpm and state.rpm
+- read-only H-100 JSON bridge retained at /api/h100/state
+- physical engine and SCADA contract not modified by this visualization integration
+
+Verification:
+- REV6 web body tests: 3 passed
+- H-100 thermodynamic coupling, SCADA adapter and mechanical drive tests: 18 passed
+- Inline JavaScript syntax checks: passed
+- Python compile checks: passed
+- GLB parsed and inspected; 135 meshes and all 8 group nodes found
+- Local HTTP static route returned 200 for HTML and GLB
+- Full browser interactive smoke test was not completed in the generation environment.
+
+Engineering limits:
+The REV6 internal dimensions and detailed geometry are engineering reconstruction estimates,
+not OEM-certified drawings. GLB is a display tessellation; STEP B-reps remain the CAD source.
+No CFD/CHT/FEA/rotordynamic or experimental H-100 validation is claimed.

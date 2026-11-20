@@ -1,0 +1,31 @@
+{
+  "release": "7.6.4-ENGINEERING-ASSURANCE",
+  "status": "RESEARCH_PROTOTYPE_NOT_INDUSTRIALLY_QUALIFIED",
+  "h100_variants": {
+    "60HZ_3600RPM": {
+      "rated_lp_speed_rpm": 3600.0,
+      "rated_hp_speed_rpm": 4580.0,
+      "rated_output_kw": 107650.0,
+      "source_status": "OEM_PUBLISHED_REFERENCE_AS_REGISTERED_NOT_CALIBRATION"
+    },
+    "50HZ_3000RPM": {
+      "rated_lp_speed_rpm": 3000.0,
+      "rated_hp_speed_rpm": 4580.0,
+      "rated_output_kw": 119900.0,
+      "source_status": "OEM_PUBLISHED_REFERENCE_AS_REGISTERED_NOT_CALIBRATION"
+    }
+  },
+  "mass_balance_example": "NOT_RUN_NO_SYNCHRONIZED_H100_FLOW_DATA",
+  "validation_boundary": {
+    "software_tests": "Automated tests assess implementation behavior only.",
+    "public_datasets": "SMART-GTPP and UCI datasets remain separate non-H100 machines.",
+    "h100_calibration": "NOT_PERFORMED_NO_H100_SCADA_OR_OEM_MAPS",
+    "independent_h100_validation": "NOT_PERFORMED",
+    "industrial_qualification": "NOT_CLAIMED"
+  },
+  "new_tools": [
+    "explicit two-section mass-flow closure with missing-flow status",
+    "SCADA row quality audit",
+    "seeded Monte Carlo uncertainty propagation"
+  ]
+}

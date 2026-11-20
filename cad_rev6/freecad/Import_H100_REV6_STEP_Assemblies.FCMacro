@@ -1,0 +1,75 @@
+# FreeCAD macro — import each REV6 STEP component as a separately named object.
+# Run from the extracted REV6 package root. Requires FreeCAD with ImportGui.
+import os
+import FreeCAD as App
+import FreeCADGui as Gui
+import ImportGui
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STEP_DIR = os.path.join(ROOT, 'step', 'assemblies')
+OUT_DIR = os.path.join(ROOT, 'freecad')
+OUT_FILE = os.path.join(OUT_DIR, 'H100_REV6_IMPORTED.FCStd')
+
+if not os.path.isdir(STEP_DIR):
+    raise RuntimeError('STEP directory not found: ' + STEP_DIR)
+
+if App.ActiveDocument:
+    App.closeDocument(App.ActiveDocument.Name)
+doc = App.newDocument('H100_REV6')
+
+group_names = [
+    '01_COMPRESSOR', '02_COMBUSTOR', '03_TURBINE_HP', '04_TURBINE_LP',
+    '05_ROTOR_SYSTEM', '06_CASING', '07_BEARING_SYSTEM',
+    '08_AIR_EXHAUST_SYSTEM', '09_FUEL_SYSTEM', '10_BASE_FRAME'
+]
+groups = {name: doc.addObject('App::DocumentObjectGroup', name) for name in group_names}
+
+def group_for(filename):
+    n = filename.upper()
+    if n.startswith('COMP_'): return groups['01_COMPRESSOR']
+    if n.startswith('COMB_'): return groups['02_COMBUSTOR']
+    if n.startswith('HPT_'): return groups['03_TURBINE_HP']
+    if n.startswith('LPT_'): return groups['04_TURBINE_LP']
+    if n.startswith('SHAFT_'): return groups['05_ROTOR_SYSTEM']
+    if n.startswith('CASING_'): return groups['06_CASING']
+    if n.startswith(('BEARING_',)): return groups['07_BEARING_SYSTEM']
+    if n.startswith(('INLET_', 'EXHAUST_')): return groups['08_AIR_EXHAUST_SYSTEM']
+    if n.startswith('FUEL_'): return groups['09_FUEL_SYSTEM']
+    if n.startswith('SKID_'): return groups['10_BASE_FRAME']
+    return groups['06_CASING']
+
+files = sorted(f for f in os.listdir(STEP_DIR) if f.lower().endswith('.step'))
+if len(files) != 48:
+    App.Console.PrintWarning('Expected 48 STEP assembly files; found %d\n' % len(files))
+
+for index, filename in enumerate(files, 1):
+    path = os.path.join(STEP_DIR, filename)
+    before = set(obj.Name for obj in doc.Objects)
+    ImportGui.insert(path, doc.Name)
+    created = [obj for obj in doc.Objects if obj.Name not in before]
+    label = os.path.splitext(filename)[0]
+    for obj in created:
+        # Preserve the filename-derived stable part ID in the document tree.
+        original_label = getattr(obj, 'Label', label)
+        if hasattr(obj, 'Label') and len(created) == 1:
+            obj.Label = label
+        if hasattr(obj, 'addProperty'):
+            try:
+                obj.addProperty('App::PropertyString', 'REV6_Part_ID', 'REV6 Metadata')
+                obj.REV6_Part_ID = original_label
+                obj.addProperty('App::PropertyString', 'REV6_Assembly_ID', 'REV6 Metadata')
+                obj.REV6_Assembly_ID = label
+                obj.addProperty('App::PropertyString', 'REV6_Geometry_Status', 'REV6 Metadata')
+                obj.REV6_Geometry_Status = 'ENGINEERING_ESTIMATE_NOT_OEM_RELEASED'
+            except Exception:
+                pass
+        group_for(filename).addObject(obj)
+    App.Console.PrintMessage('[%03d/%03d] imported %s (%d document objects)\n' %
+                             (index, len(files), filename, len(created)))
+
+doc.recompute()
+Gui.activeDocument().activeView().viewAxonometric()
+Gui.activeDocument().activeView().fitAll()
+os.makedirs(OUT_DIR, exist_ok=True)
+doc.saveAs(OUT_FILE)
+App.Console.PrintMessage('REV6 import complete: %s\n' % OUT_FILE)

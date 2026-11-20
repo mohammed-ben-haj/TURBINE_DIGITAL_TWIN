@@ -1,0 +1,98 @@
+{
+  "release": "V7.8-public-data-integration",
+  "policy": "No parameter, model weight, efficiency, inertia, time constant or failure threshold is transferred between different machines. Each source retains its own machine identity and validation domain.",
+  "sources": [
+    {
+      "id": "MHI_H100_BROCHURE",
+      "name": "Mitsubishi Power H-100 Mechanical Drive brochure",
+      "url": "https://power.mhi.com/catalogue/pdf/H100Mechanical_Drive.pdf",
+      "machine": "Mitsubishi H-100",
+      "data_type": "OEM published ratings, architecture and graph curves",
+      "license": "Manufacturer document; redistribution/use subject to source terms",
+      "integration": "Reference-only; graph digitization explicitly approximate",
+      "status": "INTEGRATED_REFERENCE_AND_APPROXIMATE_CURVE_DIGITIZATION"
+    },
+    {
+      "id": "MENDELEY_5_68MW",
+      "name": "Data-set for Independent Gas turbine for Electricity Generation",
+      "doi": "10.17632/6w3vy3ybhg.3",
+      "url": "https://data.mendeley.com/datasets/6w3vy3ybhg/3",
+      "machine": "Independent 5.68 MW gas turbine, Ota, Nigeria",
+      "data_type": "SCADA-derived measurements; 50 features; six-month 2017 dataset",
+      "license": "CC BY 4.0",
+      "integration": "Generic SCADA ingestion and quality/diagnostic pipeline; no H-100 parameter transfer",
+      "status": "DOWNLOAD_REQUIRED_TO_RUN_DATA_ANALYSIS"
+    },
+    {
+      "id": "UCI_CO_NOX_551",
+      "name": "Gas Turbine CO and NOx Emission Data Set",
+      "doi": "10.24432/C5WC95",
+      "url": "https://archive.ics.uci.edu/dataset/551/gas+turbine+co+and+nox+emission+data+set",
+      "machine": "Gas turbine, north-west Turkey; 2011-2015",
+      "data_type": "36,733 hourly aggregated observations; 11 sensor measures plus year",
+      "license": "CC BY 4.0",
+      "integration": "Chronological 2011-2013 training/validation, 2014-2015 holdout; CO/NOx and TEY benchmark only",
+      "status": "DOWNLOAD_REQUIRED_TO_RUN_NEW_MODELS"
+    },
+    {
+      "id": "SMART_GTPP",
+      "name": "SMART-GTPP",
+      "machine": "Different industrial gas turbine",
+      "data_type": "Power surrogate benchmark",
+      "license": "See data/public/SOURCES_AND_LICENSES.md",
+      "integration": "Extended error stratification and sensitivity; existing V7.7 dataset retained",
+      "status": "EXISTING_DATASET_REUSED_NO_MACHINE_TRANSFER"
+    },
+    {
+      "id": "DARUS_HPC_HPT",
+      "name": "Exergy-Anergy Based Off-Design Performance Model of Turbofan Core Engine",
+      "doi": "10.18419/DARUS-6532",
+      "url": "https://darus.uni-stuttgart.de/dataset.xhtml?persistentId=doi:10.18419/DARUS-6532",
+      "machine": "Turbofan core engine, not H-100",
+      "data_type": "HPC and HPT exergy-anergy maps",
+      "license": "CC BY 4.0",
+      "integration": "Strict map ingestion contract and interpolation framework; actual file format must be inspected after download",
+      "status": "DOWNLOAD_AND_FORMAT_INSPECTION_REQUIRED"
+    },
+    {
+      "id": "NASA_CMAPSS",
+      "name": "NASA C-MAPSS turbofan degradation benchmark",
+      "url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/",
+      "machine": "Simulated aircraft turbofan",
+      "data_type": "Multivariate sensor trajectories and RUL labels",
+      "license": "Check dataset-specific NASA terms",
+      "integration": "RUL algorithm benchmark only; not H-100 life calibration",
+      "status": "DATA_FILES_REQUIRED"
+    },
+    {
+      "id": "STRATH_CODLAG",
+      "name": "Hull, Propeller and Gas Turbine Efficiency Decay",
+      "url": "https://pureportal.strath.ac.uk/",
+      "machine": "Simulated CODLAG propulsion system",
+      "data_type": "Degradation/performance decay simulation",
+      "license": "CC BY-NC as identified in source record; verify current terms",
+      "integration": "Degradation algorithm benchmark only",
+      "status": "DATA_FILES_AND_EXACT_RECORD_REQUIRED"
+    },
+    {
+      "id": "NASA_JHU_PIV",
+      "name": "JHU/NASA axial compressor PIV data",
+      "url": "https://www.nasa.gov/",
+      "machine": "Low-speed axial compressor rig",
+      "data_type": "Experimental flow-field/PIV data",
+      "license": "Verify dataset-specific terms",
+      "integration": "Specialized flow-field method validation; not a H-100 map",
+      "status": "DATA_FILES_AND_EXACT_RECORD_REQUIRED"
+    },
+    {
+      "id": "MHI_H100_ENV_CORRECTIONS",
+      "name": "Mitsubishi H-100 typical environmental performance correction curves",
+      "url": "https://power.mhi.com/products/gasturbines/lineup/h100/",
+      "machine": "Mitsubishi H-100 Series",
+      "data_type": "Typical compressor-inlet-temperature and barometric-pressure correction graphs",
+      "license": "Manufacturer website; terms apply",
+      "integration": "Image URLs registered; curves not digitized yet because source image files were not retrievable in build environment",
+      "status": "OFFICIAL_CURVES_IDENTIFIED_DIGITIZATION_PENDING"
+    }
+  ]
+}

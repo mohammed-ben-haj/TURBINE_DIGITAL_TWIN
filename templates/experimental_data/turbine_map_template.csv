@@ -1,0 +1,5 @@
+corrected_speed_rel,expansion_pressure_ratio,corrected_flow_rel,efficiency
+0.80,8.0,0.80,REPLACE_WITH_OEM
+0.80,8.0,1.00,REPLACE_WITH_OEM
+0.90,8.0,0.80,REPLACE_WITH_OEM
+0.90,8.0,1.00,REPLACE_WITH_OEM

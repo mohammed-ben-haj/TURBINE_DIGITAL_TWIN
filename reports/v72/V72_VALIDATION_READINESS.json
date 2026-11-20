@@ -1,0 +1,131 @@
+{
+  "project": "TURBINE DIGITAL TWIN V7.2",
+  "thermodynamic_reference": {
+    "reference": "NASA-7 N2/O2 ideal-gas mixture, 79/21 molar",
+    "domain_K": [
+      200,
+      1000
+    ],
+    "n_points": 10,
+    "rows": [
+      {
+        "temperature_K": 200.0,
+        "cp_J_kgK": 1009.732099788574,
+        "h_relative_29815_J_kg": -99119.35237165293,
+        "R_J_kgK": 288.19294148044315,
+        "gamma": 1.3994141387366967,
+        "cp_internal_J_kgK": 1001.5,
+        "cp_error_pct": -0.8152756350221744,
+        "h_internal_relative_29815_J_kg": -98440.83524591873,
+        "h_error_pct": 0.6845455599730588
+      },
+      {
+        "temperature_K": 250.0,
+        "cp_J_kgK": 1009.5618011129894,
+        "h_relative_29815_J_kg": -48645.80308323047,
+        "R_J_kgK": 288.19294148044315,
+        "gamma": 1.39950843127224,
+        "cp_internal_J_kgK": 1002.875,
+        "cp_error_pct": -0.6623468821440726,
+        "h_internal_relative_29815_J_kg": -48334.58524591873,
+        "h_error_pct": 0.6397629756040093
+      },
+      {
+        "temperature_K": 300.0,
+        "cp_J_kgK": 1011.4458602766342,
+        "h_relative_29815_J_kg": 1871.077406600001,
+        "R_J_kgK": 288.19294148044315,
+        "gamma": 1.398467719923097,
+        "cp_internal_J_kgK": 1005.0,
+        "cp_error_pct": -0.6372916761823766,
+        "h_internal_relative_29815_J_kg": 1859.1647540812728,
+        "h_error_pct": -0.6366734201753377
+      },
+      {
+        "temperature_K": 400.0,
+        "cp_J_kgK": 1020.8533544623914,
+        "h_relative_29815_J_kg": 103426.60930186941,
+        "R_J_kgK": 288.19294148044315,
+        "gamma": 1.393351321258767,
+        "cp_internal_J_kgK": 1011.5,
+        "cp_error_pct": -0.9162289981715463,
+        "h_internal_relative_29815_J_kg": 102659.16475408127,
+        "h_error_pct": -0.7420184737451958
+      },
+      {
+        "temperature_K": 500.0,
+        "cp_J_kgK": 1036.720533624262,
+        "h_relative_29815_J_kg": 206257.40295988767,
+        "R_J_kgK": 288.19294148044315,
+        "gamma": 1.385013117091709,
+        "cp_internal_J_kgK": 1021.0,
+        "cp_error_pct": -1.5163713956069544,
+        "h_internal_relative_29815_J_kg": 204259.16475408128,
+        "h_error_pct": -0.9688079928917717
+      },
+      {
+        "temperature_K": 600.0,
+        "cp_J_kgK": 1057.5147035956345,
+        "h_relative_29815_J_kg": 310935.2808819774,
+        "R_J_kgK": 288.19294148044315,
+        "gamma": 1.3746065114394772,
+        "cp_internal_J_kgK": 1033.5,
+        "cp_error_pct": -2.270862382715114,
+        "h_internal_relative_29815_J_kg": 306959.1647540813,
+        "h_error_pct": -1.2787600418382077
+      },
+      {
+        "temperature_K": 700.0,
+        "cp_J_kgK": 1081.4045247648687,
+        "h_relative_29815_J_kg": 417863.8638805487,
+        "R_J_kgK": 288.19294148044315,
+        "gamma": 1.3633241717009879,
+        "cp_internal_J_kgK": 1049.0,
+        "cp_error_pct": -2.9965220250871867,
+        "h_internal_relative_29815_J_kg": 411059.1647540813,
+        "h_error_pct": -1.6284488118390164
+      },
+      {
+        "temperature_K": 800.0,
+        "cp_J_kgK": 1106.2600120752968,
+        "h_relative_29815_J_kg": 527248.7065345965,
+        "R_J_kgK": 288.19294148044315,
+        "gamma": 1.3522852243287153,
+        "cp_internal_J_kgK": 1067.5,
+        "cp_error_pct": -3.5036981950187878,
+        "h_internal_relative_29815_J_kg": 516859.1647540813,
+        "h_error_pct": -1.9705201078257162
+      },
+      {
+        "temperature_K": 900.0,
+        "cp_J_kgK": 1129.6525350252223,
+        "h_relative_29815_J_kg": 639067.4326451971,
+        "R_J_kgK": 288.19294148044315,
+        "gamma": 1.3424917175955955,
+        "cp_internal_J_kgK": 1089.0,
+        "cp_error_pct": -3.5986760322114986,
+        "h_internal_relative_29815_J_kg": 624659.1647540813,
+        "h_error_pct": -2.2545770845304776
+      },
+      {
+        "temperature_K": 1000.0,
+        "cp_J_kgK": 1148.8548176679217,
+        "h_relative_29815_J_kg": 753039.8706910058,
+        "R_J_kgK": 288.19294148044315,
+        "gamma": 1.3348503627894701,
+        "cp_internal_J_kgK": 1113.5,
+        "cp_error_pct": -3.0773964755345653,
+        "h_internal_relative_29815_J_kg": 734759.1647540813,
+        "h_error_pct": -2.4275880532261565
+      }
+    ],
+    "max_abs_cp_error_pct": 3.5986760322114986,
+    "max_abs_h_error_pct": 2.4275880532261565,
+    "status": "REFERENCE_CROSSCHECK_ONLY_NOT_OEM_VALIDATION"
+  },
+  "component_register_status": "NOT_INDUSTRIALLY_QUALIFIED",
+  "experimental_validation": "PENDING_EXTERNAL_INDEPENDENT_MEASUREMENTS",
+  "map_calibration": "PENDING_OEM_OR_TEST_MAP_CSV",
+  "uncertainty": "API_AVAILABLE_REQUIRES_ENGINEERING_INPUT_DISTRIBUTIONS",
+  "multi_regime": "EXISTING_SYNTHETIC_SCREENING_CAMPAIGN_IS_NOT_PLANT_VALIDATION"
+}

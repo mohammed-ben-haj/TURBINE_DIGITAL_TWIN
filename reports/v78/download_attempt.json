@@ -1,0 +1,21 @@
+{
+  "network_required": true,
+  "results": {
+    "uci": {
+      "status": "FAILED_OR_API_CHANGED",
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    "mendeley": {
+      "status": "FAILED_OR_API_CHANGED",
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    "darus": {
+      "status": "FAILED_OR_API_CHANGED",
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    },
+    "mhi-corrections": {
+      "status": "FAILED_OR_API_CHANGED",
+      "error": "URLError: <urlopen error [Errno -3] Temporary failure in name resolution>"
+    }
+  }
+}

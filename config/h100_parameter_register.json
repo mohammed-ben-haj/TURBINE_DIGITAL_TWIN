@@ -1,0 +1,95 @@
+{
+  "model_id": "MHI_H100_V7.6.2_PARAMETER_PROVENANCE_REGISTER",
+  "status": "REFERENCE_ONLY_NOT_OEM_CALIBRATED",
+  "classes": [
+    "OEM_PUBLISHED",
+    "MEASURED",
+    "DERIVED",
+    "ESTIMATED",
+    "MISSING"
+  ],
+  "parameters": [
+    {
+      "name": "hp_rated_speed_rpm",
+      "value": 4580.0,
+      "unit": "rpm",
+      "class": "OEM_PUBLISHED",
+      "source": "MHI Technical Review Vol.54 No.3 (2017), H-100 series basic specifications, Table 1",
+      "note": "Not present in supplied H100 Mechanical Drive leaflet; separate source retained."
+    },
+    {
+      "name": "lp_rated_speed_rpm",
+      "value_by_variant": {
+        "60HZ_3600RPM": 3600.0,
+        "50HZ_3000RPM": 3000.0
+      },
+      "unit": "rpm",
+      "class": "OEM_PUBLISHED",
+      "source": "MHI H-100 Mechanical Drive brochure supplied with project"
+    },
+    {
+      "name": "rated_output_kw",
+      "value_by_variant": {
+        "60HZ_3600RPM": 107650.0,
+        "50HZ_3000RPM": 119900.0
+      },
+      "unit": "kW",
+      "class": "OEM_PUBLISHED",
+      "source": "MHI H-100 Mechanical Drive brochure supplied with project",
+      "note": "Output basis: gas-turbine shaft end; ISO conditions."
+    },
+    {
+      "name": "hp_rotor_inertia_kg_m2",
+      "value": null,
+      "unit": "kg.m2",
+      "class": "MISSING",
+      "required_from": "OEM or validated coast-down/identification test"
+    },
+    {
+      "name": "lp_rotor_inertia_kg_m2",
+      "value": null,
+      "unit": "kg.m2",
+      "class": "MISSING",
+      "required_from": "OEM or validated coast-down/identification test"
+    },
+    {
+      "name": "compressor_and_turbine_maps",
+      "value": null,
+      "unit": "n/a",
+      "class": "MISSING",
+      "required_from": "OEM maps or instrumented component test"
+    },
+    {
+      "name": "process_compressor_power_w",
+      "value": null,
+      "unit": "W",
+      "class": "MISSING",
+      "required_from": "Synchronized compressor SCADA or validated compressor model"
+    },
+    {
+      "name": "cp_t_enthalpy_correlations",
+      "value": "FluidThermodynamics Cp(T)",
+      "unit": "J/kg",
+      "class": "ESTIMATED",
+      "note": "Generic property correlations; not calibrated to H-100 fuel/product composition."
+    },
+    {
+      "name": "hp_lp_station_temperatures_and_mass_flows",
+      "value": null,
+      "unit": "K, kg/s",
+      "class": "MISSING",
+      "required_from": "Synchronized H-100 gas-path instrumentation"
+    },
+    {
+      "name": "lp_rated_shaft_end_torque_kNm",
+      "value_by_variant": {
+        "60HZ_3600RPM": 285.5504937307089,
+        "50HZ_3000RPM": 381.653553534365
+      },
+      "unit": "kN.m",
+      "class": "DERIVED",
+      "source": "Derived in V7.7 from OEM-published H-100 shaft-end output rating and LP rated speed",
+      "note": "T=P/omega. Rated reference point only; not measured torque, not internal HP/LP torque split, and not an identified transient torque."
+    }
+  ]
+}

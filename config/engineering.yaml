@@ -1,0 +1,103 @@
+version: "7.5.0"
+model:
+  compressor:
+    pressure_ratio: 12.2
+    efficiency: 0.86
+    nominal_speed_rpm: 9800.0
+    nominal_air_flow_kg_s: 32.0
+  turbine:
+    efficiency: 0.89
+  cooling_bleed:
+    # Keep fixed_fraction until the real cooling-network geometry is identified.
+    # To activate the single-equivalent-orifice model, provide calibrated Cd,
+    # effective area and pressure loss from OEM/inspection data.
+    mode: "fixed_fraction"
+    bleed_ratio: 0.05
+    discharge_coefficient: null
+    orifice_area_m2: null
+    pressure_loss_pa: 0.0
+    gamma: 1.4
+    specific_gas_constant_j_kg_k: 287.05
+    max_bleed_fraction: 0.45
+  shaft:
+    inertia_kg_m2: 450.0
+    nominal_speed_rpm: 9800.0
+  combustion_reduced_order:
+    wsr_volume_m3: 0.045
+    pfr_volume_m3: 0.120
+    fuel_lhv_mj_kg: 50.0
+    calibration_status: "UNCALIBRATED"
+materials:
+  default_alloy: "CMSX_4"
+  parameter_status: "ILLUSTRATIVE_UNCALIBRATED"
+  calibration_data_required: true
+calibration:
+  algorithm: "BOUNDED_NONLINEAR_LEAST_SQUARES_PLUS_ENKF_STATE_ESTIMATION"
+  ensemble_size: 50
+  observation_model_status: "SIMPLIFIED_NOT_PLANT_IDENTIFIED"
+  data_provenance_required: true
+  holdout_validation_fraction_minimum: 0.20
+  calibration_status: "FRAMEWORK_READY_DATA_NOT_PROVIDED"
+safety:
+  classification: "NOT_SIL_CERTIFIED"
+combustion:
+  mode: "cantera"
+  mechanism: "gri30.yaml"
+  fuel_mole_fraction: "CH4:0.95, C2H6:0.03, C3H8:0.01, N2:0.01"
+  oxidizer_mole_fraction: "O2:1.0, N2:3.76"
+  primary_air_fraction: 0.30
+  wsr_volume_m3: 0.045
+  pfr_volume_m3: 0.120
+  pfr_cstr_cells: 20
+  pfr_model: "CSTR_CASCADE_APPROXIMATION"
+  emissions_basis: "DRY_15_PERCENT_O2_REFERENCE"
+turbine_flow_matching:
+  method: "COUPLED_LEAST_SQUARES_FLOW_SPEED_AND_SHAFT_POWER"
+  reference_mass_flow_kg_s: 32.7
+  reference_t3_k: 1400.0
+  reference_pressure_ratio_compressor: 12.2
+  combustor_pressure_recovery: 0.96
+  exhaust_pressure_ratio: 1.03
+  reference_source: "V70_DEMO_DESIGN_POINT_NOT_OEM"
+  matching_solver: "SCIPY_LEAST_SQUARES_UNKNOWN_AIRFLOW_AND_SHAFT_SPEED"
+  unknowns: ["air_flow_kg_s", "shaft_speed_rpm"]
+  residuals: ["turbine_capacity_kg_s", "steady_shaft_power_balance_w"]
+  note: "The default Stodola coefficient remains a demonstration reference until a training dataset and separate holdout are supplied."
+
+validation:
+  integrated_balance_audit: true
+  mass_tolerance_pct: 0.05
+  shaft_power_residual_tolerance_w: 10000.0
+  experimental_validation_status: "NOT_PERFORMED_NO_PLANT_DATA"
+  multi_regime_campaign: "SYNTHETIC_MODEL_REGIME_SWEEP_NOT_EXPERIMENTAL_VALIDATION"
+  combustion_energy_basis_reduced: "AIR_SENSIBLE_ENTHALPY_PLUS_FUEL_LHV; FUEL_SENSIBLE_ENTHALPY_ASSUMED_REFERENCE_ZERO"
+  acceptance_requires_holdout: true
+  holdout_fraction_minimum: 0.20
+  calibration_data_provenance_required: true
+
+# Nominal CLI operating point (same values as V70.5 OperatingInputs defaults).
+operating_conditions:
+  ambient_temperature_k: 288.15
+  ambient_pressure_pa: 101325.0
+  air_flow_kg_s: 32.0
+  fuel_flow_kg_s: 0.70
+  shaft_speed_rpm: 9800.0
+  electrical_load_w: 5000000.0
+  dt_s: 0.1
+
+# Optional standalone life model; illustrative only until material tests are supplied.
+material_model:
+  material_name: "CMSX_4_DEMONSTRATION_ONLY"
+  design_life_hours: 100000.0
+  reference_temperature_k: 1373.15
+  larson_miller_C: 20.0
+  elastic_modulus_pa: 190000000000.0
+  reference_stress_mpa: 120.0
+  reference_life_hours: 100000.0
+  lmp_stress_slope: 3800.0
+  centrifugal_stress_mpa_at_rated: 25.0
+  rated_speed_rpm: 9800.0
+  epsilon_f: 0.35
+  coffin_manson_c: -0.58
+  calibrated: false
+  calibration_data_required: true

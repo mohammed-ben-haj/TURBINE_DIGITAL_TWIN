@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0",
+  "project_version": "V7.8_3D_HYBRID_REV3_DETAIL",
+  "geometry_status": "PROCEDURAL_SCHEMATIC_NOT_OEM_CAD",
+  "coordinate_system": {
+    "shaft_axis": "X",
+    "vertical": "Y",
+    "transverse": "Z",
+    "units": "visualization_units_not_mm"
+  },
+  "views": [
+    "exterior",
+    "cutaway",
+    "exploded"
+  ],
+  "spools": {
+    "HP": {
+      "three_group": "hpRotorGroup",
+      "rpm_state": "state.hp_rpm",
+      "components": [
+        "HP shaft",
+        "10 compressor rotor rows",
+        "2 schematic HP turbine rotor rows"
+      ],
+      "kinematics": {
+        "axis": "X",
+        "rotation_state": "state.hp_rpm",
+        "visual_speed_scale": 0.075,
+        "display_only_scaling": true
+      }
+    },
+    "LP": {
+      "three_group": "lpRotorGroup",
+      "rpm_state": "state.rpm",
+      "components": [
+        "hollow LP torque tube",
+        "2 schematic LP turbine rotor rows"
+      ],
+      "kinematics": {
+        "axis": "X",
+        "rotation_state": "state.rpm",
+        "visual_speed_scale": 0.075,
+        "display_only_scaling": true
+      }
+    }
+  },
+  "stationary_components": [
+    "compressor stator guide vanes",
+    "turbine nozzle guide vanes",
+    "combustor cans",
+    "fuel injector details",
+    "cutaway casing",
+    "exterior casing",
+    "skid",
+    "inlet bellmouth",
+    "exhaust diffuser",
+    "eight schematic swirler vanes per combustor can"
+  ],
+  "telemetry_mapping": {
+    "hp_speed_rpm": "HP rotor angular velocity",
+    "lp_speed_rpm": "LP rotor angular velocity",
+    "t3_hp_in_k": "combustor/flame thermal visual state",
+    "t5_lp_out_k": "exhaust thermal context",
+    "air_flow_kg_s": "air particle animation rate (visual proxy)",
+    "pressures": "telemetry panels only where supplied"
+  },
+  "limitations": [
+    "Blade profiles are stylized and not OEM aerodynamic profiles.",
+    "Stage counts are illustrative and must not be interpreted as confirmed H-100 hardware configuration.",
+    "Particle animation is not CFD.",
+    "Thermal emissivity is a visualization mapping, not a solved conjugate heat-transfer model.",
+    "Local demo HP speed remains a demo state; independent HP/LP speeds are authoritative only when supplied by the telemetry payload.",
+    "Rotor animation uses a documented display-only speed factor of 0.075 to avoid temporal aliasing; telemetry RPM remains unscaled.",
+    "Intake and exhaust particles are qualitative normalized flow tracers, not CFD velocities.",
+    "Swirler vanes are schematic and are not a validated OEM injector design.",
+    "The new lofted blade sections are generic NACA-like visual geometry, not measured H-100 blade sections or aerodynamic design data.",
+    "Bearing housings, casing flange locations, bolt patterns, cooling holes and stiffeners are illustrative mechanical detailing; dimensions and OEM placement are unverified.",
+    "No certified manufacturing clearances, material specifications, finite-element stress validation or CFD validation are implied by the added geometry."
+  ],
+  "flow_visualization": {
+    "inlet_air": {
+      "object": "inletParticleSystem",
+      "driver": "state.air_flow_kg_s",
+      "direction": "positive_X",
+      "meaning": "normalized particle-speed proxy; not CFD"
+    },
+    "exhaust_gas": {
+      "object": "particleSystem",
+      "drivers": [
+        "state.rpm",
+        "state.air_flow_kg_s"
+      ],
+      "direction": "positive_X",
+      "meaning": "normalized particle-speed proxy; not CFD"
+    }
+  },
+  "exploded_view": {
+    "controlled_by": "state.exploded_factor",
+    "components": [
+      "casingGroup",
+      "exteriorCasingMesh",
+      "combustorGroup",
+      "statorGroup",
+      "hpRotorGroup",
+      "lpRotorGroup",
+      "compressorGroup",
+      "turbineGroup"
+    ],
+    "physics_feedback": false
+  },
+  "geometry_detailing": {
+    "blade_geometry": "parametric lofted NACA-like airfoil sections with radial taper, sweep and twist; visualization approximation, not OEM profile",
+    "compressor": [
+      "10 rotor stages retained",
+      "independent stage hubs and web shoulders",
+      "hub edge rings and fastener circles",
+      "lofted 3D rotor and stator airfoils"
+    ],
+    "turbine": [
+      "4 rotor rows retained with existing HP/LP ownership",
+      "wheel web details and rim rings",
+      "schematic tip shroud rings",
+      "fastener circles",
+      "lofted 3D rotor and nozzle-guide airfoils"
+    ],
+    "combustor": [
+      "10 canisters retained",
+      "injector dome and swirler retained and detailed",
+      "liner cooling bands",
+      "schematic dilution/cooling perforations"
+    ],
+    "casing_and_auxiliaries": [
+      "split casing circumferential flange rings",
+      "longitudinal casing stiffeners",
+      "inspection covers and fasteners",
+      "three schematic bearing housings and pedestals",
+      "inlet and exhaust flange hardware",
+      "exhaust diffuser stiffening ribs"
+    ],
+    "preserved_envelope": "Existing main module positions, casing envelope and exterior silhouette retained; details are added within or immediately adjacent to existing envelope."
+  }
+}

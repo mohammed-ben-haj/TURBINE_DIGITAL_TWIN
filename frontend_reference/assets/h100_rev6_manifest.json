@@ -1,0 +1,2867 @@
+{
+  "model": "H100_REV6",
+  "format": "glTF 2.0 binary (GLB)",
+  "source": "REV6 STEP component B-reps",
+  "source_unit": "mm",
+  "browser_unit": "m",
+  "display_transform": {
+    "scale": 0.001,
+    "translate_m": [
+      -0.065,
+      0,
+      0
+    ]
+  },
+  "mesh_tolerance_mm": 3.0,
+  "angular_tolerance_rad": 0.35,
+  "component_count": 135,
+  "triangle_count": 112520,
+  "groups": [
+    "HP_ROTOR",
+    "LP_ROTOR",
+    "STATOR",
+    "CASING",
+    "COMBUSTOR",
+    "COMPRESSOR",
+    "TURBINE",
+    "SKID"
+  ],
+  "parts": [
+    {
+      "part_id": "COMP_IGV_VANES",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_IGV_VANES.step",
+      "vertices": 1496,
+      "triangles": 2856,
+      "bbox_mm": [
+        [
+          -5820.001,
+          -1305.0,
+          -1305.031
+        ],
+        [
+          -5679.985,
+          1305.0,
+          1305.031
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_01",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_01.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -5756.0,
+          -1292.0,
+          -1292.0
+        ],
+        [
+          -5660.0,
+          1292.0,
+          1292.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_01",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_01.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -5700.001,
+          -1300.0,
+          -1290.535
+        ],
+        [
+          -5544.98,
+          1300.0,
+          1290.535
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_01",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_01.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -5550.0,
+          -1291.375,
+          -1291.375
+        ],
+        [
+          -5404.985,
+          1291.375,
+          1291.375
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_02",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_02.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -5456.0,
+          -1270.75,
+          -1270.75
+        ],
+        [
+          -5360.0,
+          1270.75,
+          1270.75
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_02",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_02.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -5400.0,
+          -1278.75,
+          -1269.356
+        ],
+        [
+          -5246.142,
+          1278.75,
+          1269.356
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_02",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_02.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -5250.0,
+          -1270.125,
+          -1270.125
+        ],
+        [
+          -5104.985,
+          1270.125,
+          1270.125
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_03",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_03.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -5156.0,
+          -1249.5,
+          -1249.5
+        ],
+        [
+          -5060.0,
+          1249.5,
+          1249.5
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_03",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_03.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -5100.0,
+          -1257.5,
+          -1248.178
+        ],
+        [
+          -4947.305,
+          1257.5,
+          1248.178
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_03",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_03.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -4950.0,
+          -1248.875,
+          -1248.875
+        ],
+        [
+          -4804.985,
+          1248.875,
+          1248.875
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_04",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_04.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -4856.0,
+          -1228.25,
+          -1228.25
+        ],
+        [
+          -4760.0,
+          1228.25,
+          1228.25
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_04",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_04.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -4800.0,
+          -1236.25,
+          -1227.003
+        ],
+        [
+          -4648.468,
+          1236.25,
+          1227.003
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_04",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_04.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -4650.0,
+          -1227.625,
+          -1227.625
+        ],
+        [
+          -4504.986,
+          1227.625,
+          1227.625
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_05",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_05.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -4556.0,
+          -1207.0,
+          -1207.0
+        ],
+        [
+          -4460.0,
+          1207.0,
+          1207.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_05",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_05.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -4500.0,
+          -1215.0,
+          -1205.829
+        ],
+        [
+          -4349.631,
+          1215.0,
+          1205.829
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_05",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_05.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -4350.0,
+          -1206.375,
+          -1206.375
+        ],
+        [
+          -4204.986,
+          1206.375,
+          1206.375
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_06",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_06.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -4256.0,
+          -1185.75,
+          -1185.75
+        ],
+        [
+          -4160.0,
+          1185.75,
+          1185.75
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_06",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_06.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -4200.0,
+          -1193.75,
+          -1184.657
+        ],
+        [
+          -4050.794,
+          1193.75,
+          1184.657
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_06",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_06.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -4050.0,
+          -1185.125,
+          -1185.125
+        ],
+        [
+          -3904.986,
+          1185.125,
+          1185.125
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_07",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_07.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -3956.0,
+          -1164.5,
+          -1164.5
+        ],
+        [
+          -3860.0,
+          1164.5,
+          1164.5
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_07",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_07.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -3900.0,
+          -1172.5,
+          -1163.488
+        ],
+        [
+          -3751.957,
+          1172.5,
+          1163.488
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_07",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_07.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -3750.0,
+          -1163.875,
+          -1163.875
+        ],
+        [
+          -3604.986,
+          1163.875,
+          1163.875
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_08",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_08.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -3656.0,
+          -1143.25,
+          -1143.25
+        ],
+        [
+          -3560.0,
+          1143.25,
+          1143.25
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_08",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_08.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -3600.0,
+          -1151.25,
+          -1142.32
+        ],
+        [
+          -3453.12,
+          1151.25,
+          1142.32
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_08",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_08.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -3450.0,
+          -1142.625,
+          -1142.625
+        ],
+        [
+          -3304.986,
+          1142.625,
+          1142.625
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_09",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_09.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -3356.0,
+          -1122.0,
+          -1122.0
+        ],
+        [
+          -3260.0,
+          1122.0,
+          1122.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_09",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_09.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -3300.0,
+          -1130.0,
+          -1121.155
+        ],
+        [
+          -3154.283,
+          1130.0,
+          1121.155
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_09",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_09.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -3150.0,
+          -1121.375,
+          -1121.375
+        ],
+        [
+          -3004.986,
+          1121.375,
+          1121.375
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_10",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_10.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -3056.0,
+          -1100.75,
+          -1100.75
+        ],
+        [
+          -2960.0,
+          1100.75,
+          1100.75
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_10",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_10.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -3000.0,
+          -1108.75,
+          -1099.991
+        ],
+        [
+          -2855.445,
+          1108.75,
+          1099.991
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_10",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_10.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -2850.0,
+          -1100.125,
+          -1100.125
+        ],
+        [
+          -2704.987,
+          1100.125,
+          1100.125
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_11",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_11.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -2756.0,
+          -1079.5,
+          -1079.5
+        ],
+        [
+          -2660.0,
+          1079.5,
+          1079.5
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_11",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_11.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -2700.0,
+          -1087.5,
+          -1078.83
+        ],
+        [
+          -2556.608,
+          1087.5,
+          1078.83
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_11",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_11.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -2550.0,
+          -1078.875,
+          -1078.875
+        ],
+        [
+          -2404.987,
+          1078.875,
+          1078.875
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_12",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_12.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -2456.0,
+          -1058.25,
+          -1058.25
+        ],
+        [
+          -2360.0,
+          1058.25,
+          1058.25
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_12",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_12.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -2400.0,
+          -1066.25,
+          -1057.671
+        ],
+        [
+          -2257.771,
+          1066.25,
+          1057.671
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_12",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_12.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -2250.0,
+          -1057.625,
+          -1057.625
+        ],
+        [
+          -2104.987,
+          1057.625,
+          1057.625
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_13",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_13.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -2156.0,
+          -1037.0,
+          -1037.0
+        ],
+        [
+          -2060.0,
+          1037.0,
+          1037.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_13",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_13.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -2100.0,
+          -1045.0,
+          -1036.514
+        ],
+        [
+          -1958.934,
+          1045.0,
+          1036.514
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_13",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_13.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -1950.0,
+          -1036.375,
+          -1036.375
+        ],
+        [
+          -1804.987,
+          1036.375,
+          1036.375
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_14",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_14.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -1856.0,
+          -1015.75,
+          -1015.75
+        ],
+        [
+          -1760.0,
+          1015.75,
+          1015.75
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_14",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_14.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -1800.0,
+          -1023.75,
+          -1015.359
+        ],
+        [
+          -1660.097,
+          1023.75,
+          1015.359
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_14",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_14.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -1650.0,
+          -1015.125,
+          -1015.125
+        ],
+        [
+          -1504.987,
+          1015.125,
+          1015.125
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_15",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_15.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -1556.0,
+          -994.5,
+          -994.5
+        ],
+        [
+          -1460.0,
+          994.5,
+          994.5
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_15",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_15.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -1500.0,
+          -1002.5,
+          -994.206
+        ],
+        [
+          -1359.895,
+          1002.5,
+          994.206
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_15",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_15.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -1350.0,
+          -993.875,
+          -993.875
+        ],
+        [
+          -1204.987,
+          993.875,
+          993.875
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_16",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_16.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -1256.0,
+          -973.25,
+          -973.25
+        ],
+        [
+          -1160.0,
+          973.25,
+          973.25
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_16",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_16.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -1200.0,
+          -981.25,
+          -973.056
+        ],
+        [
+          -1058.283,
+          981.25,
+          973.056
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_STATOR_VANES_ROW_16",
+      "subsystem": "COMPRESSOR",
+      "display_group": "STATOR",
+      "source_step": "parts/COMP_STATOR_VANES_ROW_16.step",
+      "vertices": 880,
+      "triangles": 1680,
+      "bbox_mm": [
+        [
+          -1050.0,
+          -972.625,
+          -972.625
+        ],
+        [
+          -904.987,
+          972.625,
+          972.625
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_DISK_STAGE_17",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_DISK_STAGE_17.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          -956.0,
+          -952.0,
+          -952.0
+        ],
+        [
+          -860.0,
+          952.0,
+          952.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMP_ROTOR_BLADES_STAGE_17",
+      "subsystem": "COMPRESSOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/COMP_ROTOR_BLADES_STAGE_17.step",
+      "vertices": 792,
+      "triangles": 1512,
+      "bbox_mm": [
+        [
+          -900.0,
+          -960.0,
+          -951.908
+        ],
+        [
+          -756.685,
+          960.0,
+          951.908
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "CASING_COMPRESSOR_MAIN",
+      "subsystem": "CASING",
+      "display_group": "CASING",
+      "source_step": "parts/CASING_COMPRESSOR_MAIN.step",
+      "vertices": 324,
+      "triangles": 648,
+      "bbox_mm": [
+        [
+          -5820.0,
+          -1450.0,
+          -1450.0
+        ],
+        [
+          -760.0,
+          1450.0,
+          1450.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "CASING_COMPRESSOR_INLET_FLANGE",
+      "subsystem": "CASING",
+      "display_group": "CASING",
+      "source_step": "parts/CASING_COMPRESSOR_INLET_FLANGE.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -5860.0,
+          -1455.0,
+          -1455.0
+        ],
+        [
+          -5805.0,
+          1455.0,
+          1455.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "CASING_COMPRESSOR_EXIT_FLANGE",
+      "subsystem": "CASING",
+      "display_group": "CASING",
+      "source_step": "parts/CASING_COMPRESSOR_EXIT_FLANGE.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -815.0,
+          -1120.0,
+          -1120.0
+        ],
+        [
+          -760.0,
+          1120.0,
+          1120.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "INLET_BELLMOUTH",
+      "subsystem": "AIR_SYSTEM",
+      "display_group": "COMPRESSOR",
+      "source_step": "parts/INLET_BELLMOUTH.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -6350.0,
+          -1570.0,
+          -1570.0
+        ],
+        [
+          -5830.0,
+          1570.0,
+          1570.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "SHAFT_HP",
+      "subsystem": "ROTOR_SYSTEM",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/SHAFT_HP.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -5750.0,
+          -155.0,
+          -155.0
+        ],
+        [
+          3250.0,
+          155.0,
+          155.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "SHAFT_LP_HOLLOW",
+      "subsystem": "ROTOR_SYSTEM",
+      "display_group": "LP_ROTOR",
+      "source_step": "parts/SHAFT_LP_HOLLOW.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          2100.0,
+          -225.0,
+          -225.0
+        ],
+        [
+          6000.0,
+          225.0,
+          225.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_01_OUTER_SHELL",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_01_OUTER_SHELL.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -850.0,
+          665.0,
+          -255.0
+        ],
+        [
+          900.0,
+          1175.0,
+          255.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_01_LINER",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_01_LINER.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -785.0,
+          715.0,
+          -205.0
+        ],
+        [
+          835.0,
+          1125.0,
+          205.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_01_DOME",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_01_DOME.step",
+      "vertices": 90,
+      "triangles": 176,
+      "bbox_mm": [
+        [
+          835.0,
+          715.0,
+          -205.0
+        ],
+        [
+          935.0,
+          1125.0,
+          205.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_01_INJECTOR",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_01_INJECTOR.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -930.0,
+          845.0,
+          -75.0
+        ],
+        [
+          -790.0,
+          995.0,
+          75.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_01_SWIRLER_VANES",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_01_SWIRLER_VANES.step",
+      "vertices": 32,
+      "triangles": 96,
+      "bbox_mm": [
+        [
+          -882.5,
+          846.0,
+          -71.263
+        ],
+        [
+          -827.5,
+          979.0,
+          71.263
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_02_OUTER_SHELL",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_02_OUTER_SHELL.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -850.0,
+          489.296,
+          285.762
+        ],
+        [
+          900.0,
+          999.296,
+          795.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_02_LINER",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_02_LINER.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -785.0,
+          539.296,
+          335.762
+        ],
+        [
+          835.0,
+          949.296,
+          745.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_02_DOME",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_02_DOME.step",
+      "vertices": 90,
+      "triangles": 176,
+      "bbox_mm": [
+        [
+          835.0,
+          539.296,
+          335.762
+        ],
+        [
+          935.0,
+          949.296,
+          745.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_02_INJECTOR",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_02_INJECTOR.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -930.0,
+          669.296,
+          465.762
+        ],
+        [
+          -790.0,
+          819.296,
+          615.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_02_SWIRLER_VANES",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_02_SWIRLER_VANES.step",
+      "vertices": 32,
+      "triangles": 96,
+      "bbox_mm": [
+        [
+          -882.5,
+          670.296,
+          469.499
+        ],
+        [
+          -827.5,
+          803.296,
+          612.026
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_03_OUTER_SHELL",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_03_OUTER_SHELL.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -850.0,
+          29.296,
+          619.972
+        ],
+        [
+          900.0,
+          539.296,
+          1129.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_03_LINER",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_03_LINER.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -785.0,
+          79.296,
+          669.972
+        ],
+        [
+          835.0,
+          489.296,
+          1079.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_03_DOME",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_03_DOME.step",
+      "vertices": 90,
+      "triangles": 176,
+      "bbox_mm": [
+        [
+          835.0,
+          79.296,
+          669.972
+        ],
+        [
+          935.0,
+          489.296,
+          1079.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_03_INJECTOR",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_03_INJECTOR.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -930.0,
+          209.296,
+          799.972
+        ],
+        [
+          -790.0,
+          359.296,
+          949.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_03_SWIRLER_VANES",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_03_SWIRLER_VANES.step",
+      "vertices": 32,
+      "triangles": 96,
+      "bbox_mm": [
+        [
+          -882.5,
+          210.296,
+          803.709
+        ],
+        [
+          -827.5,
+          343.296,
+          946.235
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_04_OUTER_SHELL",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_04_OUTER_SHELL.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -850.0,
+          -539.296,
+          619.972
+        ],
+        [
+          900.0,
+          -29.296,
+          1129.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_04_LINER",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_04_LINER.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -785.0,
+          -489.296,
+          669.972
+        ],
+        [
+          835.0,
+          -79.296,
+          1079.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_04_DOME",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_04_DOME.step",
+      "vertices": 90,
+      "triangles": 176,
+      "bbox_mm": [
+        [
+          835.0,
+          -489.296,
+          669.972
+        ],
+        [
+          935.0,
+          -79.296,
+          1079.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_04_INJECTOR",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_04_INJECTOR.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -930.0,
+          -359.296,
+          799.972
+        ],
+        [
+          -790.0,
+          -209.296,
+          949.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_04_SWIRLER_VANES",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_04_SWIRLER_VANES.step",
+      "vertices": 32,
+      "triangles": 96,
+      "bbox_mm": [
+        [
+          -882.5,
+          -358.296,
+          803.709
+        ],
+        [
+          -827.5,
+          -225.296,
+          946.235
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_05_OUTER_SHELL",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_05_OUTER_SHELL.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -850.0,
+          -999.296,
+          285.762
+        ],
+        [
+          900.0,
+          -489.296,
+          795.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_05_LINER",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_05_LINER.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -785.0,
+          -949.296,
+          335.762
+        ],
+        [
+          835.0,
+          -539.296,
+          745.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_05_DOME",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_05_DOME.step",
+      "vertices": 90,
+      "triangles": 176,
+      "bbox_mm": [
+        [
+          835.0,
+          -949.296,
+          335.762
+        ],
+        [
+          935.0,
+          -539.296,
+          745.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_05_INJECTOR",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_05_INJECTOR.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -930.0,
+          -819.296,
+          465.762
+        ],
+        [
+          -790.0,
+          -669.296,
+          615.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_05_SWIRLER_VANES",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_05_SWIRLER_VANES.step",
+      "vertices": 32,
+      "triangles": 96,
+      "bbox_mm": [
+        [
+          -882.5,
+          -818.296,
+          469.499
+        ],
+        [
+          -827.5,
+          -685.296,
+          612.026
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_06_OUTER_SHELL",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_06_OUTER_SHELL.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -850.0,
+          -1175.0,
+          -255.0
+        ],
+        [
+          900.0,
+          -665.0,
+          255.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_06_LINER",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_06_LINER.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -785.0,
+          -1125.0,
+          -205.0
+        ],
+        [
+          835.0,
+          -715.0,
+          205.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_06_DOME",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_06_DOME.step",
+      "vertices": 90,
+      "triangles": 176,
+      "bbox_mm": [
+        [
+          835.0,
+          -1125.0,
+          -205.0
+        ],
+        [
+          935.0,
+          -715.0,
+          205.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_06_INJECTOR",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_06_INJECTOR.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -930.0,
+          -995.0,
+          -75.0
+        ],
+        [
+          -790.0,
+          -845.0,
+          75.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_06_SWIRLER_VANES",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_06_SWIRLER_VANES.step",
+      "vertices": 32,
+      "triangles": 96,
+      "bbox_mm": [
+        [
+          -882.5,
+          -994.0,
+          -71.263
+        ],
+        [
+          -827.5,
+          -861.0,
+          71.263
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_07_OUTER_SHELL",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_07_OUTER_SHELL.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -850.0,
+          -999.296,
+          -795.762
+        ],
+        [
+          900.0,
+          -489.296,
+          -285.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_07_LINER",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_07_LINER.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -785.0,
+          -949.296,
+          -745.762
+        ],
+        [
+          835.0,
+          -539.296,
+          -335.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_07_DOME",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_07_DOME.step",
+      "vertices": 90,
+      "triangles": 176,
+      "bbox_mm": [
+        [
+          835.0,
+          -949.296,
+          -745.762
+        ],
+        [
+          935.0,
+          -539.296,
+          -335.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_07_INJECTOR",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_07_INJECTOR.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -930.0,
+          -819.296,
+          -615.762
+        ],
+        [
+          -790.0,
+          -669.296,
+          -465.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_07_SWIRLER_VANES",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_07_SWIRLER_VANES.step",
+      "vertices": 32,
+      "triangles": 96,
+      "bbox_mm": [
+        [
+          -882.5,
+          -818.296,
+          -612.026
+        ],
+        [
+          -827.5,
+          -685.296,
+          -469.499
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_08_OUTER_SHELL",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_08_OUTER_SHELL.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -850.0,
+          -539.296,
+          -1129.972
+        ],
+        [
+          900.0,
+          -29.296,
+          -619.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_08_LINER",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_08_LINER.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -785.0,
+          -489.296,
+          -1079.972
+        ],
+        [
+          835.0,
+          -79.296,
+          -669.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_08_DOME",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_08_DOME.step",
+      "vertices": 90,
+      "triangles": 176,
+      "bbox_mm": [
+        [
+          835.0,
+          -489.296,
+          -1079.972
+        ],
+        [
+          935.0,
+          -79.296,
+          -669.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_08_INJECTOR",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_08_INJECTOR.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -930.0,
+          -359.296,
+          -949.972
+        ],
+        [
+          -790.0,
+          -209.296,
+          -799.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_08_SWIRLER_VANES",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_08_SWIRLER_VANES.step",
+      "vertices": 32,
+      "triangles": 96,
+      "bbox_mm": [
+        [
+          -882.5,
+          -358.296,
+          -946.235
+        ],
+        [
+          -827.5,
+          -225.296,
+          -803.709
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_09_OUTER_SHELL",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_09_OUTER_SHELL.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -850.0,
+          29.296,
+          -1129.972
+        ],
+        [
+          900.0,
+          539.296,
+          -619.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_09_LINER",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_09_LINER.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -785.0,
+          79.296,
+          -1079.972
+        ],
+        [
+          835.0,
+          489.296,
+          -669.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_09_DOME",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_09_DOME.step",
+      "vertices": 90,
+      "triangles": 176,
+      "bbox_mm": [
+        [
+          835.0,
+          79.296,
+          -1079.972
+        ],
+        [
+          935.0,
+          489.296,
+          -669.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_09_INJECTOR",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_09_INJECTOR.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -930.0,
+          209.296,
+          -949.972
+        ],
+        [
+          -790.0,
+          359.296,
+          -799.972
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_09_SWIRLER_VANES",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_09_SWIRLER_VANES.step",
+      "vertices": 32,
+      "triangles": 96,
+      "bbox_mm": [
+        [
+          -882.5,
+          210.296,
+          -946.235
+        ],
+        [
+          -827.5,
+          343.296,
+          -803.709
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_10_OUTER_SHELL",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_10_OUTER_SHELL.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -850.0,
+          489.296,
+          -795.762
+        ],
+        [
+          900.0,
+          999.296,
+          -285.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_10_LINER",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_10_LINER.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -785.0,
+          539.296,
+          -745.762
+        ],
+        [
+          835.0,
+          949.296,
+          -335.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_10_DOME",
+      "subsystem": "COMBUSTOR",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_10_DOME.step",
+      "vertices": 90,
+      "triangles": 176,
+      "bbox_mm": [
+        [
+          835.0,
+          539.296,
+          -745.762
+        ],
+        [
+          935.0,
+          949.296,
+          -335.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_10_INJECTOR",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_10_INJECTOR.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -930.0,
+          669.296,
+          -615.762
+        ],
+        [
+          -790.0,
+          819.296,
+          -465.762
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "COMB_CAN_10_SWIRLER_VANES",
+      "subsystem": "FUEL_SYSTEM",
+      "display_group": "COMBUSTOR",
+      "source_step": "parts/COMB_CAN_10_SWIRLER_VANES.step",
+      "vertices": 32,
+      "triangles": 96,
+      "bbox_mm": [
+        [
+          -882.5,
+          670.296,
+          -612.026
+        ],
+        [
+          -827.5,
+          803.296,
+          -469.499
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "CASING_COMBUSTOR",
+      "subsystem": "CASING",
+      "display_group": "CASING",
+      "source_step": "parts/CASING_COMBUSTOR.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -950.0,
+          -1270.0,
+          -1270.0
+        ],
+        [
+          1050.0,
+          1270.0,
+          1270.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "HPT_ROTOR_DISK_STAGE_01",
+      "subsystem": "TURBINE_ROTOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/HPT_ROTOR_DISK_STAGE_01.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          1670.5,
+          -952.0,
+          -952.0
+        ],
+        [
+          1820.5,
+          952.0,
+          952.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "HPT_ROTOR_BLADES_STAGE_01",
+      "subsystem": "TURBINE_ROTOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/HPT_ROTOR_BLADES_STAGE_01.step",
+      "vertices": 1056,
+      "triangles": 2016,
+      "bbox_mm": [
+        [
+          1749.819,
+          -958.0,
+          -958.0
+        ],
+        [
+          1875.026,
+          958.0,
+          958.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "HPT_NOZZLE_VANES_STAGE_01",
+      "subsystem": "TURBINE_STATOR",
+      "display_group": "STATOR",
+      "source_step": "parts/HPT_NOZZLE_VANES_STAGE_01.step",
+      "vertices": 1056,
+      "triangles": 2016,
+      "bbox_mm": [
+        [
+          1569.999,
+          -966.0,
+          -966.0
+        ],
+        [
+          1685.02,
+          966.0,
+          966.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "HPT_ROTOR_DISK_STAGE_02",
+      "subsystem": "TURBINE_ROTOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/HPT_ROTOR_DISK_STAGE_02.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          2270.5,
+          -1002.0,
+          -1002.0
+        ],
+        [
+          2420.5,
+          1002.0,
+          1002.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "HPT_ROTOR_BLADES_STAGE_02",
+      "subsystem": "TURBINE_ROTOR",
+      "display_group": "HP_ROTOR",
+      "source_step": "parts/HPT_ROTOR_BLADES_STAGE_02.step",
+      "vertices": 1056,
+      "triangles": 2016,
+      "bbox_mm": [
+        [
+          2350.0,
+          -1008.0,
+          -1008.0
+        ],
+        [
+          2475.024,
+          1008.0,
+          1008.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "HPT_NOZZLE_VANES_STAGE_02",
+      "subsystem": "TURBINE_STATOR",
+      "display_group": "STATOR",
+      "source_step": "parts/HPT_NOZZLE_VANES_STAGE_02.step",
+      "vertices": 1056,
+      "triangles": 2016,
+      "bbox_mm": [
+        [
+          2170.0,
+          -1016.0,
+          -1016.0
+        ],
+        [
+          2285.018,
+          1016.0,
+          1016.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "LPT_ROTOR_DISK_STAGE_01",
+      "subsystem": "TURBINE_ROTOR",
+      "display_group": "LP_ROTOR",
+      "source_step": "parts/LPT_ROTOR_DISK_STAGE_01.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          3220.5,
+          -1072.0,
+          -1072.0
+        ],
+        [
+          3370.5,
+          1072.0,
+          1072.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "LPT_ROTOR_BLADES_STAGE_01",
+      "subsystem": "TURBINE_ROTOR",
+      "display_group": "LP_ROTOR",
+      "source_step": "parts/LPT_ROTOR_BLADES_STAGE_01.step",
+      "vertices": 1056,
+      "triangles": 2016,
+      "bbox_mm": [
+        [
+          3300.0,
+          -1078.0,
+          -1078.0
+        ],
+        [
+          3439.895,
+          1078.0,
+          1078.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "LPT_NOZZLE_VANES_STAGE_01",
+      "subsystem": "TURBINE_STATOR",
+      "display_group": "STATOR",
+      "source_step": "parts/LPT_NOZZLE_VANES_STAGE_01.step",
+      "vertices": 1056,
+      "triangles": 2016,
+      "bbox_mm": [
+        [
+          3120.0,
+          -1086.0,
+          -1086.0
+        ],
+        [
+          3246.164,
+          1086.0,
+          1086.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "LPT_ROTOR_DISK_STAGE_02",
+      "subsystem": "TURBINE_ROTOR",
+      "display_group": "LP_ROTOR",
+      "source_step": "parts/LPT_ROTOR_DISK_STAGE_02.step",
+      "vertices": 576,
+      "triangles": 1152,
+      "bbox_mm": [
+        [
+          3970.5,
+          -1142.0,
+          -1142.0
+        ],
+        [
+          4120.5,
+          1142.0,
+          1142.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "LPT_ROTOR_BLADES_STAGE_02",
+      "subsystem": "TURBINE_ROTOR",
+      "display_group": "LP_ROTOR",
+      "source_step": "parts/LPT_ROTOR_BLADES_STAGE_02.step",
+      "vertices": 1056,
+      "triangles": 2016,
+      "bbox_mm": [
+        [
+          4050.0,
+          -1148.0,
+          -1148.0
+        ],
+        [
+          4215.263,
+          1148.0,
+          1148.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "LPT_NOZZLE_VANES_STAGE_02",
+      "subsystem": "TURBINE_STATOR",
+      "display_group": "STATOR",
+      "source_step": "parts/LPT_NOZZLE_VANES_STAGE_02.step",
+      "vertices": 1056,
+      "triangles": 2016,
+      "bbox_mm": [
+        [
+          3870.0,
+          -1156.0,
+          -1156.0
+        ],
+        [
+          4016.366,
+          1156.0,
+          1156.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "CASING_TURBINE_MAIN",
+      "subsystem": "CASING",
+      "display_group": "CASING",
+      "source_step": "parts/CASING_TURBINE_MAIN.step",
+      "vertices": 252,
+      "triangles": 504,
+      "bbox_mm": [
+        [
+          1500.0,
+          -1430.0,
+          -1430.0
+        ],
+        [
+          4500.0,
+          1430.0,
+          1430.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "CASING_TURBINE_SPLIT_FLANGE_FRONT",
+      "subsystem": "CASING",
+      "display_group": "CASING",
+      "source_step": "parts/CASING_TURBINE_SPLIT_FLANGE_FRONT.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          1480.0,
+          -1205.0,
+          -1205.0
+        ],
+        [
+          1545.0,
+          1205.0,
+          1205.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "CASING_TURBINE_SPLIT_FLANGE_REAR",
+      "subsystem": "CASING",
+      "display_group": "CASING",
+      "source_step": "parts/CASING_TURBINE_SPLIT_FLANGE_REAR.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          4420.0,
+          -1445.0,
+          -1445.0
+        ],
+        [
+          4485.0,
+          1445.0,
+          1445.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "EXHAUST_DIFFUSER",
+      "subsystem": "EXHAUST_SYSTEM",
+      "display_group": "TURBINE",
+      "source_step": "parts/EXHAUST_DIFFUSER.step",
+      "vertices": 216,
+      "triangles": 432,
+      "bbox_mm": [
+        [
+          4500.0,
+          -1650.0,
+          -1650.0
+        ],
+        [
+          6480.0,
+          1650.0,
+          1650.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "EXHAUST_OUTLET_FLANGE",
+      "subsystem": "EXHAUST_SYSTEM",
+      "display_group": "TURBINE",
+      "source_step": "parts/EXHAUST_OUTLET_FLANGE.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          6480.0,
+          -1660.0,
+          -1660.0
+        ],
+        [
+          6550.0,
+          1660.0,
+          1660.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "BEARING_HOUSING_01",
+      "subsystem": "BEARING_SYSTEM",
+      "display_group": "SKID",
+      "source_step": "parts/BEARING_HOUSING_01.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -5470.0,
+          -390.0,
+          -390.0
+        ],
+        [
+          -5230.0,
+          390.0,
+          390.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "BEARING_PEDESTAL_01",
+      "subsystem": "BEARING_SYSTEM",
+      "display_group": "SKID",
+      "source_step": "parts/BEARING_PEDESTAL_01.step",
+      "vertices": 8,
+      "triangles": 12,
+      "bbox_mm": [
+        [
+          -5610.0,
+          -520.0,
+          -360.0
+        ],
+        [
+          -5090.0,
+          -340.0,
+          360.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "BEARING_HOUSING_02",
+      "subsystem": "BEARING_SYSTEM",
+      "display_group": "SKID",
+      "source_step": "parts/BEARING_HOUSING_02.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          -370.0,
+          -390.0,
+          -390.0
+        ],
+        [
+          -130.0,
+          390.0,
+          390.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "BEARING_PEDESTAL_02",
+      "subsystem": "BEARING_SYSTEM",
+      "display_group": "SKID",
+      "source_step": "parts/BEARING_PEDESTAL_02.step",
+      "vertices": 8,
+      "triangles": 12,
+      "bbox_mm": [
+        [
+          -510.0,
+          -520.0,
+          -360.0
+        ],
+        [
+          10.0,
+          -340.0,
+          360.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "BEARING_HOUSING_03",
+      "subsystem": "BEARING_SYSTEM",
+      "display_group": "SKID",
+      "source_step": "parts/BEARING_HOUSING_03.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          2730.0,
+          -390.0,
+          -390.0
+        ],
+        [
+          2970.0,
+          390.0,
+          390.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "BEARING_PEDESTAL_03",
+      "subsystem": "BEARING_SYSTEM",
+      "display_group": "SKID",
+      "source_step": "parts/BEARING_PEDESTAL_03.step",
+      "vertices": 8,
+      "triangles": 12,
+      "bbox_mm": [
+        [
+          2590.0,
+          -520.0,
+          -360.0
+        ],
+        [
+          3110.0,
+          -340.0,
+          360.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "BEARING_HOUSING_04",
+      "subsystem": "BEARING_SYSTEM",
+      "display_group": "SKID",
+      "source_step": "parts/BEARING_HOUSING_04.step",
+      "vertices": 144,
+      "triangles": 288,
+      "bbox_mm": [
+        [
+          5530.0,
+          -390.0,
+          -390.0
+        ],
+        [
+          5770.0,
+          390.0,
+          390.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "BEARING_PEDESTAL_04",
+      "subsystem": "BEARING_SYSTEM",
+      "display_group": "SKID",
+      "source_step": "parts/BEARING_PEDESTAL_04.step",
+      "vertices": 8,
+      "triangles": 12,
+      "bbox_mm": [
+        [
+          5390.0,
+          -520.0,
+          -360.0
+        ],
+        [
+          5910.0,
+          -340.0,
+          360.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "SKID_RAIL_Z-0900",
+      "subsystem": "BASE_FRAME",
+      "display_group": "SKID",
+      "source_step": "parts/SKID_RAIL_Z-0900.step",
+      "vertices": 8,
+      "triangles": 12,
+      "bbox_mm": [
+        [
+          -5600.0,
+          -1560.0,
+          -990.0
+        ],
+        [
+          5600.0,
+          -1340.0,
+          -810.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    },
+    {
+      "part_id": "SKID_RAIL_Z+0900",
+      "subsystem": "BASE_FRAME",
+      "display_group": "SKID",
+      "source_step": "parts/SKID_RAIL_Z+0900.step",
+      "vertices": 8,
+      "triangles": 12,
+      "bbox_mm": [
+        [
+          -5600.0,
+          -1560.0,
+          810.0
+        ],
+        [
+          5600.0,
+          -1340.0,
+          990.0
+        ]
+      ],
+      "classification": "ENGINEERING_ESTIMATE"
+    }
+  ],
+  "provenance": "Geometry dimensions and internal profiles are REV6 engineering estimates, not OEM-certified dimensions."
+}

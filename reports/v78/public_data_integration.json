@@ -1,0 +1,132 @@
+{
+  "release": "7.8-PUBLIC-DATA-INTEGRATION",
+  "h100_reference_curves": {
+    "status": "REFERENCE_CURVES_LOADED_APPROXIMATE_DIGITIZATION",
+    "points": 78,
+    "variants": [
+      "50HZ_3000RPM",
+      "60HZ_3600RPM"
+    ],
+    "loads_pct": [
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+    ],
+    "source": "MHI H-100 Mechanical Drive brochure; plotted curves at 15 C",
+    "warning": "Graph readings manually digitized; not OEM tabulated data; no temperature/pressure correction applied.",
+    "nominal_curve_checks": {
+      "60Hz_3600RPM_100pct": {
+        "variant": "60HZ_3600RPM",
+        "lp_speed_rpm": 3600.0,
+        "load_pct": 100.0,
+        "shaft_output_mw_estimated_from_brochure_graph": 108.0,
+        "published_mechanical_drive_nominal_output_mw": 107.65,
+        "graph_minus_published_nominal_mw": 0.3499999999999943,
+        "status": "APPROXIMATE_GRAPH_REFERENCE_NOT_OEM_TABULATED",
+        "source_status": "BROCHURE_GRAPH_DIGITIZED_APPROXIMATE",
+        "digitization_uncertainty_mw": "NOT_QUANTIFIED; visual digitization error not provided by OEM",
+        "ambient_temperature_c": 15.0,
+        "environmental_correction_applied": false
+      },
+      "50Hz_3000RPM_100pct": {
+        "variant": "50HZ_3000RPM",
+        "lp_speed_rpm": 3000.0,
+        "load_pct": 100.0,
+        "shaft_output_mw_estimated_from_brochure_graph": 120.0,
+        "published_mechanical_drive_nominal_output_mw": 119.9,
+        "graph_minus_published_nominal_mw": 0.09999999999999432,
+        "status": "APPROXIMATE_GRAPH_REFERENCE_NOT_OEM_TABULATED",
+        "source_status": "BROCHURE_GRAPH_DIGITIZED_APPROXIMATE",
+        "digitization_uncertainty_mw": "NOT_QUANTIFIED; visual digitization error not provided by OEM",
+        "ambient_temperature_c": 15.0,
+        "environmental_correction_applied": false
+      }
+    },
+    "environmental_correction_curves": {
+      "status": "OFFICIAL_CURVES_IDENTIFIED_DIGITIZATION_PENDING",
+      "temperature_image_url": "https://power.mhi.com/products/gasturbines/lineup/h100/img/index_im05.jpg",
+      "barometric_pressure_image_url": "https://power.mhi.com/products/gasturbines/lineup/h100/img/index_im06.jpg",
+      "local_images_present": false,
+      "correction_applied": false
+    },
+    "simple_cycle_reference": {
+      "status": "REGISTERED_SEPARATELY_NOT_MIXED_WITH_MECHANICAL_DRIVE",
+      "source": "MHI H-100 official product page",
+      "60Hz_output_mw": 105.7,
+      "50Hz_output_mw": 116.4,
+      "warning": "Simple-cycle power-generation rating is distinct from mechanical-drive shaft-end output."
+    }
+  },
+  "external_datasets": {
+    "UCI_CO_NOx": {
+      "status": "NOT_DOWNLOADED",
+      "action": "python scripts_download_v78_public_data.py --source uci"
+    },
+    "Mendeley_5_68MW": {
+      "status": "NOT_DOWNLOADED",
+      "action": "python scripts_download_v78_public_data.py --source mendeley"
+    },
+    "DaRUS_HPC_HPT": {
+      "status": "NOT_DOWNLOADED",
+      "files": [],
+      "action": "python scripts_download_v78_public_data.py --source darus"
+    },
+    "SMART_GTPP": {
+      "scope": "SMART-GTPP dataset-specific power surrogate; not H-100 validation",
+      "timestamp_available": false,
+      "regime_definition": "Measured EP quantiles; not OEM physical load bands",
+      "metrics_by_output_quantile": [
+        {
+          "descriptive_output_quantile": "(110.917, 114.821]",
+          "n": 493,
+          "mae": 0.7981078542447677,
+          "rmse": 1.09404875764613,
+          "bias": 0.17641129490591806
+        },
+        {
+          "descriptive_output_quantile": "(114.821, 118.47]",
+          "n": 493,
+          "mae": 0.7428232345405202,
+          "rmse": 0.9593026713733437,
+          "bias": -0.1871135071203979
+        },
+        {
+          "descriptive_output_quantile": "(118.47, 133.052]",
+          "n": 493,
+          "mae": 0.7705449437259533,
+          "rmse": 0.986263916096723,
+          "bias": -0.2180240483280825
+        },
+        {
+          "descriptive_output_quantile": "(94.023, 110.917]",
+          "n": 493,
+          "mae": 0.865696038430467,
+          "rmse": 1.1959955374419615,
+          "bias": 0.3563679473518561
+        }
+      ],
+      "status": "EXISTING_V77_HOLDOUT_REANALYZED"
+    },
+    "NASA_CMAPSS": {
+      "status": "DATA_NOT_PRESENT",
+      "files": 0,
+      "integration": "Adapter/framework included; source files not supplied or downloaded."
+    },
+    "Strathclyde_CODLAG": {
+      "status": "DATA_NOT_PRESENT",
+      "files": 0,
+      "integration": "Adapter/framework included; source files not supplied or downloaded."
+    },
+    "NASA_JHU_PIV": {
+      "status": "DATA_NOT_PRESENT",
+      "files": 0,
+      "integration": "Adapter/framework included; source files not supplied or downloaded."
+    }
+  },
+  "core_model_modified": false,
+  "transfer_policy": "No external-machine coefficient or model parameter is transferred to H-100.",
+  "release_status": "PARTIAL_INTEGRATION; H100_REFERENCE_CURVES_ADDED; EXTERNAL_DATASETS_REQUIRE_DOWNLOAD_OR_FORMAT_REVIEW"
+}

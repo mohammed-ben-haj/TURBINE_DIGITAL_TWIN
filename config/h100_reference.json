@@ -1,0 +1,148 @@
+{
+  "model_id": "MHI_H100_MECHANICAL_DRIVE_REFERENCE",
+  "status": "THERMODYNAMIC_STATION_TO_DUAL_SHAFT_COUPLING_REFERENCE_NOT_OEM_CALIBRATED",
+  "source": "Mitsubishi Power H-100 Mechanical Drive brochure supplied for this project",
+  "source_document": "H100Mechanical Drive (1).pdf",
+  "source_scope": "Only explicitly published brochure values are represented; no missing OEM parameters are inferred.",
+  "architecture": {
+    "number_of_shafts": 2,
+    "compressor_type": "axial",
+    "compressor_stages": 17,
+    "combustor_type": "reverse_flow",
+    "combustor_cans": 10,
+    "hp_turbine_air_cooled_stages": [
+      1,
+      2
+    ],
+    "lp_turbine_air_cooled_nozzle_reference": 3,
+    "gearbox": "none",
+    "lp_variable_speed_fraction": [
+      0.7,
+      1.05
+    ],
+    "turbine_total_stages": 4,
+    "hp_turbine_stages": 2,
+    "lp_turbine_stages": 2,
+    "hp_rated_speed_rpm": 4580.0,
+    "hp_rated_speed_source": "MHI Technical Review Vol.54 No.3 (2017), H-100 series basic specifications, Table 1; not stated in supplied Mechanical Drive leaflet"
+  },
+  "iso_reference": {
+    "ambient_pressure_kpa": 101.3,
+    "ambient_temperature_c": 15.0,
+    "relative_humidity_pct": 60.0,
+    "fuel_basis": "natural gas",
+    "output_basis": "gas turbine shaft end"
+  },
+  "variants": {
+    "60HZ_3600RPM": {
+      "grid_frequency_hz": 60,
+      "lp_rated_speed_rpm": 3600.0,
+      "lp_speed_min_rpm": 2520.0,
+      "lp_speed_max_rpm": 3780.0,
+      "mechanical_drive_rated_output_kw": 107650.0,
+      "thermal_efficiency_lhv_pct": 38.9,
+      "heat_rate_kj_kwh": 9256.0,
+      "nox_ppm_at_15pct_o2": 9.0,
+      "hp_rated_speed_rpm": 4580.0
+    },
+    "50HZ_3000RPM": {
+      "grid_frequency_hz": 50,
+      "lp_rated_speed_rpm": 3000.0,
+      "lp_speed_min_rpm": 2100.0,
+      "lp_speed_max_rpm": 3150.0,
+      "mechanical_drive_rated_output_kw": 119900.0,
+      "thermal_efficiency_lhv_pct": 38.9,
+      "heat_rate_kj_kwh": 9266.0,
+      "nox_ppm_at_15pct_o2": 9.0,
+      "hp_rated_speed_rpm": 4580.0
+    }
+  },
+  "not_published_or_not_provided": [
+    "hp_rotor_inertia_kg_m2",
+    "lp_rotor_inertia_kg_m2",
+    "compressor_and_turbine_oem_maps",
+    "process_compressor_map",
+    "fuel_schedule_and_control_logic",
+    "site_specific_performance_correction_curves",
+    "measured_station_pressures_temperatures_and_mass_flows",
+    "material_life_calibration"
+  ],
+  "model_scope": "Two HP/LP rotor balances plus a station-enthalpy coupling interface. Station states, mass flows, process-compressor power and inertias remain measured/OEM/identified inputs; no H-100 OEM maps or controls are inferred.",
+  "version": "7.6.2-H100-COUPLED-REFERENCE",
+  "coupling": {
+    "method": "component_power_from_mass_flow_times_enthalpy_drop_then_torque_power_over_rotor_speed",
+    "hp_compressor": "air_flow * (h_air(T2)-h_air(T1))",
+    "hp_turbine": "hp_gas_flow * (h_gas(T3_HP_in)-h_gas(T4_HP_out))",
+    "lp_turbine": "lp_gas_flow * (h_gas(T4_HP_out)-h_gas(T5_LP_out))",
+    "process_compressor": "measured_or_identified_shaft_power_input",
+    "property_model": "generic Cp(T) correlation; not H-100 calibrated",
+    "startup": "not supported; requires OEM torque-speed maps"
+  },
+  "brochure_performance_curves": {
+    "file": "data/public/MHI_H100/h100_lp_performance_curves_digitized.csv",
+    "source_document": "data/public/MHI_H100/H100Mechanical_Drive_official.pdf",
+    "status": "BROCHURE_GRAPH_DIGITIZED_APPROXIMATE",
+    "conditions": {
+      "ambient_temperature_c": 15.0
+    },
+    "available_load_pct": [
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+    ],
+    "scope": "LP shaft-end output versus LP speed, separate 50Hz and 60Hz brochure charts",
+    "limitations": [
+      "Values visually digitized from plotted curves; not OEM tabulated points",
+      "Digitization uncertainty not quantified by OEM",
+      "No temperature or barometric-pressure correction surface included in this brochure PDF",
+      "No extrapolation outside chart speed/load domain"
+    ]
+  },
+  "simple_cycle_reference_separate_from_mechanical_drive": {
+    "source": "https://power.mhi.com/products/gasturbines/lineup/h100/",
+    "status": "OFFICIAL_WEB_PUBLISHED_REFERENCE_NOT_MIXED_WITH_MECHANICAL_DRIVE_RATINGS",
+    "60HZ": {
+      "output_mw": 105.7,
+      "efficiency_lhv_pct": 38.2,
+      "heat_rate_kj_kwh": 9421,
+      "exhaust_flow_kg_s": 293,
+      "exhaust_temperature_c": 534,
+      "nox_ppm_at_15pct_o2": 9,
+      "co_ppm_at_15pct_o2": 9,
+      "turn_down_load_pct": 50,
+      "ramp_rate_normal_mw_min": 8,
+      "ramp_rate_fast_mw_min": 26,
+      "start_time_normal_min": 22,
+      "start_time_fast_min": 10
+    },
+    "50HZ": {
+      "output_mw": 116.4,
+      "efficiency_lhv_pct": 38.3,
+      "heat_rate_kj_kwh": 9400,
+      "exhaust_flow_kg_s": 296,
+      "exhaust_temperature_c": 586,
+      "nox_ppm_at_15pct_o2": 9,
+      "co_ppm_at_15pct_o2": 9,
+      "turn_down_load_pct": 50,
+      "ramp_rate_normal_mw_min": 9,
+      "ramp_rate_fast_mw_min": 29,
+      "start_time_normal_min": 22,
+      "start_time_fast_min": 10
+    },
+    "warning": "Simple-cycle generation ratings are a separate application basis; do not combine with mechanical-drive shaft-end ratings."
+  },
+  "environmental_correction_curve_sources": {
+    "source_page": "https://power.mhi.com/products/gasturbines/lineup/h100/",
+    "temperature_curve_image_url": "https://power.mhi.com/products/gasturbines/lineup/h100/img/index_im05.jpg",
+    "barometric_pressure_curve_image_url": "https://power.mhi.com/products/gasturbines/lineup/h100/img/index_im06.jpg",
+    "published_titles": [
+      "Effects of Compressor Inlet Temperature on Gas Turbine Performance (Typical)",
+      "Effects of Barometric Pressure on Gas Turbine Performance (Typical)"
+    ],
+    "status": "OFFICIAL_CURVES_IDENTIFIED_IMAGE_FILES_NOT_YET_ACQUIRED_OR_DIGITIZED",
+    "integration_rule": "No correction factor is applied until curves are acquired, digitized, and reviewed with application basis and units."
+  }
+}

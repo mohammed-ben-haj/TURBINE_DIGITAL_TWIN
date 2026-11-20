@@ -1,0 +1,130 @@
+{
+  "dataset": "SMART-GTPP",
+  "source_file": "GTPP-DATASET.csv",
+  "rows_original": 7893,
+  "exact_duplicates_removed": 7,
+  "rows_used": 7886,
+  "features": [
+    "AT",
+    "AP",
+    "DF",
+    "CH",
+    "GP",
+    "CPR",
+    "CPD",
+    "TTXM"
+  ],
+  "target": "EP",
+  "unit_and_sensor_status": "Most field units/stations/definitions require original data dictionary; do not convert or assign physical meaning beyond published descriptions.",
+  "timestamp_present": false,
+  "split": {
+    "outer": "random IID holdout",
+    "test_fraction": 0.25,
+    "seed": 42,
+    "inner": "3-fold shuffled CV on training partition only",
+    "cv_seed": 2026,
+    "chronological": false
+  },
+  "cv_model_selection": {
+    "Ridge_scaled": {
+      "cv_rmse_mean": 1.5167554730425319,
+      "cv_rmse_std": 0.025399379434273565,
+      "cv_mae_mean": 1.1914413774613422,
+      "cv_r2_mean": 0.9400212809595742
+    },
+    "ExtraTrees": {
+      "cv_rmse_mean": 1.146327879525318,
+      "cv_rmse_std": 0.051351420839778096,
+      "cv_mae_mean": 0.8459606095747737,
+      "cv_r2_mean": 0.9657123867115197
+    },
+    "RandomForest": {
+      "cv_rmse_mean": 1.1650235660894168,
+      "cv_rmse_std": 0.05008238817915036,
+      "cv_mae_mean": 0.8544634874089058,
+      "cv_r2_mean": 0.9645762772773706
+    },
+    "HistGradientBoosting": {
+      "cv_rmse_mean": 1.1532887430819037,
+      "cv_rmse_std": 0.034487414274672556,
+      "cv_mae_mean": 0.857399721601053,
+      "cv_r2_mean": 0.9653191309590524
+    }
+  },
+  "selected_model_by_training_CV_RMSE": "ExtraTrees",
+  "locked_holdout_metrics": {
+    "MAE": 0.794293017735427,
+    "RMSE": 1.0630529310888763,
+    "R2": 0.9710101780427663,
+    "n_test": 1972
+  },
+  "mean_baseline_holdout_metrics": {
+    "MAE": 4.849032520653979,
+    "RMSE": 6.244087182118491,
+    "R2": -0.0001696826348727143
+  },
+  "permutation_importance_holdout": {
+    "AT": 2.490833541023224,
+    "CPD": 2.4893412654157414,
+    "TTXM": 0.768499848170349,
+    "GP": 0.7171190516314061,
+    "AP": 0.22256361513380085,
+    "CH": 0.15304850431591097,
+    "DF": 0.11538211705351695,
+    "CPR": 0.03738032510594049
+  },
+  "status": "DATASET_SPECIFIC_REGRESSION_BENCHMARK_ONLY_NOT_PHYSICAL_OR_H100_QUALIFICATION",
+  "limitations": [
+    "No timestamp: no chronological validation or transient/degradation analysis.",
+    "Unknown units/station definitions prevent first-principles thermodynamic parameter identification.",
+    "EP is an electrical-power target; this does not identify shaft torque or internal component efficiencies.",
+    "Random IID metrics may be optimistic if nearby/related operating records are correlated.",
+    "No fitted model or coefficient is transferred to H-100."
+  ],
+  "bootstrap_iid_holdout_intervals": {
+    "MAE": {
+      "p2_5": 0.7635771866346835,
+      "median": 0.7937623358813332,
+      "p97_5": 0.8285261072107486,
+      "interpretation": "IID bootstrap conditional on random holdout; not a time/campaign confidence interval"
+    },
+    "RMSE": {
+      "p2_5": 1.015916058482557,
+      "median": 1.0612393131770763,
+      "p97_5": 1.1161554562881189,
+      "interpretation": "IID bootstrap conditional on random holdout; not a time/campaign confidence interval"
+    },
+    "R2": {
+      "p2_5": 0.9673227456712084,
+      "median": 0.9710258959361189,
+      "p97_5": 0.9740513415320247,
+      "interpretation": "IID bootstrap conditional on random holdout; not a time/campaign confidence interval"
+    }
+  },
+  "descriptive_output_quartile_metrics": [
+    {
+      "output_band": "(94.023, 110.917]",
+      "n": 493,
+      "mae": 0.865696038430467,
+      "rmse": 1.1959955374419615
+    },
+    {
+      "output_band": "(110.917, 114.821]",
+      "n": 493,
+      "mae": 0.7981078542447677,
+      "rmse": 1.09404875764613
+    },
+    {
+      "output_band": "(114.821, 118.47]",
+      "n": 493,
+      "mae": 0.7428232345405202,
+      "rmse": 0.9593026713733437
+    },
+    {
+      "output_band": "(118.47, 133.052]",
+      "n": 493,
+      "mae": 0.7705449437259533,
+      "rmse": 0.986263916096723
+    }
+  ]
+}

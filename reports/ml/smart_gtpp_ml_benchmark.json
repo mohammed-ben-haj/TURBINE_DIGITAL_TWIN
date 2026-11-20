@@ -1,0 +1,63 @@
+{
+  "status": "RESEARCH_BENCHMARK_ONLY_NOT_PHYSICAL_QUALIFICATION",
+  "dataset_rows_original": 7893,
+  "dataset_rows_after_exact_deduplication": 7886,
+  "duplicates_removed": 7,
+  "features": [
+    "AT",
+    "AP",
+    "DF",
+    "CH",
+    "GP",
+    "CPR",
+    "CPD",
+    "TTXM"
+  ],
+  "target": "EP",
+  "split": {
+    "method": "random_train_test_split",
+    "test_fraction": 0.25,
+    "random_state": 42,
+    "chronological": false
+  },
+  "model_metrics": {
+    "ExtraTrees": {
+      "MAE": 0.7887645582714561,
+      "RMSE": 1.0568528441889207,
+      "R2": 0.9713473489575011,
+      "n_train": 5914,
+      "n_test": 1972
+    },
+    "RandomForest": {
+      "MAE": 0.7927203900586017,
+      "RMSE": 1.0597551835454022,
+      "R2": 0.9711897605018337,
+      "n_train": 5914,
+      "n_test": 1972
+    },
+    "HistGradientBoosting": {
+      "MAE": 0.7738990866396623,
+      "RMSE": 1.0268339262456947,
+      "R2": 0.9729519358403216,
+      "n_train": 5914,
+      "n_test": 1972
+    }
+  },
+  "selected_model_by_test_RMSE": "HistGradientBoosting",
+  "permutation_importance_test_set": {
+    "CPD": 3.3255369985599024,
+    "AT": 3.1324019785760373,
+    "TTXM": 1.1521445198211546,
+    "GP": 0.6956071159368289,
+    "AP": 0.49664401493405863,
+    "DF": 0.1577989454108634,
+    "CH": 0.06695126944879172,
+    "CPR": 0.05021354348482479
+  },
+  "warnings": [
+    "Units and sensor definitions must be confirmed before physical interpretation.",
+    "Random split is not temporal validation; absent timestamps prevent leakage-resistant chronological testing.",
+    "High predictive accuracy does not prove causality, thermodynamic correctness or transfer to another turbine.",
+    "Do not use predictions for turbine control, protection or safety decisions."
+  ]
+}

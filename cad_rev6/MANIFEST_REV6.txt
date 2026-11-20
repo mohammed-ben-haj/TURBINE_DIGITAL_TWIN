@@ -1,0 +1,23 @@
+H100 REV6 — CAO / STEP / STAR-CCM+ STRUCTURED PACKAGE
+
+Core deliverables:
+- cad/build_h100_rev6.py : parametric CadQuery B-rep generator
+- step/parts/ : 135 independently named STEP AP214 files, millimetres
+- step/assemblies/ : 48 named STEP assemblies with 993 named child products
+- metadata/BOM_REV6.csv : 135-row BOM with bounding boxes, volumes and SHA-256
+- metadata/GEOMETRY_PARAMETERS_REV6.json : parameter set and provenance classification
+- metadata/ASSEMBLY_TREE_REV6.csv : 993 named child products in 48 STEP assemblies
+- metadata/SHA256SUMS_STEP.txt and SHA256SUMS_ASSEMBLIES.txt : file hashes
+- freecad/Import_H100_REV6_STEP_Assemblies.FCMacro : FreeCAD import/group/save macro
+- starccm/Import_H100_REV6_STEP_Assemblies.java : STAR-CCM+ STEP import/rename macro template
+- tests/test_rev6_package.py : package and STEP round-trip tests
+- reports/REV6_VERIFICATION.json : validation summary
+
+Architecture facts from public MHI sources: 17 compressor stages, 10 cans,
+4 turbine stages (2 HP + 2 LP), two-shaft architecture.
+All detailed internal dimensions and airfoil geometry are engineering estimates.
+No OEM manufacturing release, CFD, FEA, thermal or rotordynamic validation.
+FreeCAD and STAR-CCM+ macros were not executed in this environment.
+- metadata/SHA256SUMS_STEP.txt : hashes for the 135 component STEP files
+- metadata/SHA256SUMS_ASSEMBLIES.txt : hashes for the 48 assembly STEP files
+- reports/REV6_TESTS.txt : validation and unexecuted integration steps

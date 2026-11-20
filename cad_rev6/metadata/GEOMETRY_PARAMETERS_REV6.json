@@ -1,0 +1,105 @@
+{
+  "project": "H100_REV6",
+  "parameters": {
+    "unit": "mm",
+    "axis": "X",
+    "variant": "H-100 50 Hz published length used as a coordinate scale reference only; not OEM calibrated",
+    "axial": {
+      "compressor_start": -5700.0,
+      "compressor_end": -900.0,
+      "combustor_start": -850.0,
+      "combustor_end": 1450.0,
+      "turbine_start": 1550.0,
+      "turbine_end": 4400.0,
+      "exhaust_end": 6480.0
+    },
+    "compressor": {
+      "rotor_stages_public": 17,
+      "rotor_rows_modelled": 17,
+      "igv_vanes": 34,
+      "rotor_blades_per_row": 18,
+      "stator_rows_assumed": 16,
+      "stator_vanes_per_row": 20,
+      "hub_radius_in": 430.0,
+      "hub_radius_out": 520.0,
+      "tip_radius_in": 1320.0,
+      "tip_radius_out": 980.0,
+      "rotor_chord": 155.0,
+      "stator_chord": 145.0,
+      "disk_thickness": 48.0
+    },
+    "combustor": {
+      "canisters": 10,
+      "can_outer_radius": 255.0,
+      "liner_outer_radius": 205.0,
+      "can_length": 1750.0,
+      "can_pitch_radius": 920.0
+    },
+    "turbine": {
+      "rotor_stages": 4,
+      "hp_stages": 2,
+      "lp_stages": 2,
+      "rotor_blades_per_row": 24,
+      "nozzle_rows_assumed": 4,
+      "nozzle_vanes_per_row": 24,
+      "hub_radius": 500.0,
+      "tip_radii": [
+        980.0,
+        1030.0,
+        1100.0,
+        1170.0
+      ],
+      "rotor_chord": 125.0,
+      "nozzle_chord": 115.0,
+      "disk_thickness": 75.0
+    },
+    "shafts": {
+      "hp_radius": 155.0,
+      "lp_outer_radius": 225.0,
+      "lp_inner_radius": 175.0
+    },
+    "casing": {
+      "compressor_outer_radii": [
+        1400.0,
+        1080.0
+      ],
+      "turbine_outer_radii": [
+        1160.0,
+        1390.0
+      ],
+      "wall": 35.0
+    }
+  },
+  "provenance": {
+    "public_facts": [
+      "17 axial compressor stages",
+      "10 multi-can combustors",
+      "4 axial turbine stages: 2 HP + 2 LP",
+      "two-shaft architecture"
+    ],
+    "engineering_estimates": [
+      "all internal dimensions",
+      "interpretation as 17 modelled rotor rows",
+      "one inlet guide-vane row and 16 interstage stator rows",
+      "blade profiles and counts",
+      "stator row arrangement",
+      "disk geometry",
+      "shaft diameters",
+      "casing wall thicknesses",
+      "bearing and support dimensions",
+      "combustor internal details"
+    ],
+    "not_certified": [
+      "OEM equivalence",
+      "manufacturing release",
+      "CFD",
+      "FEA",
+      "rotordynamics",
+      "thermal validation",
+      "material specification"
+    ]
+  },
+  "component_count": 135,
+  "step_file_count": 135,
+  "assembly_count": 48
+}
