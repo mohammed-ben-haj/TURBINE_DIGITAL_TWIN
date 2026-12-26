@@ -1,4 +1,4 @@
-"""Independent, provenance-aware SCADA holdout validation for V70.9.
+"""Independent, provenance-aware SCADA holdout validation.
 
 This module evaluates predictions against measured channels. It does not fit
 parameters on holdout data and never labels a synthetic campaign as plant data.
@@ -102,7 +102,7 @@ def validate_scada_holdout(model, train_csv, holdout_csv):
         metrics[channel]={"n":len(errors),"bias":mean(errors),"mae":mean(abs(e) for e in errors),
             "rmse":rmse,"max_abs_error":max(abs(e) for e in errors),
             "rmse_percent_of_mean_abs_measured":100*rmse/max(mean(abs(v) for v in observed),1e-12)}
-    return {"version":"V70.9","validation_type":"INDEPENDENT_TIMESTAMPED_SCADA_HOLDOUT",
+    return {"version":"7.8-REV6","validation_type":"INDEPENDENT_TIMESTAMPED_SCADA_HOLDOUT",
         "status":"METRICS_COMPUTED_ENGINEERING_REVIEW_REQUIRED",
         "training_rows_not_used_for_holdout_scoring":len(train_rows),
         "holdout_rows":len(hold_rows),"provenance":provenance,

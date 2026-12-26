@@ -1,5 +1,5 @@
 {
-  "model_id": "MHI_H100_V7.6.2_PARAMETER_PROVENANCE_REGISTER",
+  "model_id": "MHI_H100_REV6_PARAMETER_PROVENANCE_REGISTER",
   "status": "REFERENCE_ONLY_NOT_OEM_CALIBRATED",
   "classes": [
     "OEM_PUBLISHED",
@@ -88,7 +88,7 @@
       },
       "unit": "kN.m",
       "class": "DERIVED",
-      "source": "Derived in V7.7 from OEM-published H-100 shaft-end output rating and LP rated speed",
+      "source": "Derived from OEM-published H-100 shaft-end output rating and LP rated speed",
       "note": "T=P/omega. Rated reference point only; not measured torque, not internal HP/LP torque split, and not an identified transient torque."
     }
   ]

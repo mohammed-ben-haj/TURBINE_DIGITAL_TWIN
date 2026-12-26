@@ -104,7 +104,7 @@ class H100ThermodynamicCoupler:
         values = (p_comp, p_hpt, p_lpt, p_proc)
         if not all(math.isfinite(v) and v >= 0.0 for v in values):
             raise ValueError("Puissance thermodynamique non physique")
-        from validation_v764.physical_audit import mass_flow_closure
+        from validation.engineering_quality import mass_flow_closure
         mass_inputs = {
             "air_flow_kg_s": point.air_flow_kg_s,
             "hp_gas_flow_kg_s": point.hp_gas_flow_kg_s,

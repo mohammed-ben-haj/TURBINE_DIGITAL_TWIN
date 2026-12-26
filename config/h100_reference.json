@@ -68,7 +68,7 @@
     "material_life_calibration"
   ],
   "model_scope": "Two HP/LP rotor balances plus a station-enthalpy coupling interface. Station states, mass flows, process-compressor power and inertias remain measured/OEM/identified inputs; no H-100 OEM maps or controls are inferred.",
-  "version": "7.6.2-H100-COUPLED-REFERENCE",
+  "version": "7.8-REV6",
   "coupling": {
     "method": "component_power_from_mass_flow_times_enthalpy_drop_then_torque_power_over_rotor_speed",
     "hp_compressor": "air_flow * (h_air(T2)-h_air(T1))",

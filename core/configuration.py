@@ -1,4 +1,4 @@
-"""Typed, validated configuration loading for V70.6.
+"""Typed, validated configuration loading.
 
 The YAML file is the runtime source of truth for model construction.  This
 module only maps configuration values to existing model constructor inputs;

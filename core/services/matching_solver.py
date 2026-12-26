@@ -1,7 +1,7 @@
 """Coupled operating-point solver extracted from the model facade.
 
 Algorithm, bounds, residual scaling and acceptance criteria intentionally
-mirror V70.5 to preserve numerical behavior.
+mirror the reference solver to preserve numerical behavior.
 """
 from dataclasses import asdict
 import math

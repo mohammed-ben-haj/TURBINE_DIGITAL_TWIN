@@ -1,10 +1,10 @@
-"""Command-line entry point for the V7.5 generic thermodynamic core."""
+"""Point d’entrée en ligne de commande du noyau thermodynamique 7.8-REV6."""
 import argparse, json
 from core.configuration import load_configuration
 from core.engineering_model import V70EngineeringModel, OperatingInputs
 
 def main():
-    parser=argparse.ArgumentParser(description="TURBINE DIGITAL TWIN V7.5 generic core (separate H-100 reference branch: V7.6.1)")
+    parser=argparse.ArgumentParser(description="TURBINE DIGITAL TWIN 7.8-REV6 — generic thermodynamic core")
     parser.add_argument("--config",default=None,help="YAML engineering configuration (default: config/engineering.yaml)")
     parser.add_argument("--combustion-mode",choices=("cantera","reduced"),default=None,
         help="Optional override of combustion.mode in YAML")

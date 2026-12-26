@@ -1,4 +1,4 @@
-version: "7.5.0"
+version: "7.8-REV6"
 model:
   compressor:
     pressure_ratio: 12.2
@@ -58,7 +58,7 @@ turbine_flow_matching:
   reference_pressure_ratio_compressor: 12.2
   combustor_pressure_recovery: 0.96
   exhaust_pressure_ratio: 1.03
-  reference_source: "V70_DEMO_DESIGN_POINT_NOT_OEM"
+  reference_source: "ILLUSTRATIVE_DEMO_DESIGN_POINT_NOT_OEM"
   matching_solver: "SCIPY_LEAST_SQUARES_UNKNOWN_AIRFLOW_AND_SHAFT_SPEED"
   unknowns: ["air_flow_kg_s", "shaft_speed_rpm"]
   residuals: ["turbine_capacity_kg_s", "steady_shaft_power_balance_w"]
@@ -75,7 +75,7 @@ validation:
   holdout_fraction_minimum: 0.20
   calibration_data_provenance_required: true
 
-# Nominal CLI operating point (same values as V70.5 OperatingInputs defaults).
+# Nominal CLI operating point (illustrative defaults, not H-100 OEM values).
 operating_conditions:
   ambient_temperature_k: 288.15
   ambient_pressure_pa: 101325.0

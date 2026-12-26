@@ -51,7 +51,7 @@ def audit_dataset(path, output=None):
         "limitations":["No timestamp: no chronological validation, ramp/start-stop analysis, degradation trend or temporal anomaly detection.",
             "No air/fuel mass flow, shaft speed, turbine inlet temperature, vibration or maintenance event channels.",
             "IQR flags are statistical screening only, not physical fault labels.",
-            "The dataset cannot directly populate the V70.9 timestamped SCADA validator or all OperatingInputs."]
+            "The dataset cannot directly populate the timestamped SCADA validator or all OperatingInputs."]
     }
     if output: Path(output).write_text(json.dumps(report,indent=2),encoding="utf-8")
     return report

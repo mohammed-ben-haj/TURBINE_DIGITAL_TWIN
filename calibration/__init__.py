@@ -1,1 +1,1 @@
-"""V70 Industrial Engineering Package - CALIBRATION Module"""
+"""Calibration utilities for model parameters and public-data benchmarks."""

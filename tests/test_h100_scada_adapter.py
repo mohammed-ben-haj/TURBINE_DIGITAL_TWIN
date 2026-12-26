@@ -38,7 +38,7 @@ def test_read_only_scada_playback_writes_frontend_state(tmp_path):
                          initial_lp_speed_rpm=3600,output_json=out)
     assert result["rows_processed"]==3
     payload=json.loads(out.read_text())
-    assert payload["model_id"]=="H100_V7.6.2_COUPLED_REFERENCE"
+    assert payload["model_id"]=="H100_REV6_COUPLED_REFERENCE"
     assert payload["hp_speed_rpm"]>0 and payload["lp_speed_rpm"]>0
     assert payload["data_mode"].startswith("READ_ONLY")
 

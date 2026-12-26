@@ -1,5 +1,5 @@
 {
-  "release": "V7.8-public-data-integration",
+  "release": "7.8-REV6",
   "policy": "No parameter, model weight, efficiency, inertia, time constant or failure threshold is transferred between different machines. Each source retains its own machine identity and validation domain.",
   "sources": [
     {
@@ -40,7 +40,7 @@
       "machine": "Different industrial gas turbine",
       "data_type": "Power surrogate benchmark",
       "license": "See data/public/SOURCES_AND_LICENSES.md",
-      "integration": "Extended error stratification and sensitivity; existing V7.7 dataset retained",
+      "integration": "Extended error stratification and sensitivity; existing final release dataset retained",
       "status": "EXISTING_DATASET_REUSED_NO_MACHINE_TRANSFER"
     },
     {

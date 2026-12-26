@@ -96,7 +96,7 @@ def run_scada_csv(path, *, variant: str, hp_inertia_kg_m2: float,
         result = twin.step_from_gas_path(point_from_row(row), row["dt_s"])
         powers = result["component_powers"]
         state = {
-            "model_id": "H100_V7.6.2_COUPLED_REFERENCE",
+            "model_id": "H100_REV6_COUPLED_REFERENCE",
             "timestamp_utc": row["timestamp_utc"],
             "variant": variant,
             "hp_speed_rpm": twin.hp.speed_rpm,

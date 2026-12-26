@@ -65,7 +65,7 @@ def run_regime_campaign(*, combustion_mode="reduced", solve_matching=True):
                             "status":"MODEL_EVALUATION_ERROR","error_type":type(exc).__name__,
                             "error":str(exc),"experimental_validation":"NOT_PERFORMED_NO_PLANT_DATA"})
     return {
-        "version":"V70.9",
+        "version":"7.8-REV6",
         "campaign_type":"SYNTHETIC_MODEL_REGIME_SWEEP_NOT_EXPERIMENTAL_VALIDATION",
         "combustion_mode":combustion_mode,
         "matching_enabled":bool(solve_matching),

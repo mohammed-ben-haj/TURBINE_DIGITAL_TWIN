@@ -15,8 +15,8 @@ import trimesh
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_STEP = ROOT / 'cad_rev6' / 'step' / 'parts'
 DEFAULT_BOM = ROOT / 'cad_rev6' / 'metadata' / 'BOM_REV6.csv'
-OUT = ROOT / 'frontend_reference' / 'assets' / 'h100_rev6_body.glb'
-MANIFEST = ROOT / 'frontend_reference' / 'assets' / 'h100_rev6_manifest.json'
+OUT = ROOT / 'visualization_3d' / 'assets' / 'h100_rev6_body.glb'
+MANIFEST = ROOT / 'visualization_3d' / 'assets' / 'h100_rev6_manifest.json'
 
 GROUPS = ['HP_ROTOR','LP_ROTOR','STATOR','CASING','COMBUSTOR','COMPRESSOR','TURBINE','SKID']
 

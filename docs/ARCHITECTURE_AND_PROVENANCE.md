@@ -1,75 +1,37 @@
-# Architecture, version policy and model provenance
+# Architecture et provenance
 
-## Canonical version policy
+## Identité du livrable
 
-The deliverable uses one product version: **7.5.0**. It is declared in
-`VERSION.txt` and `config/engineering.yaml`. Internal historical identifiers
-(`V70EngineeringModel`, `V70` calibration artifacts, and V72/V73 validation
-modules) are retained only where they identify existing Python APIs, data formats,
-or historical verification evidence. They must not be presented as the release
-version. New modules and reports use the 7.5 naming policy.
+La version de dépôt livrée est **7.8-REV6**. Certains identifiants historiques restent présents dans les noms de classes, méthodes et constantes Python lorsqu’ils constituent une API interne déjà utilisée ou décrivent explicitement une corrélation physique (par exemple le jeu de propriétés réduites). Ils ne désignent pas des copies de versions concurrentes du dépôt. Les dossiers, scripts, audits et rapports d’anciennes livraisons ont été retirés.
 
-The V44-to-V70 integration note is historical provenance, not a runtime
-dependency. The current runtime imports are the authoritative dependency record.
-The public class name `V70EngineeringModel` is deliberately not renamed in this
-release because doing so would break scripts and external users. A future major
-release may introduce a neutral facade and a deprecation period.
+## Couches logicielles
 
-## Layer responsibilities
+- `core/` : chargement/validation de configuration, orchestration du modèle et contrôles numériques.
+- `physics/` : thermodynamique, combustion, compresseur, turbine, refroidissement et arbre mécanique.
+- `h100/` : représentation mécanique HP/LP, couplage enthalpique et ingestion SCADA avec traçabilité de provenance.
+- `calibration/` et `identification/` : ajustement de paramètres, cartes de composants et identification entrée/sortie.
+- `validation/` : bilans de composants, validation multivariée, validation SCADA indépendante et contrôles de qualité.
+- `diagnostics/`, `reliability/`, `materials/`, `safety/` : surveillance, screening de fiabilité, durabilité et analyses orientées sécurité.
+- `visualization_3d/` : visualisation web locale et utilitaire d’export glTF/GLB.
+- `cad_rev6/` : reconstruction CAO paramétrique et nomenclature de composants.
 
-- `physics/`: component-level thermodynamic, flow, combustion and shaft models.
-- `core/`: operating-input validation, configuration and model orchestration.
-- `calibration/`: parameter fitting and map ingestion; fitting is not validation.
-- `validation/`, `validation_v72/`, `validation_v73/`, `validation_v74/`:
-  independent numerical, experimental and data-quality checks retained by
-  validation campaign. Historical directories are not interchangeable.
-- `diagnostics/`, `materials/`, `reliability/`, `safety/`: monitoring and
-  screening functions with explicit qualification limits.
-- `scada/`: dataset audit and telemetry-oriented interfaces; a CSV benchmark is
-  not live plant SCADA.
-- `frontend_reference/`: standalone HTML reference. It is not connected to the
-  Python solver and must not be described as a live 3D digital-twin interface.
+## Provenance et séparation des données
 
-## Numerical validation policy
+Les valeurs publiées H-100 sont distinguées des valeurs estimées, dérivées ou fournies par l’utilisateur. Les courbes numérisées depuis des graphiques constructeur sont identifiées comme approximatives. Les données SMART-GTPP, UCI Micro Gas Turbine, C-MAPSS ou autres jeux indépendants servent uniquement à tester des méthodes sur leurs machines d’origine ; aucun coefficient, rendement, inertie ou constante de temps ne doit être transféré à H-100 sans justification physique et campagne de validation dédiée.
 
-`core/numeric_validation.py` centralizes finite-number checks only. Physical
-domain constraints (positive absolute temperature, pressure ordering, bounded
-efficiencies, nonnegative flows, etc.) remain in the model that owns the relevant
-physics. Do not collapse those checks into a generic validator: the physical
-meaning and error context must remain local.
+## Politique de validation
 
-## Status vocabulary
+Les niveaux de preuve sont distincts :
 
-Status strings are machine-readable evidence and are not interchangeable. They
-fall into these categories:
+1. validité des entrées et domaines numériques ;
+2. tests unitaires et tests de limites ;
+3. bilans/identités internes ;
+4. calibration sur des données d’entraînement identifiées ;
+5. évaluation sur un holdout indépendant ;
+6. comparaison aux cartes OEM et à des mesures H-100 synchronisées.
 
-| Category | Examples | Meaning |
-|---|---|---|
-| Data/model provenance | `ILLUSTRATIVE_ANALYTIC`, `OEM_OR_TEST_CSV` | Origin of a map or parameter |
-| Operating-domain handling | `FALLBACK_NOMINAL_NO_MAP_EXTRAPOLATION` | A fallback was used outside a map domain |
-| Calibration state | `TRAIN_FIT_ONLY_HOLDOUT_NOT_PROVIDED` | Parameters fitted; independent holdout absent |
-| Validation result | `INTERNAL_EQUATION_PASS` | Selected internal identities passed; not plant validation |
-| Model limitation | `COOLING_NETWORK_MASS_BALANCE_NOT_CLOSED` | A requested closure was not established |
+Un test réussi ou une identité interne vérifiée ne prouve pas l’exactitude d’un modèle physique. Toute validation expérimentale doit documenter les unités, capteurs, incertitudes, synchronisation, conditions opératoires et séparation train/holdout.
 
-Do not replace these with one generic PASS/FAIL. New status values must be
-registered in `docs/STATUS_TAXONOMY.md`, include a stable category, and state
-whether they describe provenance, domain, calibration, validation or limitation.
+## Interfaces et sûreté
 
-## Optional and legacy helpers
-
-`MechanicalShaft.estimate_starter_torque` is an opt-in extension point and is not
-called by the current steady-state CLI path. Its defaults are illustrative.
-`estimate_emissions_placeholder` is retained for compatibility but is not an
-emissions calculation and is not connected to the model output. Neither function
-is silently represented as a validated subsystem.
-
-## Evidence hierarchy
-
-1. Source equations and units.
-2. Automated unit/boundary tests.
-3. Independent equation and balance audits.
-4. Calibration on identified training measurements.
-5. Evaluation on a separate, untouched holdout campaign.
-6. Comparison with OEM maps and synchronized plant measurements.
-
-Evidence at one level does not imply completion of the next.
+La visualisation utilise un pont d’état JSON en lecture seule, lié au serveur local. Il ne constitue pas un canal de commande. Le logiciel n’est pas un système de contrôle industriel et n’est pas certifié SIL. Les hypothèses et limites physiques doivent rester visibles dans les sorties du modèle.
